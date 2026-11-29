@@ -38,6 +38,8 @@ def meals(n):
         return {"chao": True, "thaw": [], "egg": p in ("trung", "longdo")}
     k = 1 if n == 33 else 2  # ngày đầu thử gà: mỗi bữa nửa lượng
     g = 15 if n == 32 else 20
+    if n == 32:
+        return {"chao": True, "thaw": ["cả 3 miếng cá hồi còn lại (~15 g/miếng), cho 2 bữa"], "egg": False}
     unit, name = {"ca": ("miếng", "cá hồi"), "lon": ("phần", "thịt lợn"), "bo": ("phần", "thịt bò"), "ga": ("phần", "thịt gà"), "gan": ("phần", "gan gà")}[p]
     return {"chao": True, "thaw": [f"{k} {unit} {name} (~{g} g/{unit}), cho 2 bữa"], "egg": False}
 

@@ -354,9 +354,9 @@ DTSTAMP:20261015T000000Z
 DTSTART:20261202T124900Z
 DTEND:20261202T130400Z
 SUMMARY:Mochi: chuẩn bị cho mai
-DESCRIPTION:Rã đông 2 miếng cá hồi (~15 g/miếng)\, cho 2 bữa\, 
- để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng mai. Mai đ
- i chợ lần 2 (tuần 5): Rau ngót 1 bó nhỏ.
+DESCRIPTION:Rã đông cả 3 miếng cá hồi còn lại (~15 g/miếng)\
+ , cho 2 bữa\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo s
+ áng mai. Mai đi chợ lần 2 (tuần 5): Rau ngót 1 bó nhỏ.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mochi: chuẩn bị cho mai
