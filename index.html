@@ -287,7 +287,7 @@ details.g .gb{padding:0 16px 16px;font-size:14.5px}
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0 8px}
 .tbl th,.tbl td{text-align:left;vertical-align:top;padding:7px 6px;border-bottom:1px dashed var(--line)}
 .tbl th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.tbl td:first-child{width:30%}
+.tbl td:first-child{width:24%}
 .raw{background:var(--yolk-soft);border-radius:14px;padding:9px 12px;font-size:13.5px;display:flex;flex-direction:column;gap:6px;margin-top:10px}
 .raw .rk{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:1px}
 .raw .safe{color:var(--danger);font-weight:600}
@@ -1185,12 +1185,13 @@ function renderGuide(){
 <li><b>Theo dõi tăng trưởng:</b> cân Mochi 2 tuần/lần và xem biểu đồ WHO trong tab Nhật ký. Nếu cân đứng 2 lần liền, tăng dầu lên 1½ tcf mỗi bữa và hỏi bác sĩ nhi.</li>
 <li>Ngủ đủ giấc và cho bé lẫy, bò, vận động nhiều cũng quan trọng cho chiều cao như ăn.</li>
 </ul>`,true);
-  h+=g("Chỉnh độ thô bằng rây và máy xay",`<table class="tbl"><tr><th>Giai đoạn</th><th>Cách làm</th></tr>
-<tr><td><b>Đến 01/12</b><br>cháo rây</td><td>Xay cầm tay 1–2 phút thật mịn, đổ qua rây, ép bằng mặt lưng thìa, bỏ bã.</td></tr>
-<tr><td><b>02–20/12</b><br>mịn, bỏ rây</td><td>Xay thịt và rau với 1–2 thìa cháo khoảng 30 giây cho nhuyễn. Đổ cháo vào, nhấp máy 5–6 lần, mỗi lần 1–2 giây.</td></tr>
-<tr><td><b>21/12–01/01</b><br>hạt vỡ</td><td>Xay thịt và rau khoảng 15 giây. Đổ cháo vào, nhấp máy chỉ 2–3 lần, gạo còn hạt vỡ nhỏ.</td></tr>
-<tr><td><b>Từ 02/01</b><br>(8 tháng)</td><td>Không xay cháo. Thịt băm thật nhỏ trước khi nấu, củ dầm bằng thìa, rau lá thái nhỏ hoặc nhấp máy 1–2 lần chỉ phần rau.</td></tr></table>
-<ul><li><b>Luôn xay thịt và rau trước</b>, gạo sau: thịt cá rau nhuyễn hết, chỉ phần gạo còn hạt, bé không bị hóc xơ thịt.</li>
+  h+=g("Chỉnh độ thô bằng rây và máy xay",`<p class="small" style="margin:0 0 6px">Cách nhà mình nấu: <b>cháo nền nấu riêng</b>, <b>thịt và rau củ xay sống</b> rồi đổ vào cháo đang sôi nấu chung. Cá hồi áp chảo, trứng luộc riêng rồi dầm trộn vào sau. Độ thô chỉnh ở 2 chỗ: cháo nền và phần xay thịt rau.</p>
+<table class="tbl"><tr><th>Giai đoạn</th><th>Cháo nền</th><th>Thịt, rau củ</th></tr>
+<tr><td><b>Đến 01/12</b></td><td>Xay rồi rây 1 lần, bỏ bã</td><td>Xay thật mịn 30–40 giây</td></tr>
+<tr><td><b>02–20/12</b></td><td>Bỏ rây. Nhấp máy xay 5–6 lần</td><td>Xay mịn khoảng 30 giây</td></tr>
+<tr><td><b>21/12–01/01</b></td><td>Chỉ nhấp 2–3 lần, còn hạt vỡ</td><td>Xay 15–20 giây, rau củ còn vụn nhỏ</td></tr>
+<tr><td><b>Từ 02/01</b></td><td>Không xay, nấu nhừ hạt</td><td>Thịt nhấp vài lần cho vụn; rau thái nhỏ, củ dầm</td></tr></table>
+<ul><li><b>Thịt xay sống</b> đổ vào cháo đang sôi, khuấy liên tục cho khỏi vón, sôi lại rồi nấu lửa nhỏ 7–10 phút (gà 10 phút) đến khi chín hẳn, không còn màu hồng.</li>
 <li>Bé ọe nhẹ khi mới thô hơn là bình thường (bé đang học đẩy thức ăn). Ọe nhiều, nôn hoặc không chịu ăn thì lùi về mức mịn hơn 3–5 ngày rồi thử lại.</li>
 <li>Xay trong cốc cao, để cháo bớt nóng cho khỏi bắn. Rửa rây và lưỡi dao ngay sau khi dùng, phơi khô.</li></ul>`);
   h+=g("Khi Mochi ăn ít",`<ul>
@@ -1512,11 +1513,11 @@ function renderStats(){
 let COOK=null, TIMER=null, AC=null, WL=null;
 /* Độ thô theo ngày lộ trình, dùng rây và máy xay cầm tay */
 function texStage(n){
-  if(n<=14) return {k:"Bột pha",x:"Bột HiPP chỉ pha, không cần xay. Bí đỏ, khoai lang hấp xong ép qua rây bằng mặt lưng thìa, bỏ phần xơ."};
-  if(n<=30) return {k:"Mịn, rây",x:"Cho cháo, thịt, rau vào cốc cao, xay cầm tay 1–2 phút đến khi thật mịn, rồi đổ qua rây, dùng mặt lưng thìa ép lấy phần mịn, bỏ bã. Cháo sánh như sữa chua."};
-  if(n<=49) return {k:"Mịn, không rây",x:"Xay thịt và rau với 1–2 thìa cháo trước khoảng 30 giây cho thật nhuyễn. Đổ phần cháo còn lại vào, nhấp máy xay 5–6 lần, mỗi lần 1–2 giây. Không rây nữa. Cháo mịn nhưng hơi lợn cợn như hạt tấm."};
-  if(n<=62) return {k:"Hạt vỡ",x:"Xay thịt và rau với 1–2 thìa cháo khoảng 15 giây. Đổ cháo vào, nhấp máy xay chỉ 2–3 lần. Gạo còn hạt vỡ nhỏ, nhìn rõ hạt."};
-  return {k:"Dầm, không xay",x:"Thịt băm thật nhỏ trước khi nấu, cháo nấu nhừ hạt. Không xay cháo: củ dầm bằng thìa, rau lá thái nhỏ hoặc nhấp máy xay 1–2 lần chỉ phần rau."};
+  if(n<=14) return {k:"Bột pha",base:"Bột HiPP chỉ pha, không cần xay.",mix:"Củ hấp chín, xay mịn rồi rây lại cho hết xơ."};
+  if(n<=30) return {k:"Mịn, rây",base:"Cháo nền nấu nhừ, xay cầm tay rồi rây 1 lần, ép bằng mặt lưng thìa, bỏ bã.",mix:"Xay thật mịn (khoảng 30–40 giây)."};
+  if(n<=49) return {k:"Mịn, bỏ rây",base:"Không rây nữa. Cháo nền nấu nhừ, nhấp máy xay 5–6 lần, mỗi lần 1–2 giây: mịn nhưng hơi lợn cợn như hạt tấm.",mix:"Xay thật mịn (khoảng 30 giây)."};
+  if(n<=61) return {k:"Hạt vỡ",base:"Cháo nền chỉ nhấp máy xay 2–3 lần, gạo còn hạt vỡ nhỏ, nhìn rõ hạt.",mix:"Xay khoảng 15–20 giây: thịt nhuyễn, rau củ còn vụn nhỏ."};
+  return {k:"Không xay cháo",base:"Cháo nền nấu nhừ hạt, không xay.",mix:"Thịt nhấp máy xay vài lần cho vụn nhỏ (không xay nhuyễn). Rau lá thái thật nhỏ, củ cắt hạt lựu nhỏ hoặc nấu chín rồi dầm bằng thìa."};
 }
 function cookSteps(m,n){
   const t=(m.t+" "+m.r+" "+(m.f||"")).toLowerCase(), S=[];
@@ -1524,20 +1525,22 @@ function cookSteps(m,n){
   const ps=proteinsIn(t), isBot=/bột/.test(t)&&!/cháo|cơm/.test(t), fruit=false;
   S.push({h:"Chuẩn bị",x:m.r+(m.f?". Sau bữa: "+m.f:"")+(m.n?". Lưu ý: "+m.n:"")});
   if(hasEgg)S.push({h:"Luộc trứng",x:"Thả trứng vào nồi nước đang sôi, luộc 10 phút cho chín hẳn, ngâm nước lạnh rồi lấy lòng đỏ.",min:10});
-  if(hasCu)S.push({h:"Hấp củ",x:"Gọt vỏ, cắt miếng nhỏ, hấp đến khi xiên que thấy mềm.",min:12});
-  if(/súp lơ/.test(t))S.push({h:"Hấp súp lơ",x:"Tách lấy phần hoa, ngâm nước muối loãng 10 phút, rửa sạch, hấp đến khi mềm rồi nghiền nhuyễn.",min:8});
+  if(hasCu&&isBot)S.push({h:"Hấp củ",x:"Gọt vỏ, cắt miếng nhỏ, hấp đến khi xiên que thấy mềm, xay mịn rồi rây.",min:12});
   if(ps.includes("ca")&&/ghee/.test(t))S.push({h:"Áp chảo cá",x:"Chảo chống dính lửa vừa, cho ½ tcf bơ ghee. Áp miếng cá mỗi mặt 3–4 phút đến khi chín đục, không để cháy xém. Gỡ nhỏ, bóp kỹ bằng tay để tìm xương, trộn cả phần ghee trong chảo vào cháo.",min:4});
   else if(ps.includes("ca"))S.push({h:"Hấp cá",x:"Hấp miếng cá đến khi chín đều. Gỡ nhỏ, bóp kỹ bằng tay để tìm xương.",min:8});
   if(isBot){
     S.push({h:"Pha bột",x:"Pha sữa Kendamil ấm theo hộp. Cho bột vào bát, đổ sữa, khuấy mịn rồi chờ bột nở.",min:2});
   } else {
+    const ts=texStage(n||dayNum(new Date()));
     S.push({h:"Nấu cháo nền",x:/yến mạch/.test(t)?"Gạo đã ngâm cho vào nồi với nước, đun lửa nhỏ. Khi gạo nở bung thì cho yến mạch vào, khuấy đều, nấu thêm 10 phút.":/kê/.test(t)?"Gạo và kê đã ngâm cho vào nồi với nước, đun lửa nhỏ đến khi nhừ hẳn, thỉnh thoảng khuấy cho khỏi dính.":"Gạo đã ngâm cho vào nồi với nước theo công thức, đun lửa nhỏ, thỉnh thoảng khuấy cho khỏi dính.",min:30});
-    const meat=ps.filter(p=>p!=="ca");
-    if(meat.length)S.push({h:"Cho thịt",x:"Dầm tơi phần thịt với 1–2 thìa nước lạnh, thả vào cháo đang sôi, khuấy đều cho thịt không vón.",min:meat.includes("ga")||meat.includes("gan")?10:7});
-    if(hasRau)S.push({h:"Cho rau",x:"Thả lá rau vào cháo những phút cuối.",min:3});
-    {const ts=texStage(n||dayNum(new Date()));S.push({h:"Chỉnh độ thô · "+ts.k,x:ts.x+" Xay trong cốc cao, để cháo bớt nóng cho khỏi bắn. Bé ọe nhiều hoặc nôn thì lùi về mức mịn hơn vài ngày."});}
+    S.push({h:"Cháo nền · "+ts.k,x:ts.base+" Xay trong cốc cao, để cháo bớt nóng cho khỏi bắn."});
+    const meat=ps.filter(p=>p!=="ca"), raw=[];
+    if(meat.length)raw.push("thịt");if(hasCu)raw.push("củ (gọt vỏ, cắt nhỏ)");if(/súp lơ/.test(t))raw.push("hoa súp lơ (ngâm nước muối loãng 10 phút, rửa sạch)");if(hasRau)raw.push("lá rau (rửa sạch)");
+    const tofu=/đậu phụ/.test(t);
+    if(raw.length)S.push({h:"Xay thịt, rau củ",x:`Cho ${raw.join(", ")} vào cốc xay sống cùng 2–3 thìa nước. ${ts.mix}`});
+    if(raw.length||tofu)S.push({h:"Nấu chung",x:(tofu?"Đậu phụ nghiền nhuyễn, cho vào cùng. ":"")+(meat.length?"Đổ hỗn hợp vào cháo đang sôi, khuấy liên tục để thịt không vón. Sôi lại thì đun lửa nhỏ, khuấy đều đến khi thịt chín hẳn, không còn màu hồng"+(hasCu?", củ mềm.":"."):"Đổ hỗn hợp vào cháo đang sôi, khuấy đều, đun lửa nhỏ đến khi chín mềm."),min:meat.includes("ga")?10:(meat.length||hasCu||/súp lơ/.test(t))?8:3});
   }
-  if(hasCu||hasEgg||ps.includes("ca"))S.push({h:"Trộn",x:"Nghiền mịn củ, lòng đỏ hoặc cá rồi trộn đều vào bát."});
+  if(hasEgg||ps.includes("ca")||(hasCu&&isBot))S.push({h:"Trộn",x:isBot?"Trộn củ đã nghiền mịn vào bột.":"Dầm nhuyễn trứng hoặc cá đã gỡ xương (theo độ thô của tuần), trộn đều vào cháo."});
   if(/dầu/.test(t)&&!/không thêm dầu/.test(t)){const o=/mắc ca/.test(t)?"dầu mắc ca":/ô liu/.test(t)?"dầu ô liu":"dầu ăn dặm";S.push({h:"Thêm dầu",x:`Tắt bếp, múc cháo ra bát rồi mới cho ${o} vào, trộn đều. Không đun dầu ô liu ở lửa to.`})}
   S.push({h:"Thử nhiệt độ",x:"Để nguội vừa, nhỏ một chút lên cổ tay thấy ấm là được. Chúc Mochi ăn ngon!"});
   return S;
