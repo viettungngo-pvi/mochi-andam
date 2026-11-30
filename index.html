@@ -591,11 +591,11 @@ const WEEKS = [
   {w:2,label:"Bột đặc dần",meals:1,base:"Bột HiPP pha sữa Kendamil. Từ ngày 10 thêm ½ tcf dầu mỗi bữa."},
   {w:3,label:"Cháo rây",meals:1,base:"Cháo nền mỗi sáng: 1½ thìa canh gạo (~18 g) + 150 ml nước, nấu và xay còn ~90 ml."},
   {w:4,label:"Cháo đặc",meals:1,base:"Vẫn 1 bữa/ngày, mỗi ngày đổi rau củ hoặc thịt. Cháo nền: 2 thìa canh gạo (~25 g) + 200 ml nước, nấu nhừ, xay còn ~120 ml."},
-  {w:5,label:"Tròn 7 tháng",meals:2,base:"30/11–01/12 vẫn 1 bữa. Từ 02/12 Mochi tròn 7 tháng, ăn 2 bữa cùng một món: sáng nấu 1 nồi cho cả ngày, 3 thìa canh gạo (~40 g) + 250 ml nước → ~220 ml cháo nền, thịt rau cân đủ cho 2 bữa, nấu chung rồi chia đôi. Phần chiều múc ra hộp sạch, nguội thì cất ngăn mát, hâm sôi lại trước khi ăn. Từ 04/12 thử thịt gà."},
+  {w:5,label:"Tròn 7 tháng",meals:2,base:"30/11–01/12 vẫn 1 bữa. Từ 02/12 Mochi tròn 7 tháng, ăn 2 bữa cùng một món: sáng nấu 1 nồi cho cả ngày, 3 thìa canh gạo (~40 g) + 200 ml nước → ~170 ml cháo nền đặc, thịt rau cân đủ cho 2 bữa, nấu chung rồi chia đôi. Phần chiều múc ra hộp sạch, nguội thì cất ngăn mát, hâm sôi lại trước khi ăn. Từ 04/12 thử thịt gà."},
   {w:6,label:"Cải ngọt, cà rốt",meals:2,base:"2 bữa cùng món, mỗi ngày đổi món. Mỗi bữa 20 g thịt hoặc cá cân sống. Mỗi tuần: thịt bò 2–3 ngày (sắt, kẽm cho tăng trưởng), cá hồi 2 ngày (DHA cho trí não), trứng 1–2 ngày. Cháo xay thô hơn, còn hạt vỡ nhỏ để bé tập nhai. Sáng nấu 1 nồi, chia đôi."},
   {w:7,label:"Đậu phụ, trứng",meals:2,base:"2 bữa cùng món. Đậu phụ, trứng thay thịt trong những ngày thử. Trứng luộc 10 phút, dầm nát cả lòng trắng lẫn lòng đỏ."},
   {w:8,label:"Súp lơ, bơ đậu phộng",meals:2,base:"2 bữa cùng món. Súp lơ xanh: chỉ dùng phần hoa, ngâm nước muối loãng 10 phút, rửa sạch, hấp 7–8 phút đến khi mềm rồi nghiền. Bơ đậu phộng là món dễ dị ứng: ngày đầu chỉ ¼ tcf vào bữa sáng, theo dõi kỹ."},
-  {w:9,label:"Yến mạch, hạt kê",meals:2,base:"Đổi nền cháo cho đa dạng ngũ cốc. Cháo nền gạo + yến mạch: 2 thìa canh gạo + 1 thìa canh yến mạch cán dẹt (~15 g) + 250 ml nước, yến mạch cho vào khi gạo đã nở. Cháo nền gạo + kê: 2 thìa canh gạo + 1 thìa canh hạt kê, ngâm cùng gạo từ tối hôm trước, nấu nhừ rồi xay. Mỗi loại thử 3 ngày. 02/01/2027 Mochi tròn 8 tháng: có thể tăng dần lên 130–150 ml mỗi bữa nếu bé còn đòi ăn."}
+  {w:9,label:"Yến mạch, hạt kê",meals:2,base:"Từ 02/01 Mochi tròn 8 tháng: cháo chỉ dầm, không xay; thịt băm thật nhỏ, rau củ dầm bằng thìa để bé tập nhai. Đổi nền cháo cho đa dạng ngũ cốc. Cháo nền gạo + yến mạch: 2 thìa canh gạo + 1 thìa canh yến mạch cán dẹt (~15 g) + 200 ml nước, yến mạch cho vào khi gạo đã nở. Cháo nền gạo + kê: 2 thìa canh gạo + 1 thìa canh hạt kê, ngâm cùng gạo từ tối hôm trước, nấu nhừ rồi xay. Mỗi loại thử 3 ngày. 02/01/2027 Mochi tròn 8 tháng: có thể tăng dần lên 130–150 ml mỗi bữa nếu bé còn đòi ăn."}
 ];
 
 // Mỗi khối: ngày from–to, món mới, các bữa {t: tên, r: công thức, y: thành phẩm ml, e: bé ăn ml, n: ghi chú, w: gram cân sống mỗi bữa}
@@ -609,114 +609,114 @@ const PLAN = [
   {from:15,to:15,meals:[{t:"Cháo rau ngót lòng đỏ",r:"Cháo nền + 10 g lá rau ngót + ½ lòng đỏ + ½ tcf dầu ô liu",y:100,e:"~60",w:[["lá rau ngót",10]]}]},
   {from:16,to:18,nf:"lon",meals:[{t:"Cháo thịt lợn bí đỏ",r:"Cháo nền + 15 g thịt lợn nạc + 15 g bí đỏ + 1 tcf dầu mắc ca",y:110,e:"60–80",n:"Ngày 16 dùng nửa lượng thịt (~8 g)",w:[["thịt lợn nạc",15],["bí đỏ đã gọt vỏ",15]]}]},
   {from:19,to:21,nf:"bo",meals:[{t:"Cháo bò khoai lang",r:"Cháo nền + 15 g thịt bò thăn + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"70–90",n:"Ngày 19 dùng nửa lượng thịt (~8 g)",w:[["thịt bò thăn",15],["khoai lang đã gọt vỏ",20]]}]},
-  {from:22,to:22,meals:[{t:"Cháo lợn rau ngót",r:"Cháo nền + 15 g thịt lợn nạc + 10 g lá rau ngót + 1 tcf dầu ô liu",y:130,e:"80–110",w:[["thịt lợn nạc",15],["lá rau ngót",10]]}]},
-  {from:23,to:23,meals:[{t:"Cháo lợn bí đỏ",r:"Cháo nền + 15 g thịt lợn nạc + 15 g bí đỏ + 1 tcf dầu mắc ca",y:130,e:"80–110",w:[["thịt lợn nạc",15],["bí đỏ đã gọt vỏ",15]]}]},
-  {from:24,to:24,meals:[{t:"Cháo lợn khoai lang",r:"Cháo nền + 15 g thịt lợn nạc + 20 g khoai lang + 1 tcf dầu mắc ca",y:130,e:"80–110",w:[["thịt lợn nạc",15],["khoai lang đã gọt vỏ",20]]}]},
-  {from:25,to:25,nf:"ca",meals:[{t:"Cháo cá hồi bí đỏ",r:"Cháo nền + 15 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 15 g bí đỏ (không thêm dầu)",y:130,e:"80–110",n:"Ngày đầu ăn cá: chỉ dùng nửa lượng cá (~8 g)",w:[["cá hồi phi lê bỏ da",15],["bí đỏ đã gọt vỏ",15]]}]},
-  {from:26,to:26,meals:[{t:"Cháo cá hồi khoai lang",r:"Cháo nền + 15 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g khoai lang (không thêm dầu)",y:130,e:"80–110",w:[["cá hồi phi lê bỏ da",15],["khoai lang đã gọt vỏ",20]]}]},
-  {from:27,to:27,meals:[{t:"Cháo cá hồi rau ngót",r:"Cháo nền + 15 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 10 g lá rau ngót (không thêm dầu)",y:130,e:"80–110",w:[["cá hồi phi lê bỏ da",15],["lá rau ngót",10]]}]},
-  {from:28,to:28,meals:[{t:"Cháo bò bí đỏ",r:"Cháo nền + 15 g thịt bò thăn + 15 g bí đỏ + 1 tcf dầu mắc ca",y:130,e:"80–110",w:[["thịt bò thăn",15],["bí đỏ đã gọt vỏ",15]]}]},
-  {from:29,to:29,meals:[{t:"Cháo bò rau ngót",r:"Cháo nền + 15 g thịt bò thăn + 10 g lá rau ngót + 1 tcf dầu ô liu",y:130,e:"80–110",w:[["thịt bò thăn",15],["lá rau ngót",10]]}]},
-  {from:30,to:30,meals:[{t:"Cháo lợn bí đỏ",r:"Cháo nền + 15 g thịt lợn nạc + 15 g bí đỏ + 1 tcf dầu mắc ca",y:130,e:"80–110",w:[["thịt lợn nạc",15],["bí đỏ đã gọt vỏ",15]]}]},
+  {from:22,to:22,meals:[{t:"Cháo lợn rau ngót",r:"Cháo nền + 15 g thịt lợn nạc + 10 g lá rau ngót + 1 tcf dầu ô liu",y:120,e:"50–100",w:[["thịt lợn nạc",15],["lá rau ngót",10]]}]},
+  {from:23,to:23,meals:[{t:"Cháo lợn bí đỏ",r:"Cháo nền + 15 g thịt lợn nạc + 15 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"50–100",w:[["thịt lợn nạc",15],["bí đỏ đã gọt vỏ",15]]}]},
+  {from:24,to:24,meals:[{t:"Cháo lợn khoai lang",r:"Cháo nền + 15 g thịt lợn nạc + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"50–100",w:[["thịt lợn nạc",15],["khoai lang đã gọt vỏ",20]]}]},
+  {from:25,to:25,nf:"ca",meals:[{t:"Cháo cá hồi bí đỏ",r:"Cháo nền + 15 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 15 g bí đỏ (không thêm dầu)",y:120,e:"50–100",n:"Ngày đầu ăn cá: chỉ dùng nửa lượng cá (~8 g)",w:[["cá hồi phi lê bỏ da",15],["bí đỏ đã gọt vỏ",15]]}]},
+  {from:26,to:26,meals:[{t:"Cháo cá hồi khoai lang",r:"Cháo nền + 15 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g khoai lang (không thêm dầu)",y:120,e:"50–100",w:[["cá hồi phi lê bỏ da",15],["khoai lang đã gọt vỏ",20]]}]},
+  {from:27,to:27,meals:[{t:"Cháo cá hồi rau ngót",r:"Cháo nền + 15 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 10 g lá rau ngót (không thêm dầu)",y:120,e:"50–100",w:[["cá hồi phi lê bỏ da",15],["lá rau ngót",10]]}]},
+  {from:28,to:28,meals:[{t:"Cháo bò bí đỏ",r:"Cháo nền + 15 g thịt bò thăn + 15 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"50–100",w:[["thịt bò thăn",15],["bí đỏ đã gọt vỏ",15]]}]},
+  {from:29,to:29,meals:[{t:"Cháo bò rau ngót",r:"Cháo nền + 15 g thịt bò thăn + 10 g lá rau ngót + 1 tcf dầu ô liu",y:120,e:"50–100",w:[["thịt bò thăn",15],["lá rau ngót",10]]}]},
+  {from:30,to:30,meals:[{t:"Cháo lợn bí đỏ",r:"Cháo nền + 15 g thịt lợn nạc + 15 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"50–100",w:[["thịt lợn nạc",15],["bí đỏ đã gọt vỏ",15]]}]},
   {from:31,to:31,meals:[
-    {t:"Cháo bò khoai lang",r:"~100 ml cháo nền + 15 g thịt bò thăn + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"80–110",n:"Mochi tròn 7 tháng: bắt đầu 2 bữa/ngày, 2 bữa cùng món",w:[["thịt bò thăn",15],["khoai lang đã gọt vỏ",20]]},
-    {t:"Cháo bò khoai lang",r:"~100 ml cháo nền + 15 g thịt bò thăn + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"80–110",n:"Mochi tròn 7 tháng: bắt đầu 2 bữa/ngày, 2 bữa cùng món",w:[["thịt bò thăn",15],["khoai lang đã gọt vỏ",20]]}]},
+    {t:"Cháo bò khoai lang",r:"~80 ml cháo nền đặc + 15 g thịt bò thăn + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Mochi tròn 7 tháng: bắt đầu 2 bữa/ngày, 2 bữa cùng món",w:[["thịt bò thăn",15],["khoai lang đã gọt vỏ",20]]},
+    {t:"Cháo bò khoai lang",r:"~80 ml cháo nền đặc + 15 g thịt bò thăn + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Mochi tròn 7 tháng: bắt đầu 2 bữa/ngày, 2 bữa cùng món",w:[["thịt bò thăn",15],["khoai lang đã gọt vỏ",20]]}]},
   {from:32,to:32,meals:[
-    {t:"Cháo cá hồi khoai lang",r:"~110 ml cháo nền + ~22 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g khoai lang (không thêm dầu)",y:140,e:"100–125",n:"Dùng hết 3 miếng cá hồi còn trong ngăn đá (~15 g/miếng): áp chảo cả 3 miếng một lần, chia đôi cho 2 bữa",w:[["cá hồi phi lê bỏ da",22],["khoai lang đã gọt vỏ",20]]},
-    {t:"Cháo cá hồi khoai lang",r:"~110 ml cháo nền + ~22 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g khoai lang (không thêm dầu)",y:140,e:"100–125",n:"Dùng hết 3 miếng cá hồi còn trong ngăn đá (~15 g/miếng): áp chảo cả 3 miếng một lần, chia đôi cho 2 bữa",w:[["cá hồi phi lê bỏ da",22],["khoai lang đã gọt vỏ",20]]}]},
+    {t:"Cháo cá hồi khoai lang",r:"~80 ml cháo nền đặc + ~22 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g khoai lang (không thêm dầu)",y:120,e:"60–120",n:"Dùng hết 3 miếng cá hồi còn trong ngăn đá (~15 g/miếng): áp chảo cả 3 miếng một lần, chia đôi cho 2 bữa",w:[["cá hồi phi lê bỏ da",22],["khoai lang đã gọt vỏ",20]]},
+    {t:"Cháo cá hồi khoai lang",r:"~80 ml cháo nền đặc + ~22 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g khoai lang (không thêm dầu)",y:120,e:"60–120",n:"Dùng hết 3 miếng cá hồi còn trong ngăn đá (~15 g/miếng): áp chảo cả 3 miếng một lần, chia đôi cho 2 bữa",w:[["cá hồi phi lê bỏ da",22],["khoai lang đã gọt vỏ",20]]}]},
   {from:33,to:33,nf:"ga",meals:[
-    {t:"Cháo gà bí đỏ",r:"~110 ml cháo nền + 20 g thịt gà bỏ da + 20 g bí đỏ + 1 tcf dầu mắc ca",y:140,e:"100–125",n:"Ngày đầu ăn gà: mỗi bữa chỉ nửa lượng gà (~10 g)",w:[["thịt gà bỏ da",20],["bí đỏ đã gọt vỏ",20]]},
-    {t:"Cháo gà bí đỏ",r:"~110 ml cháo nền + 20 g thịt gà bỏ da + 20 g bí đỏ + 1 tcf dầu mắc ca",y:140,e:"100–125",n:"Ngày đầu ăn gà: mỗi bữa chỉ nửa lượng gà (~10 g)",w:[["thịt gà bỏ da",20],["bí đỏ đã gọt vỏ",20]]}]},
+    {t:"Cháo gà bí đỏ",r:"~80 ml cháo nền đặc + 20 g thịt gà bỏ da + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn gà: mỗi bữa chỉ nửa lượng gà (~10 g)",w:[["thịt gà bỏ da",20],["bí đỏ đã gọt vỏ",20]]},
+    {t:"Cháo gà bí đỏ",r:"~80 ml cháo nền đặc + 20 g thịt gà bỏ da + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn gà: mỗi bữa chỉ nửa lượng gà (~10 g)",w:[["thịt gà bỏ da",20],["bí đỏ đã gọt vỏ",20]]}]},
   {from:34,to:34,meals:[
-    {t:"Cháo gà rau ngót",r:"~110 ml cháo nền + 20 g thịt gà bỏ da + 15 g lá rau ngót + 1 tcf dầu ô liu",y:140,e:"100–125",w:[["thịt gà bỏ da",20],["lá rau ngót",15]]},
-    {t:"Cháo gà rau ngót",r:"~110 ml cháo nền + 20 g thịt gà bỏ da + 15 g lá rau ngót + 1 tcf dầu ô liu",y:140,e:"100–125",w:[["thịt gà bỏ da",20],["lá rau ngót",15]]}]},
+    {t:"Cháo gà rau ngót",r:"~80 ml cháo nền đặc + 20 g thịt gà bỏ da + 15 g lá rau ngót + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["thịt gà bỏ da",20],["lá rau ngót",15]]},
+    {t:"Cháo gà rau ngót",r:"~80 ml cháo nền đặc + 20 g thịt gà bỏ da + 15 g lá rau ngót + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["thịt gà bỏ da",20],["lá rau ngót",15]]}]},
   {from:35,to:35,meals:[
-    {t:"Cháo gà khoai lang",r:"~110 ml cháo nền + 20 g thịt gà bỏ da + 20 g khoai lang + 1 tcf dầu mắc ca",y:140,e:"100–125",w:[["thịt gà bỏ da",20],["khoai lang đã gọt vỏ",20]]},
-    {t:"Cháo gà khoai lang",r:"~110 ml cháo nền + 20 g thịt gà bỏ da + 20 g khoai lang + 1 tcf dầu mắc ca",y:140,e:"100–125",w:[["thịt gà bỏ da",20],["khoai lang đã gọt vỏ",20]]}]},
+    {t:"Cháo gà khoai lang",r:"~80 ml cháo nền đặc + 20 g thịt gà bỏ da + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["thịt gà bỏ da",20],["khoai lang đã gọt vỏ",20]]},
+    {t:"Cháo gà khoai lang",r:"~80 ml cháo nền đặc + 20 g thịt gà bỏ da + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["thịt gà bỏ da",20],["khoai lang đã gọt vỏ",20]]}]},
   {from:36,to:36,nf:"caingot",meals:[
-    {t:"Cháo bò cải ngọt",r:"~110 ml cháo nền + 20 g thịt bò thăn + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:140,e:"100–125",n:"Ngày đầu ăn cải ngọt: mỗi bữa chỉ 10 g lá",w:[["thịt bò thăn",20],["lá cải ngọt",15]]},
-    {t:"Cháo bò cải ngọt",r:"~110 ml cháo nền + 20 g thịt bò thăn + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:140,e:"100–125",n:"Ngày đầu ăn cải ngọt: mỗi bữa chỉ 10 g lá",w:[["thịt bò thăn",20],["lá cải ngọt",15]]}]},
+    {t:"Cháo bò cải ngọt",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn cải ngọt: mỗi bữa chỉ 10 g lá",w:[["thịt bò thăn",20],["lá cải ngọt",15]]},
+    {t:"Cháo bò cải ngọt",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn cải ngọt: mỗi bữa chỉ 10 g lá",w:[["thịt bò thăn",20],["lá cải ngọt",15]]}]},
   {from:37,to:37,meals:[
-    {t:"Cháo cá hồi cải ngọt",r:"~110 ml cháo nền + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 15 g lá cải ngọt (không thêm dầu)",y:140,e:"100–125",w:[["cá hồi phi lê bỏ da",20],["lá cải ngọt",15]]},
-    {t:"Cháo cá hồi cải ngọt",r:"~110 ml cháo nền + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 15 g lá cải ngọt (không thêm dầu)",y:140,e:"100–125",w:[["cá hồi phi lê bỏ da",20],["lá cải ngọt",15]]}]},
+    {t:"Cháo cá hồi cải ngọt",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 15 g lá cải ngọt (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["lá cải ngọt",15]]},
+    {t:"Cháo cá hồi cải ngọt",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 15 g lá cải ngọt (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["lá cải ngọt",15]]}]},
   {from:38,to:38,meals:[
-    {t:"Cháo cải ngọt lòng đỏ",r:"~110 ml cháo nền + 1 lòng đỏ trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:140,e:"100–125",w:[["lá cải ngọt",15]]},
-    {t:"Cháo cải ngọt lòng đỏ",r:"~110 ml cháo nền + 1 lòng đỏ trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:140,e:"100–125",w:[["lá cải ngọt",15]]}]},
+    {t:"Cháo cải ngọt lòng đỏ",r:"~80 ml cháo nền đặc + 1 lòng đỏ trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["lá cải ngọt",15]]},
+    {t:"Cháo cải ngọt lòng đỏ",r:"~80 ml cháo nền đặc + 1 lòng đỏ trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["lá cải ngọt",15]]}]},
   {from:39,to:39,nf:"carot",meals:[
-    {t:"Cháo bò cà rốt",r:"~110 ml cháo nền + 20 g thịt bò thăn + 20 g cà rốt + 1 tcf dầu mắc ca",y:140,e:"100–125",n:"Ngày đầu ăn cà rốt: mỗi bữa chỉ 10 g",w:[["thịt bò thăn",20],["cà rốt đã gọt vỏ",20]]},
-    {t:"Cháo bò cà rốt",r:"~110 ml cháo nền + 20 g thịt bò thăn + 20 g cà rốt + 1 tcf dầu mắc ca",y:140,e:"100–125",n:"Ngày đầu ăn cà rốt: mỗi bữa chỉ 10 g",w:[["thịt bò thăn",20],["cà rốt đã gọt vỏ",20]]}]},
+    {t:"Cháo bò cà rốt",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g cà rốt + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn cà rốt: mỗi bữa chỉ 10 g",w:[["thịt bò thăn",20],["cà rốt đã gọt vỏ",20]]},
+    {t:"Cháo bò cà rốt",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g cà rốt + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn cà rốt: mỗi bữa chỉ 10 g",w:[["thịt bò thăn",20],["cà rốt đã gọt vỏ",20]]}]},
   {from:40,to:40,meals:[
-    {t:"Cháo lợn cà rốt",r:"~110 ml cháo nền + 20 g thịt lợn nạc + 20 g cà rốt + 1 tcf dầu mắc ca",y:140,e:"100–125",w:[["thịt lợn nạc",20],["cà rốt đã gọt vỏ",20]]},
-    {t:"Cháo lợn cà rốt",r:"~110 ml cháo nền + 20 g thịt lợn nạc + 20 g cà rốt + 1 tcf dầu mắc ca",y:140,e:"100–125",w:[["thịt lợn nạc",20],["cà rốt đã gọt vỏ",20]]}]},
+    {t:"Cháo lợn cà rốt",r:"~80 ml cháo nền đặc + 20 g thịt lợn nạc + 20 g cà rốt + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["thịt lợn nạc",20],["cà rốt đã gọt vỏ",20]]},
+    {t:"Cháo lợn cà rốt",r:"~80 ml cháo nền đặc + 20 g thịt lợn nạc + 20 g cà rốt + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["thịt lợn nạc",20],["cà rốt đã gọt vỏ",20]]}]},
   {from:41,to:41,meals:[
-    {t:"Cháo cá hồi cà rốt",r:"~110 ml cháo nền + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g cà rốt (không thêm dầu)",y:140,e:"100–125",w:[["cá hồi phi lê bỏ da",20],["cà rốt đã gọt vỏ",20]]},
-    {t:"Cháo cá hồi cà rốt",r:"~110 ml cháo nền + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g cà rốt (không thêm dầu)",y:140,e:"100–125",w:[["cá hồi phi lê bỏ da",20],["cà rốt đã gọt vỏ",20]]}]},
+    {t:"Cháo cá hồi cà rốt",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g cà rốt (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["cà rốt đã gọt vỏ",20]]},
+    {t:"Cháo cá hồi cà rốt",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g cà rốt (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["cà rốt đã gọt vỏ",20]]}]},
   {from:42,to:42,nf:"dauphu",meals:[
-    {t:"Cháo đậu phụ bí đỏ",r:"~110 ml cháo nền + 30 g đậu phụ non nghiền + 20 g bí đỏ + 1 tcf dầu mắc ca",y:140,e:"100–125",n:"Ngày đầu ăn đậu phụ: mỗi bữa chỉ 15 g",w:[["đậu phụ non",30],["bí đỏ đã gọt vỏ",20]]},
-    {t:"Cháo đậu phụ bí đỏ",r:"~110 ml cháo nền + 30 g đậu phụ non nghiền + 20 g bí đỏ + 1 tcf dầu mắc ca",y:140,e:"100–125",n:"Ngày đầu ăn đậu phụ: mỗi bữa chỉ 15 g",w:[["đậu phụ non",30],["bí đỏ đã gọt vỏ",20]]}]},
+    {t:"Cháo đậu phụ bí đỏ",r:"~80 ml cháo nền đặc + 30 g đậu phụ non nghiền + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn đậu phụ: mỗi bữa chỉ 15 g",w:[["đậu phụ non",30],["bí đỏ đã gọt vỏ",20]]},
+    {t:"Cháo đậu phụ bí đỏ",r:"~80 ml cháo nền đặc + 30 g đậu phụ non nghiền + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn đậu phụ: mỗi bữa chỉ 15 g",w:[["đậu phụ non",30],["bí đỏ đã gọt vỏ",20]]}]},
   {from:43,to:43,meals:[
-    {t:"Cháo đậu phụ rau ngót",r:"~110 ml cháo nền + 30 g đậu phụ non nghiền + 15 g lá rau ngót + 1 tcf dầu ô liu",y:140,e:"100–125",w:[["đậu phụ non",30],["lá rau ngót",15]]},
-    {t:"Cháo đậu phụ rau ngót",r:"~110 ml cháo nền + 30 g đậu phụ non nghiền + 15 g lá rau ngót + 1 tcf dầu ô liu",y:140,e:"100–125",w:[["đậu phụ non",30],["lá rau ngót",15]]}]},
+    {t:"Cháo đậu phụ rau ngót",r:"~80 ml cháo nền đặc + 30 g đậu phụ non nghiền + 15 g lá rau ngót + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["đậu phụ non",30],["lá rau ngót",15]]},
+    {t:"Cháo đậu phụ rau ngót",r:"~80 ml cháo nền đặc + 30 g đậu phụ non nghiền + 15 g lá rau ngót + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["đậu phụ non",30],["lá rau ngót",15]]}]},
   {from:44,to:44,meals:[
-    {t:"Cháo đậu phụ khoai lang",r:"~110 ml cháo nền + 30 g đậu phụ non nghiền + 20 g khoai lang + 1 tcf dầu mắc ca",y:140,e:"100–125",w:[["đậu phụ non",30],["khoai lang đã gọt vỏ",20]]},
-    {t:"Cháo đậu phụ khoai lang",r:"~110 ml cháo nền + 30 g đậu phụ non nghiền + 20 g khoai lang + 1 tcf dầu mắc ca",y:140,e:"100–125",w:[["đậu phụ non",30],["khoai lang đã gọt vỏ",20]]}]},
+    {t:"Cháo đậu phụ khoai lang",r:"~80 ml cháo nền đặc + 30 g đậu phụ non nghiền + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["đậu phụ non",30],["khoai lang đã gọt vỏ",20]]},
+    {t:"Cháo đậu phụ khoai lang",r:"~80 ml cháo nền đặc + 30 g đậu phụ non nghiền + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["đậu phụ non",30],["khoai lang đã gọt vỏ",20]]}]},
   {from:45,to:45,nf:"trung",meals:[
-    {t:"Cháo bí đỏ trứng",r:"~110 ml cháo nền + ½ quả trứng luộc chín kỹ, dầm nát + 20 g bí đỏ + 1 tcf dầu mắc ca",y:140,e:"100–125",n:"Ngày đầu ăn cả lòng trắng: mỗi bữa chỉ ¼ quả trứng",w:[["bí đỏ đã gọt vỏ",20]]},
-    {t:"Cháo bí đỏ trứng",r:"~110 ml cháo nền + ½ quả trứng luộc chín kỹ, dầm nát + 20 g bí đỏ + 1 tcf dầu mắc ca",y:140,e:"100–125",n:"Ngày đầu ăn cả lòng trắng: mỗi bữa chỉ ¼ quả trứng",w:[["bí đỏ đã gọt vỏ",20]]}]},
+    {t:"Cháo bí đỏ trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn cả lòng trắng: mỗi bữa chỉ ¼ quả trứng",w:[["bí đỏ đã gọt vỏ",20]]},
+    {t:"Cháo bí đỏ trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn cả lòng trắng: mỗi bữa chỉ ¼ quả trứng",w:[["bí đỏ đã gọt vỏ",20]]}]},
   {from:46,to:46,meals:[
-    {t:"Cháo cà rốt trứng",r:"~110 ml cháo nền + ½ quả trứng luộc chín kỹ, dầm nát + 20 g cà rốt + 1 tcf dầu mắc ca",y:140,e:"100–125",w:[["cà rốt đã gọt vỏ",20]]},
-    {t:"Cháo cà rốt trứng",r:"~110 ml cháo nền + ½ quả trứng luộc chín kỹ, dầm nát + 20 g cà rốt + 1 tcf dầu mắc ca",y:140,e:"100–125",w:[["cà rốt đã gọt vỏ",20]]}]},
+    {t:"Cháo cà rốt trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 20 g cà rốt + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["cà rốt đã gọt vỏ",20]]},
+    {t:"Cháo cà rốt trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 20 g cà rốt + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["cà rốt đã gọt vỏ",20]]}]},
   {from:47,to:47,meals:[
-    {t:"Cháo cải ngọt trứng",r:"~110 ml cháo nền + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:140,e:"100–125",w:[["lá cải ngọt",15]]},
-    {t:"Cháo cải ngọt trứng",r:"~110 ml cháo nền + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:140,e:"100–125",w:[["lá cải ngọt",15]]}]},
+    {t:"Cháo cải ngọt trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["lá cải ngọt",15]]},
+    {t:"Cháo cải ngọt trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["lá cải ngọt",15]]}]},
   {from:48,to:48,nf:"mongtoi",meals:[
-    {t:"Cháo bò mồng tơi",r:"~110 ml cháo nền + 20 g thịt bò thăn + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:140,e:"100–125",n:"Ngày đầu ăn mồng tơi: mỗi bữa chỉ 10 g lá",w:[["thịt bò thăn",20],["lá mồng tơi",15]]},
-    {t:"Cháo bò mồng tơi",r:"~110 ml cháo nền + 20 g thịt bò thăn + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:140,e:"100–125",n:"Ngày đầu ăn mồng tơi: mỗi bữa chỉ 10 g lá",w:[["thịt bò thăn",20],["lá mồng tơi",15]]}]},
+    {t:"Cháo bò mồng tơi",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn mồng tơi: mỗi bữa chỉ 10 g lá",w:[["thịt bò thăn",20],["lá mồng tơi",15]]},
+    {t:"Cháo bò mồng tơi",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn mồng tơi: mỗi bữa chỉ 10 g lá",w:[["thịt bò thăn",20],["lá mồng tơi",15]]}]},
   {from:49,to:49,meals:[
-    {t:"Cháo cá hồi mồng tơi",r:"~110 ml cháo nền + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 15 g lá mồng tơi (không thêm dầu)",y:140,e:"100–125",w:[["cá hồi phi lê bỏ da",20],["lá mồng tơi",15]]},
-    {t:"Cháo cá hồi mồng tơi",r:"~110 ml cháo nền + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 15 g lá mồng tơi (không thêm dầu)",y:140,e:"100–125",w:[["cá hồi phi lê bỏ da",20],["lá mồng tơi",15]]}]},
+    {t:"Cháo cá hồi mồng tơi",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 15 g lá mồng tơi (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["lá mồng tơi",15]]},
+    {t:"Cháo cá hồi mồng tơi",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 15 g lá mồng tơi (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["lá mồng tơi",15]]}]},
   {from:50,to:50,meals:[
-    {t:"Cháo mồng tơi trứng",r:"~110 ml cháo nền + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:140,e:"100–125",w:[["lá mồng tơi",15]]},
-    {t:"Cháo mồng tơi trứng",r:"~110 ml cháo nền + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:140,e:"100–125",w:[["lá mồng tơi",15]]}]},
+    {t:"Cháo mồng tơi trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["lá mồng tơi",15]]},
+    {t:"Cháo mồng tơi trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["lá mồng tơi",15]]}]},
   {from:51,to:51,nf:"suplo",meals:[
-    {t:"Cháo bò súp lơ",r:"~110 ml cháo nền + 20 g thịt bò thăn + 20 g hoa súp lơ xanh + 1 tcf dầu ô liu",y:140,e:"100–125",n:"Ngày đầu ăn súp lơ: mỗi bữa chỉ 10 g hoa",w:[["thịt bò thăn",20],["hoa súp lơ xanh",20]]},
-    {t:"Cháo bò súp lơ",r:"~110 ml cháo nền + 20 g thịt bò thăn + 20 g hoa súp lơ xanh + 1 tcf dầu ô liu",y:140,e:"100–125",n:"Ngày đầu ăn súp lơ: mỗi bữa chỉ 10 g hoa",w:[["thịt bò thăn",20],["hoa súp lơ xanh",20]]}]},
+    {t:"Cháo bò súp lơ",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g hoa súp lơ xanh + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn súp lơ: mỗi bữa chỉ 10 g hoa",w:[["thịt bò thăn",20],["hoa súp lơ xanh",20]]},
+    {t:"Cháo bò súp lơ",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g hoa súp lơ xanh + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn súp lơ: mỗi bữa chỉ 10 g hoa",w:[["thịt bò thăn",20],["hoa súp lơ xanh",20]]}]},
   {from:52,to:52,meals:[
-    {t:"Cháo cá hồi súp lơ",r:"~110 ml cháo nền + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g hoa súp lơ xanh (không thêm dầu)",y:140,e:"100–125",w:[["cá hồi phi lê bỏ da",20],["hoa súp lơ xanh",20]]},
-    {t:"Cháo cá hồi súp lơ",r:"~110 ml cháo nền + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g hoa súp lơ xanh (không thêm dầu)",y:140,e:"100–125",w:[["cá hồi phi lê bỏ da",20],["hoa súp lơ xanh",20]]}]},
+    {t:"Cháo cá hồi súp lơ",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g hoa súp lơ xanh (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["hoa súp lơ xanh",20]]},
+    {t:"Cháo cá hồi súp lơ",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g hoa súp lơ xanh (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["hoa súp lơ xanh",20]]}]},
   {from:53,to:53,meals:[
-    {t:"Cháo lợn súp lơ",r:"~110 ml cháo nền + 20 g thịt lợn nạc + 20 g hoa súp lơ xanh + 1 tcf dầu ô liu",y:140,e:"100–125",w:[["thịt lợn nạc",20],["hoa súp lơ xanh",20]]},
-    {t:"Cháo lợn súp lơ",r:"~110 ml cháo nền + 20 g thịt lợn nạc + 20 g hoa súp lơ xanh + 1 tcf dầu ô liu",y:140,e:"100–125",w:[["thịt lợn nạc",20],["hoa súp lơ xanh",20]]}]},
+    {t:"Cháo lợn súp lơ",r:"~80 ml cháo nền đặc + 20 g thịt lợn nạc + 20 g hoa súp lơ xanh + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["thịt lợn nạc",20],["hoa súp lơ xanh",20]]},
+    {t:"Cháo lợn súp lơ",r:"~80 ml cháo nền đặc + 20 g thịt lợn nạc + 20 g hoa súp lơ xanh + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["thịt lợn nạc",20],["hoa súp lơ xanh",20]]}]},
   {from:54,to:54,nf:"bdp",meals:[
-    {t:"Cháo bò bí đỏ bơ đậu phộng",r:"~110 ml cháo nền + 20 g thịt bò thăn + 20 g bí đỏ + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:140,e:"100–125",n:"Ngày đầu ăn bơ đậu phộng: chỉ cho vào bữa sáng, ¼ tcf. Theo dõi kỹ 2 giờ sau ăn",w:[["thịt bò thăn",20],["bí đỏ đã gọt vỏ",20]]},
-    {t:"Cháo bò bí đỏ bơ đậu phộng",r:"~110 ml cháo nền + 20 g thịt bò thăn + 20 g bí đỏ + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:140,e:"100–125",n:"Ngày đầu ăn bơ đậu phộng: chỉ cho vào bữa sáng, ¼ tcf. Theo dõi kỹ 2 giờ sau ăn",w:[["thịt bò thăn",20],["bí đỏ đã gọt vỏ",20]]}]},
+    {t:"Cháo bò bí đỏ bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g bí đỏ + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",n:"Ngày đầu ăn bơ đậu phộng: chỉ cho vào bữa sáng, ¼ tcf. Theo dõi kỹ 2 giờ sau ăn",w:[["thịt bò thăn",20],["bí đỏ đã gọt vỏ",20]]},
+    {t:"Cháo bò bí đỏ bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g bí đỏ + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",n:"Ngày đầu ăn bơ đậu phộng: chỉ cho vào bữa sáng, ¼ tcf. Theo dõi kỹ 2 giờ sau ăn",w:[["thịt bò thăn",20],["bí đỏ đã gọt vỏ",20]]}]},
   {from:55,to:55,meals:[
-    {t:"Cháo gà cà rốt bơ đậu phộng",r:"~110 ml cháo nền + 20 g thịt gà bỏ da + 20 g cà rốt + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:140,e:"100–125",w:[["thịt gà bỏ da",20],["cà rốt đã gọt vỏ",20]]},
-    {t:"Cháo gà cà rốt bơ đậu phộng",r:"~110 ml cháo nền + 20 g thịt gà bỏ da + 20 g cà rốt + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:140,e:"100–125",w:[["thịt gà bỏ da",20],["cà rốt đã gọt vỏ",20]]}]},
+    {t:"Cháo gà cà rốt bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g thịt gà bỏ da + 20 g cà rốt + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["thịt gà bỏ da",20],["cà rốt đã gọt vỏ",20]]},
+    {t:"Cháo gà cà rốt bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g thịt gà bỏ da + 20 g cà rốt + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["thịt gà bỏ da",20],["cà rốt đã gọt vỏ",20]]}]},
   {from:56,to:56,meals:[
-    {t:"Cháo cá hồi khoai lang bơ đậu phộng",r:"~110 ml cháo nền + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g khoai lang (không thêm dầu) + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:140,e:"100–125",w:[["cá hồi phi lê bỏ da",20],["khoai lang đã gọt vỏ",20]]},
-    {t:"Cháo cá hồi khoai lang bơ đậu phộng",r:"~110 ml cháo nền + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g khoai lang (không thêm dầu) + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:140,e:"100–125",w:[["cá hồi phi lê bỏ da",20],["khoai lang đã gọt vỏ",20]]}]},
+    {t:"Cháo cá hồi khoai lang bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g khoai lang (không thêm dầu) + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["khoai lang đã gọt vỏ",20]]},
+    {t:"Cháo cá hồi khoai lang bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g khoai lang (không thêm dầu) + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["khoai lang đã gọt vỏ",20]]}]},
   {from:57,to:57,nf:"yenmach",meals:[
-    {t:"Cháo bò cải ngọt (nền yến mạch)",r:"~110 ml cháo nền gạo + yến mạch + 20 g thịt bò thăn + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:140,e:"100–125",n:"Ngày đầu ăn yến mạch: cả nồi chỉ cho 1–2 thìa cà phê yến mạch",w:[["thịt bò thăn",20],["lá cải ngọt",15]]},
-    {t:"Cháo bò cải ngọt (nền yến mạch)",r:"~110 ml cháo nền gạo + yến mạch + 20 g thịt bò thăn + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:140,e:"100–125",n:"Ngày đầu ăn yến mạch: cả nồi chỉ cho 1–2 thìa cà phê yến mạch",w:[["thịt bò thăn",20],["lá cải ngọt",15]]}]},
+    {t:"Cháo bò cải ngọt (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g thịt bò thăn + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn yến mạch: cả nồi chỉ cho 1–2 thìa cà phê yến mạch",w:[["thịt bò thăn",20],["lá cải ngọt",15]]},
+    {t:"Cháo bò cải ngọt (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g thịt bò thăn + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn yến mạch: cả nồi chỉ cho 1–2 thìa cà phê yến mạch",w:[["thịt bò thăn",20],["lá cải ngọt",15]]}]},
   {from:58,to:58,meals:[
-    {t:"Cháo cá hồi cà rốt (nền yến mạch)",r:"~110 ml cháo nền gạo + yến mạch + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g cà rốt (không thêm dầu)",y:140,e:"100–125",w:[["cá hồi phi lê bỏ da",20],["cà rốt đã gọt vỏ",20]]},
-    {t:"Cháo cá hồi cà rốt (nền yến mạch)",r:"~110 ml cháo nền gạo + yến mạch + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g cà rốt (không thêm dầu)",y:140,e:"100–125",w:[["cá hồi phi lê bỏ da",20],["cà rốt đã gọt vỏ",20]]}]},
+    {t:"Cháo cá hồi cà rốt (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g cà rốt (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["cà rốt đã gọt vỏ",20]]},
+    {t:"Cháo cá hồi cà rốt (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g cà rốt (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["cà rốt đã gọt vỏ",20]]}]},
   {from:59,to:59,meals:[
-    {t:"Cháo gà khoai lang (nền yến mạch)",r:"~110 ml cháo nền gạo + yến mạch + 20 g thịt gà bỏ da + 20 g khoai lang + 1 tcf dầu mắc ca",y:140,e:"100–125",w:[["thịt gà bỏ da",20],["khoai lang đã gọt vỏ",20]]},
-    {t:"Cháo gà khoai lang (nền yến mạch)",r:"~110 ml cháo nền gạo + yến mạch + 20 g thịt gà bỏ da + 20 g khoai lang + 1 tcf dầu mắc ca",y:140,e:"100–125",w:[["thịt gà bỏ da",20],["khoai lang đã gọt vỏ",20]]}]},
+    {t:"Cháo gà khoai lang (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g thịt gà bỏ da + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["thịt gà bỏ da",20],["khoai lang đã gọt vỏ",20]]},
+    {t:"Cháo gà khoai lang (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g thịt gà bỏ da + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["thịt gà bỏ da",20],["khoai lang đã gọt vỏ",20]]}]},
   {from:60,to:60,nf:"hatke",meals:[
-    {t:"Cháo cải ngọt trứng (nền kê)",r:"~110 ml cháo nền gạo + kê + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:140,e:"100–125",n:"Ngày đầu ăn hạt kê: cả nồi chỉ cho 1–2 thìa cà phê hạt kê. Tối hôm trước ngâm kê cùng gạo",w:[["lá cải ngọt",15]]},
-    {t:"Cháo cải ngọt trứng (nền kê)",r:"~110 ml cháo nền gạo + kê + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:140,e:"100–125",n:"Ngày đầu ăn hạt kê: cả nồi chỉ cho 1–2 thìa cà phê hạt kê. Tối hôm trước ngâm kê cùng gạo",w:[["lá cải ngọt",15]]}]},
+    {t:"Cháo cải ngọt trứng (nền kê)",r:"~80 ml cháo nền đặc gạo + kê + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn hạt kê: cả nồi chỉ cho 1–2 thìa cà phê hạt kê. Tối hôm trước ngâm kê cùng gạo",w:[["lá cải ngọt",15]]},
+    {t:"Cháo cải ngọt trứng (nền kê)",r:"~80 ml cháo nền đặc gạo + kê + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn hạt kê: cả nồi chỉ cho 1–2 thìa cà phê hạt kê. Tối hôm trước ngâm kê cùng gạo",w:[["lá cải ngọt",15]]}]},
   {from:61,to:61,meals:[
-    {t:"Cháo bò mồng tơi bơ đậu phộng (nền kê)",r:"~110 ml cháo nền gạo + kê + 20 g thịt bò thăn + 15 g lá mồng tơi + 1 tcf dầu ô liu + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:140,e:"100–125",w:[["thịt bò thăn",20],["lá mồng tơi",15]]},
-    {t:"Cháo bò mồng tơi bơ đậu phộng (nền kê)",r:"~110 ml cháo nền gạo + kê + 20 g thịt bò thăn + 15 g lá mồng tơi + 1 tcf dầu ô liu + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:140,e:"100–125",w:[["thịt bò thăn",20],["lá mồng tơi",15]]}]},
+    {t:"Cháo bò mồng tơi bơ đậu phộng (nền kê)",r:"~80 ml cháo nền đặc gạo + kê + 20 g thịt bò thăn + 15 g lá mồng tơi + 1 tcf dầu ô liu + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["thịt bò thăn",20],["lá mồng tơi",15]]},
+    {t:"Cháo bò mồng tơi bơ đậu phộng (nền kê)",r:"~80 ml cháo nền đặc gạo + kê + 20 g thịt bò thăn + 15 g lá mồng tơi + 1 tcf dầu ô liu + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["thịt bò thăn",20],["lá mồng tơi",15]]}]},
   {from:62,to:62,meals:[
-    {t:"Cháo cá hồi bí đỏ (nền kê)",r:"~110 ml cháo nền gạo + kê + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g bí đỏ (không thêm dầu)",y:140,e:"100–125",w:[["cá hồi phi lê bỏ da",20],["bí đỏ đã gọt vỏ",20]]},
-    {t:"Cháo cá hồi bí đỏ (nền kê)",r:"~110 ml cháo nền gạo + kê + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g bí đỏ (không thêm dầu)",y:140,e:"100–125",w:[["cá hồi phi lê bỏ da",20],["bí đỏ đã gọt vỏ",20]]}]},
+    {t:"Cháo cá hồi bí đỏ (nền kê)",r:"~80 ml cháo nền đặc gạo + kê + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g bí đỏ (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["bí đỏ đã gọt vỏ",20]]},
+    {t:"Cháo cá hồi bí đỏ (nền kê)",r:"~80 ml cháo nền đặc gạo + kê + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g bí đỏ (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["bí đỏ đã gọt vỏ",20]]}]},
   {from:63,to:63,meals:[
-    {t:"Cháo lợn cà rốt bơ đậu phộng (nền yến mạch)",r:"~110 ml cháo nền gạo + yến mạch + 20 g thịt lợn nạc + 20 g cà rốt + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:140,e:"100–125",w:[["thịt lợn nạc",20],["cà rốt đã gọt vỏ",20]]},
-    {t:"Cháo lợn cà rốt bơ đậu phộng (nền yến mạch)",r:"~110 ml cháo nền gạo + yến mạch + 20 g thịt lợn nạc + 20 g cà rốt + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:140,e:"100–125",w:[["thịt lợn nạc",20],["cà rốt đã gọt vỏ",20]]}]}
+    {t:"Cháo lợn cà rốt bơ đậu phộng (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g thịt lợn nạc + 20 g cà rốt + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["thịt lợn nạc",20],["cà rốt đã gọt vỏ",20]]},
+    {t:"Cháo lợn cà rốt bơ đậu phộng (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g thịt lợn nạc + 20 g cà rốt + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["thịt lợn nạc",20],["cà rốt đã gọt vỏ",20]]}]}
 ];
 
 const SHOP = [
@@ -869,7 +869,7 @@ function dishName(b){const pn=PSHORT[b.p]||FOODS[b.p]?.n.toLowerCase();const vn=
 function ageParams(d){const m=age(d).m;
   if(m>=12) return {m,meals:3,y:220,e:"180–220",g:30,cu:30,rau:15,tex:"Ăn cùng gia đình: cơm nát hoặc cháo đặc hạt nguyên, cắt nhỏ, nêm rất nhạt",base:"Cơm nát / cháo đặc"};
   if(m>=9) return {m,meals:3,y:190,e:"150–180",g:25,cu:30,rau:15,tex:"Cháo hạt nguyên nấu nhừ, rau củ cắt hạt lựu mềm, tập đồ ăn cầm tay",base:"Cháo hạt nguyên"};
-  if(m>=7) return {m,meals:2,y:140,e:"110–125",g:20,cu:20,rau:10,tex:"Cháo nghiền còn hạt vỡ, thịt băm nhỏ, rau củ dầm bằng thìa",base:"Cháo hạt vỡ"};
+  if(m>=7) return {m,meals:2,y:120,e:"60–120",g:20,cu:20,rau:10,tex:"Cháo nghiền còn hạt vỡ, thịt băm nhỏ, rau củ dầm bằng thìa",base:"Cháo hạt vỡ"};
   return {m,meals:1,y:130,e:"90–120",g:15,cu:20,rau:10,tex:"Cháo rây mịn",base:"Cháo rây"};}
 function pamt(p,g){return ({lon:`${g} g thịt lợn nạc`,bo:`${g} g thịt bò thăn`,ca:`${g} g cá phi lê, gỡ kỹ xương`,longdo:"1 lòng đỏ trứng chín kỹ",ga:`${g} g thịt gà bỏ da, nấu chín kỹ`,dauphu:`${g} g đậu phụ non nghiền`,trung:"1 quả trứng chín kỹ, dầm nát",gan:"8 g gan gà luộc chín hẳn, nghiền"})[p]||FOODS[p].n}
 function vamt(v,ap){return FOODS[v].g==="rau"?`${ap.rau} g lá ${FOODS[v].n.toLowerCase()}`:`${ap.cu} g ${FOODS[v].n.toLowerCase()}`}
@@ -1180,6 +1180,14 @@ function renderGuide(){
 <li><b>Canxi và vitamin D cho xương:</b> từ sữa, đậu phụ, kèm D3K2 đang uống.</li>
 <li><b>Theo dõi tăng trưởng:</b> cân Mochi 2 tuần/lần và xem biểu đồ WHO trong tab Nhật ký. Nếu cân đứng 2 lần liền, tăng dầu lên 1½ tcf mỗi bữa và hỏi bác sĩ nhi.</li>
 <li>Ngủ đủ giấc và cho bé lẫy, bò, vận động nhiều cũng quan trọng cho chiều cao như ăn.</li>
+</ul>`,true);
+  h+=g("Khi Mochi ăn ít",`<ul>
+<li><b>Lượng "Bé ăn" là khoảng tham khảo</b>, bé ăn ở mức thấp của khoảng vẫn bình thường nếu cân tăng đều. Đừng ép, bé quay mặt, mím môi, đẩy thìa là đã no.</li>
+<li><b>Ưu tiên phần đạm và dầu:</b> nấu cháo đặc hơn (bớt nước), để mỗi thìa có nhiều thịt cá, rau củ và chất béo. Nếu bé chỉ ăn được nửa bát, phần đó vẫn có đủ đạm như kế hoạch.</li>
+<li><b>Giờ ăn:</b> cho ăn dặm khi bé đói vừa, khoảng 1–1½ giờ sau cữ bú, không ngay sau khi vừa bú no, không lúc bé buồn ngủ. Mỗi bữa tối đa 20–30 phút.</li>
+<li><b>Ngồi ghế ăn, không xem điện thoại, TV.</b> Cả nhà ngồi ăn cùng để bé bắt chước.</li>
+<li>Bé đang mọc răng, ốm, tiêm phòng thường ăn ít đi vài ngày. Kéo dài hơn 1 tuần, hoặc cân không tăng thì hỏi bác sĩ nhi.</li>
+<li><b>Cân Mochi 2 tuần/lần</b> và ghi vào tab Nhật ký → Cân nặng để xem biểu đồ WHO. Cân tăng đều là bé ăn đủ, dù lượng mỗi bữa ít.</li>
 </ul>`,true);
   h+=g("Kết hợp nguyên liệu an toàn",`<ul>
 <li><b>Các món trong thực đơn của Mochi kết hợp với nhau đều an toàn</b> khi nấu chín: thịt, cá, trứng với bí đỏ, khoai lang, rau ngót, cải ngọt, cà rốt. Các cặp "kỵ nhau" truyền miệng phần lớn chưa có bằng chứng. Ngộ độc thật thường do nấu chưa chín, bảo quản sai hoặc dùng sai loại thực phẩm.</li>
