@@ -25,9 +25,9 @@ DTSTAMP:20261015T000000Z
 DTSTART:20261101T124900Z
 DTEND:20261101T130400Z
 SUMMARY:Mochi: mai có món mới
-DESCRIPTION:Mai Mochi bắt đầu ăn dặm! Bột HiPP gạo pha sữa Hi
- PP\, ngày 1 chỉ 2–3 thìa cà phê. Chuẩn bị thìa silicone\, gh
- ế ăn\, cốc có vạch ml.
+DESCRIPTION:Mai Mochi bắt đầu ăn dặm! Bột HiPP gạo pha sữa Ke
+ ndamil\, ngày 1 chỉ 2–3 thìa cà phê. Chuẩn bị thìa silicone\,
+  ghế ăn\, cốc có vạch ml.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mochi: mai có món mới
@@ -816,9 +816,9 @@ DTSTAMP:20261015T000000Z
 DTSTART:20261101T004600Z
 DTEND:20261101T011600Z
 SUMMARY:Mochi: đi chợ tuần 1
-DESCRIPTION:Bột HiPP gạo nhũ nhi 1 hộp\; sữa HiPP số 2 nếu s
- ắp hết\; bí đỏ 200 g\; khoai lang 250 g\; dầu ăn dặm 1 chai. 
- Thịt cá chia phần\, trữ đông ngay khi về.
+DESCRIPTION:Bột HiPP gạo nhũ nhi 1 hộp\; sữa Kendamil Organic số
+  2 nếu sắp hết\; bí đỏ 200 g\; khoai lang 250 g\; dầu ăn dặ
+ m 1 chai. Thịt cá chia phần\, trữ đông ngay khi về.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mochi: đi chợ tuần 1

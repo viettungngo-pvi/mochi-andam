@@ -587,8 +587,8 @@ const QUEUE = ["ga","caingot","dauphu","trung","carot","mongtoi","suplo","bdp","
 const GROUP_NAME = {nen:"Nền",cu:"Củ",rau:"Rau xanh",dam:"Đạm",beo:"Chất béo"};
 
 const WEEKS = [
-  {w:1,label:"Bột loãng",meals:1,base:"Bột HiPP chỉ pha, không nấu: sữa HiPP ấm đổ vào bột, khuấy mịn, chờ 1–2 phút."},
-  {w:2,label:"Bột đặc dần",meals:1,base:"Bột HiPP pha sữa HiPP. Từ ngày 10 thêm ½ tcf dầu mỗi bữa."},
+  {w:1,label:"Bột loãng",meals:1,base:"Bột HiPP chỉ pha, không nấu: sữa Kendamil ấm đổ vào bột, khuấy mịn, chờ 1–2 phút."},
+  {w:2,label:"Bột đặc dần",meals:1,base:"Bột HiPP pha sữa Kendamil. Từ ngày 10 thêm ½ tcf dầu mỗi bữa."},
   {w:3,label:"Cháo rây",meals:1,base:"Cháo nền mỗi sáng: 1½ thìa canh gạo (~18 g) + 150 ml nước, nấu và xay còn ~90 ml."},
   {w:4,label:"Cháo đặc",meals:1,base:"Vẫn 1 bữa/ngày, mỗi ngày đổi rau củ hoặc thịt. Cháo nền: 2 thìa canh gạo (~25 g) + 200 ml nước, nấu nhừ, xay còn ~120 ml."},
   {w:5,label:"Tròn 7 tháng",meals:2,base:"30/11–01/12 vẫn 1 bữa. Từ 02/12 Mochi tròn 7 tháng, ăn 2 bữa cùng một món: sáng nấu 1 nồi cho cả ngày, 3 thìa canh gạo (~40 g) + 250 ml nước → ~220 ml cháo nền, thịt rau cân đủ cho 2 bữa, nấu chung rồi chia đôi. Phần chiều múc ra hộp sạch, nguội thì cất ngăn mát, hâm sôi lại trước khi ăn. Từ 04/12 thử thịt gà."},
@@ -600,12 +600,12 @@ const WEEKS = [
 
 // Mỗi khối: ngày from–to, món mới, các bữa {t: tên, r: công thức, y: thành phẩm ml, e: bé ăn ml, n: ghi chú, w: gram cân sống mỗi bữa}
 const PLAN = [
-  {from:1,to:3,nf:"gao",meals:[{t:"Bột gạo",r:"1½ tcf bột HiPP + 30 ml sữa HiPP",y:30,e:"10–20",n:"Ngày 1 chỉ 2–3 tcf"}]},
-  {from:4,to:6,nf:"bido",meals:[{t:"Bột bí đỏ",r:"1½ tcf bột + 25 ml sữa HiPP + 10 g bí đỏ hấp nghiền",y:35,e:"20–30",w:[["bí đỏ đã gọt vỏ",10]]}]},
-  {from:7,to:7,nf:"khoailang",meals:[{t:"Bột khoai lang",r:"1½ tcf bột + 25 ml sữa HiPP + 10 g khoai lang hấp nghiền",y:35,e:"20–30",w:[["khoai lang đã gọt vỏ",10]]}]},
-  {from:8,to:9,meals:[{t:"Bột khoai lang",r:"1 thìa canh bột + 40 ml sữa HiPP + 15 g khoai lang hấp nghiền",y:50,e:"30–40",w:[["khoai lang đã gọt vỏ",15]]}]},
-  {from:10,to:12,nf:"longdo",meals:[{t:"Bột bí đỏ lòng đỏ",r:"1 thìa canh bột + 45 ml sữa HiPP + 15 g bí đỏ + lòng đỏ + ½ tcf dầu mắc ca",y:60,e:"40–50",n:"Lòng đỏ: ngày 10 cho ¼, ngày 11–12 cho ½",w:[["bí đỏ đã gọt vỏ",15]]}]},
-  {from:13,to:14,nf:"raungot",meals:[{t:"Bột rau ngót lòng đỏ",r:"1 thìa canh bột + 55 ml sữa HiPP + 10 g lá rau ngót luộc xay + ½ lòng đỏ + ½ tcf dầu ô liu",y:70,e:"50–60",w:[["lá rau ngót",10]]}]},
+  {from:1,to:3,nf:"gao",meals:[{t:"Bột gạo",r:"1½ tcf bột HiPP + 30 ml sữa Kendamil",y:30,e:"10–20",n:"Ngày 1 chỉ 2–3 tcf"}]},
+  {from:4,to:6,nf:"bido",meals:[{t:"Bột bí đỏ",r:"1½ tcf bột + 25 ml sữa Kendamil + 10 g bí đỏ hấp nghiền",y:35,e:"20–30",w:[["bí đỏ đã gọt vỏ",10]]}]},
+  {from:7,to:7,nf:"khoailang",meals:[{t:"Bột khoai lang",r:"1½ tcf bột + 25 ml sữa Kendamil + 10 g khoai lang hấp nghiền",y:35,e:"20–30",w:[["khoai lang đã gọt vỏ",10]]}]},
+  {from:8,to:9,meals:[{t:"Bột khoai lang",r:"1 thìa canh bột + 40 ml sữa Kendamil + 15 g khoai lang hấp nghiền",y:50,e:"30–40",w:[["khoai lang đã gọt vỏ",15]]}]},
+  {from:10,to:12,nf:"longdo",meals:[{t:"Bột bí đỏ lòng đỏ",r:"1 thìa canh bột + 45 ml sữa Kendamil + 15 g bí đỏ + lòng đỏ + ½ tcf dầu mắc ca",y:60,e:"40–50",n:"Lòng đỏ: ngày 10 cho ¼, ngày 11–12 cho ½",w:[["bí đỏ đã gọt vỏ",15]]}]},
+  {from:13,to:14,nf:"raungot",meals:[{t:"Bột rau ngót lòng đỏ",r:"1 thìa canh bột + 55 ml sữa Kendamil + 10 g lá rau ngót luộc xay + ½ lòng đỏ + ½ tcf dầu ô liu",y:70,e:"50–60",w:[["lá rau ngót",10]]}]},
   {from:15,to:15,meals:[{t:"Cháo rau ngót lòng đỏ",r:"Cháo nền + 10 g lá rau ngót + ½ lòng đỏ + ½ tcf dầu ô liu",y:100,e:"~60",w:[["lá rau ngót",10]]}]},
   {from:16,to:18,nf:"lon",meals:[{t:"Cháo thịt lợn bí đỏ",r:"Cháo nền + 15 g thịt lợn nạc + 15 g bí đỏ + 1 tcf dầu mắc ca",y:110,e:"60–80",n:"Ngày 16 dùng nửa lượng thịt (~8 g)",w:[["thịt lợn nạc",15],["bí đỏ đã gọt vỏ",15]]}]},
   {from:19,to:21,nf:"bo",meals:[{t:"Cháo bò khoai lang",r:"Cháo nền + 15 g thịt bò thăn + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"70–90",n:"Ngày 19 dùng nửa lượng thịt (~8 g)",w:[["thịt bò thăn",15],["khoai lang đã gọt vỏ",20]]}]},
@@ -720,7 +720,7 @@ const PLAN = [
 ];
 
 const SHOP = [
-  {w:1,trips:[{d:-1,label:"Lần 1",items:["Bột HiPP gạo nhũ nhi · 1 hộp","Sữa HiPP số 2 (nếu sắp hết)","Bí đỏ · 200 g","Khoai lang · 250 g","Dầu ăn dặm (ô liu hoặc gấc) · 1 chai"]}]},
+  {w:1,trips:[{d:-1,label:"Lần 1",items:["Bột HiPP gạo nhũ nhi · 1 hộp","Sữa Kendamil Organic số 2 (nếu sắp hết)","Bí đỏ · 200 g","Khoai lang · 250 g","Dầu ăn dặm (ô liu hoặc gấc) · 1 chai"]}]},
   {w:2,trips:[{d:6,label:"Lần 1",items:["Trứng gà · 6 quả","Bí đỏ · 100 g"]},{d:10,label:"Lần 2",items:["Rau ngót · 1 bó nhỏ (cần ~30 g lá)"]}]},
   {w:3,trips:[{d:13,label:"Lần 1",items:["Gạo tẻ ngon · 1 kg","Thịt lợn nạc thăn · 150 g → chia 9 phần ~15 g, trữ đông","Thịt bò thăn · 100 g → chia 5 phần ~15 g, trữ đông","Bí đỏ · 100 g","Khoai lang · 150 g"]}]},
   {w:4,trips:[{d:20,label:"Lần 1",items:["Cá hồi phi lê · 100 g → cắt 6 miếng ~15 g, trữ đông (3 miếng dư, dùng trong 2 tuần)","Rau ngót · 1 bó nhỏ (ngày 22 cần ~10 g lá)","Bí đỏ · 100 g (ngày 23, 25)","Khoai lang · 1 củ ~150 g (ngày 24, 26)"]},{d:23,label:"Lần 2",items:["Rau ngót · 1 bó nhỏ (ngày 27 cần ~10 g lá)","Bí đỏ · 100 g (ngày 28)"]}]},
@@ -1165,7 +1165,7 @@ const SWAPS=[
 function renderGuide(){
   const g=(t,b,open)=>`<details class="g"${open?" open":""}><summary>${t}</summary><div class="gb">${b}</div></details>`;
   let h="";
-  h+=g("Nguyên tắc",`<ul><li>Mỗi 3 ngày 1 món mới, cho ăn buổi sáng để theo dõi.</li><li>Từ khi ăn 2 bữa: 2 bữa trong ngày cùng một món (nấu 1 nồi chia đôi), sang ngày khác đổi rau củ hoặc thịt để bé không ngán. Đang thử món mới thì giữ nguyên món mới đó 3 ngày, chỉ đổi phần rau củ đã quen.</li><li>Giữ nguyên các cữ bú mẹ và cữ sữa HiPP; ăn dặm khoảng 1 giờ sau bú.</li><li>Không muối, nước mắm, hạt nêm, đường trước 1 tuổi. Có đạm thì thêm dầu.</li><li>Bé quay đầu, ngậm miệng là dừng. Không ép.</li><li>Men vi sinh, DHA không trộn vào bột còn nóng.</li><li>Hỏi bác sĩ nhi về liều sắt khi bé ăn thịt bò, lòng đỏ.</li></ul>`,true);
+  h+=g("Nguyên tắc",`<ul><li>Mỗi 3 ngày 1 món mới, cho ăn buổi sáng để theo dõi.</li><li>Từ khi ăn 2 bữa: 2 bữa trong ngày cùng một món (nấu 1 nồi chia đôi), sang ngày khác đổi rau củ hoặc thịt để bé không ngán. Đang thử món mới thì giữ nguyên món mới đó 3 ngày, chỉ đổi phần rau củ đã quen.</li><li>Giữ nguyên các cữ bú mẹ và cữ sữa Kendamil; ăn dặm khoảng 1 giờ sau bú.</li><li>Không muối, nước mắm, hạt nêm, đường trước 1 tuổi. Có đạm thì thêm dầu.</li><li>Bé quay đầu, ngậm miệng là dừng. Không ép.</li><li>Men vi sinh, DHA không trộn vào bột còn nóng.</li><li>Hỏi bác sĩ nhi về liều sắt khi bé ăn thịt bò, lòng đỏ.</li></ul>`,true);
   h+=g("Nấu nền",`<ul><li><b>Bột HiPP:</b> chỉ pha, không nấu, không hâm lò vi sóng. Bé ăn dở thì bỏ.</li><li><b>Cháo rây:</b> tối ngâm gạo; sáng nấu lửa nhỏ 30–40 phút (nồi áp suất 15 phút), xay mịn.</li><li><b>Củ:</b> hấp 10–15 phút, nghiền mịn.</li><li><b>Rau ngót:</b> luộc lá 3–4 phút, xay thật mịn.</li><li><b>Lòng đỏ:</b> luộc 10 phút cho chín hẳn.</li><li><b>Thịt:</b> rã đông qua đêm, dầm tơi với nước lạnh, thả vào cháo sôi, nấu 5–7 phút, xay lại.</li><li><b>Cá:</b> hấp 7–10 phút, bóp kỹ tìm xương.</li><li><b>Dầu:</b> cho vào bát sau khi tắt bếp.</li></ul>`);
   h+=g("Thiếu nguyên liệu thì thay",SWAPS.map(([f,alts])=>`<div class="swap"><div class="from">${f}</div>${alts.map(([a,y,c])=>`<div class="alt"><span class="tag ${y?"y":""}">${a}${y?" ✓":""}</span><span class="small">${c}</span></div>`).join("")}</div>`).join("")+`<p class="small muted">✓ là món Mochi đã ăn. Món chưa ăn coi như món mới: cho ít, theo dõi 3 ngày, không thử 2 món mới cùng lúc.</p>`);
   h+=g("Dị ứng: khi nào cần lo",`<ul><li><b>Bình thường:</b> phân đổi màu theo món, hơi táo, phân sẫm do sắt.</li><li><b>Dừng món, hỏi bác sĩ:</b> mẩn đỏ, mề đay, nôn, tiêu chảy sau món mới.</li><li style="color:var(--danger)"><b>Đi cấp cứu ngay:</b> sưng môi/mặt, khò khè, khó thở, lừ đừ.</li><li><b>Hóc nghẹn:</b> bé ọe, đỏ mặt nhưng còn ho là bình thường. Bé im lặng, không ho, tím tái là hóc — sơ cứu ngay.</li></ul>`);
@@ -1174,7 +1174,7 @@ function renderGuide(){
 <li><b>Mỗi bữa:</b> 1 loại đạm (thịt, cá, trứng hoặc đậu phụ) + 1 rau củ + 1 tcf dầu. Dầu giúp tăng năng lượng cho cân nặng và giúp hấp thu vitamin A, D.</li>
 <li><b>Mỗi tuần:</b> thịt bò 2–3 ngày (sắt, kẽm: tăng chiều cao và phát triển não), cá hồi 2 ngày (DHA, omega-3: não và mắt), trứng 1–2 ngày (choline trong lòng đỏ: trí nhớ), thịt lợn hoặc gà xen kẽ.</li>
 <li><b>Rau củ đủ màu:</b> màu cam (bí đỏ, cà rốt, khoai lang) có vitamin A; rau lá xanh và súp lơ có folate, vitamin C giúp hấp thu sắt từ thịt.</li>
-<li><b>Sữa vẫn là nguồn chính đến 1 tuổi</b> (năng lượng, canxi, chất béo). Giữ đủ các cữ bú mẹ và cữ HiPP, không bớt sữa để ăn dặm.</li>
+<li><b>Sữa vẫn là nguồn chính đến 1 tuổi</b> (năng lượng, canxi, chất béo). Giữ đủ các cữ bú mẹ và cữ Kendamil, không bớt sữa để ăn dặm.</li>
 <li><b>Ngũ cốc khác ngoài gạo (từ 7 tháng):</b> yến mạch, hạt kê ăn được, thay một phần gạo trong cháo nền, mỗi loại thử 3 ngày như món mới. Yến mạch nhiều chất xơ, sắt, kẽm; kê dễ tiêu, nhiều magie. <b>Gạo nếp chưa nên dùng</b>: dẻo, khó tiêu, dễ đầy bụng; từ 9–10 tháng có thể trộn ít (1 phần nếp : 4 phần tẻ). Không dùng ngũ cốc ăn liền có đường, sữa bột ngũ cốc pha sẵn.</li>
 <li><b>Dầu:</b> dùng xen kẽ theo món. Món có rau lá xanh hoặc súp lơ cho <b>dầu ô liu</b> (vị nhẹ, nhiều vitamin E); món có bí đỏ, khoai lang, cà rốt cho <b>dầu mắc ca</b> (vị bùi, hợp với củ). Ngày ăn cá hồi chỉ dùng <b>bơ ghee</b> để áp chảo, không thêm dầu. Mỗi bữa 1 tcf, cho sau khi tắt bếp, không đun dầu ô liu ở lửa to.</li>
 <li><b>Canxi và vitamin D cho xương:</b> từ sữa, đậu phụ, kèm D3K2 đang uống.</li>
@@ -1225,7 +1225,7 @@ function renderReport(){
    <div class="rh">${logo}<div><div class="rt">Báo cáo ăn dặm · Mochi</div><div class="rs">Bé gái · sinh 02/05/2026 · hôm nay ${dm(t)}/${t.getFullYear()} · ${a.m} tháng ${a.days} ngày</div><div class="rs">Ăn dặm từ 02/11/2026${n>=1?` · ngày thứ ${n}`:" (chưa bắt đầu)"} · kiểu truyền thống</div></div></div>
    <h5>Tóm tắt</h5>
    <div class="rk"><div><b>${R.logs.length}</b><span>bữa đã ghi</span></div><div><b>${R.avg||"—"}${R.avg?" ml":""}</b><span>TB/ngày (${R.days||0} ngày gần nhất)</span></div><div><b>${R.reacts.length}</b><span>lần có phản ứng</span></div></div>
-   <p style="margin:8px 0 0">Sữa: bú mẹ theo nhu cầu + 1 cữ sữa HiPP/ngày. Đang dùng: sắt, vitamin D3K2, DHA, men vi sinh.</p>
+   <p style="margin:8px 0 0">Sữa: bú mẹ theo nhu cầu + 1 cữ sữa Kendamil/ngày. Đang dùng: sắt, vitamin D3K2, DHA, men vi sinh.</p>
    <h5>Cân nặng</h5>${R.ws.length?`<table><thead><tr><th>Ngày</th><th>Tuổi</th><th>kg</th><th>cm</th><th>Tăng</th></tr></thead><tbody>${wrows}</tbody></table>`:`<p style="margin:0;color:#7A6370">Chưa ghi lần cân nào.</p>`}
    ${R.ws.length?`<p style="margin:6px 0 0">${esc(whoBandText(R.ws[R.ws.length-1]).t)} <span style="color:#7A6370">(chuẩn WHO, bé gái)</span></p>`:""}
    <h5>7 ngày gần nhất</h5>
@@ -1267,8 +1267,8 @@ function contextText(){
   const ws=R.ws.slice(-3).map(w=>`${w.date}: ${w.kg} kg${w.cm?", "+w.cm+" cm":""}`).join("; ")||"chưa ghi";
   return `THÔNG TIN BÉ
 - Mochi, bé gái, sinh 02/05/2026. Hôm nay ${iso(t)}, bé ${a.m} tháng ${a.days} ngày.
-- Ăn dặm kiểu truyền thống Việt Nam từ 02/11/2026${n>=1?` (hôm nay là ngày thứ ${n})`:" (chưa bắt đầu)"}. Bột HiPP gạo pha sữa HiPP tuần 1–2, cháo rây từ tuần 3, 1 bữa/ngày đến hết 01/12, 2 bữa/ngày từ 02/12 (tròn 7 tháng).
-- Sữa: bú mẹ theo nhu cầu + 1 cữ sữa HiPP/ngày. Đang dùng sắt, D3K2, DHA, men vi sinh.
+- Ăn dặm kiểu truyền thống Việt Nam từ 02/11/2026${n>=1?` (hôm nay là ngày thứ ${n})`:" (chưa bắt đầu)"}. Bột HiPP gạo pha sữa Kendamil tuần 1–2, cháo rây từ tuần 3, 1 bữa/ngày đến hết 01/12, 2 bữa/ngày từ 02/12 (tròn 7 tháng).
+- Sữa: bú mẹ theo nhu cầu + 1 cữ sữa Kendamil/ngày. Đang dùng sắt, D3K2, DHA, men vi sinh.
 - Mục tiêu của bố mẹ: phát triển toàn diện, tăng cân tốt. Gia đình không có tiền sử dị ứng. Đi chợ 1–2 lần/tuần, nấu tươi mỗi ngày, thịt cá trữ đông theo phần.
 - Món đã ăn ổn: ${st.ok.join(", ")||"chưa có"}
 - Đang thử: ${st.trying.join(", ")||"không"}
@@ -1501,7 +1501,7 @@ function cookSteps(m){
   if(ps.includes("ca")&&/ghee/.test(t))S.push({h:"Áp chảo cá",x:"Chảo chống dính lửa vừa, cho ½ tcf bơ ghee. Áp miếng cá mỗi mặt 3–4 phút đến khi chín đục, không để cháy xém. Gỡ nhỏ, bóp kỹ bằng tay để tìm xương, trộn cả phần ghee trong chảo vào cháo.",min:4});
   else if(ps.includes("ca"))S.push({h:"Hấp cá",x:"Hấp miếng cá đến khi chín đều. Gỡ nhỏ, bóp kỹ bằng tay để tìm xương.",min:8});
   if(isBot){
-    S.push({h:"Pha bột",x:"Pha sữa HiPP ấm theo hộp. Cho bột vào bát, đổ sữa, khuấy mịn rồi chờ bột nở.",min:2});
+    S.push({h:"Pha bột",x:"Pha sữa Kendamil ấm theo hộp. Cho bột vào bát, đổ sữa, khuấy mịn rồi chờ bột nở.",min:2});
   } else {
     S.push({h:"Nấu cháo nền",x:/yến mạch/.test(t)?"Gạo đã ngâm cho vào nồi với nước, đun lửa nhỏ. Khi gạo nở bung thì cho yến mạch vào, khuấy đều, nấu thêm 10 phút.":/kê/.test(t)?"Gạo và kê đã ngâm cho vào nồi với nước, đun lửa nhỏ đến khi nhừ hẳn, thỉnh thoảng khuấy cho khỏi dính.":"Gạo đã ngâm cho vào nồi với nước theo công thức, đun lửa nhỏ, thỉnh thoảng khuấy cho khỏi dính.",min:30});
     const meat=ps.filter(p=>p!=="ca");
@@ -1597,7 +1597,7 @@ function swapCompose(st){
   const name=(dam==="longdo"||dam==="trung"?[head,...veg.map(vshort),dn]:[head,dn,...veg.map(vshort)]).filter(Boolean).join(" ");
   const parts=[];
   if(base==="chao") parts.push(`~${Math.max(40,orig.y-30)} ml cháo nền`);
-  else parts.push(`1½–2 tcf bột HiPP + 30 ml sữa HiPP`);
+  else parts.push(`1½–2 tcf bột HiPP + 30 ml sữa Kendamil`);
   if(dam){ if(bot&&dam==="longdo") parts.push("¼–½ lòng đỏ trứng chín kỹ"); else if(dam==="ca") parts.push(`${bot?Math.min(15,ap.g):ap.g} g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương`); else parts.push(pamt(dam,bot?Math.min(15,ap.g):ap.g)); }
   veg.forEach(v=>parts.push(bot?`10 g ${vshort(v)} ${FOODS[v].g==="rau"?"luộc xay mịn":"hấp nghiền"}`:vamt(v,ap)));
   if(beo) parts.push("¼ tcf bơ đậu phộng nguyên chất pha loãng");

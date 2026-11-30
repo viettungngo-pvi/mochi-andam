@@ -21,7 +21,7 @@ Mọi lượng thịt, cá, rau củ ghi theo gram cân sống cho từng bữa 
 
 | Tuần | Ngày | Nền | Món mới |
 | --- | --- | --- | --- |
-| 1 | 02–08/11 | Bột HiPP gạo pha sữa HiPP, 1 bữa | Gạo, bí đỏ, khoai lang |
+| 1 | 02–08/11 | Bột HiPP gạo pha sữa Kendamil, 1 bữa | Gạo, bí đỏ, khoai lang |
 | 2 | 09–15/11 | Bột đặc dần, 1 bữa | Lòng đỏ trứng, rau ngót |
 | 3 | 16–22/11 | Cháo rây, 1 bữa | Thịt lợn, thịt bò |
 | 4 | 23–29/11 | Cháo đặc, 1 bữa, đổi rau củ mỗi ngày | Cá hồi |

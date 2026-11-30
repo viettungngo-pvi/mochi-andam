@@ -48,7 +48,7 @@ PLAN2 = {32: 'ca', 33: 'ga', 34: 'ga', 35: 'ga', 36: 'bo', 37: 'ca', 38: 'longdo
 
 
 NEW_FOOD = {
-    1: "Mai Mochi bắt đầu ăn dặm! Bột HiPP gạo pha sữa HiPP, ngày 1 chỉ 2–3 thìa cà phê.",
+    1: "Mai Mochi bắt đầu ăn dặm! Bột HiPP gạo pha sữa Kendamil, ngày 1 chỉ 2–3 thìa cà phê.",
     4: "Mai bắt đầu món mới: bí đỏ (hấp sáng mai, 10 g).",
     7: "Mai bắt đầu món mới: khoai lang (hấp sáng mai, 10 g).",
     10: "Mai bắt đầu món mới: lòng đỏ trứng, chỉ ¼ lòng đỏ, luộc chín kỹ 10 phút.",
@@ -72,7 +72,7 @@ NEW_FOOD = {
 
 # Đi chợ: (số ngày của bữa đầu tiên dùng đồ, tiêu đề, danh sách)
 SHOP = [
-    (0, "Đi chợ tuần 1", "Bột HiPP gạo nhũ nhi 1 hộp; sữa HiPP số 2 nếu sắp hết; bí đỏ 200 g; khoai lang 250 g; dầu ăn dặm 1 chai"),
+    (0, "Đi chợ tuần 1", "Bột HiPP gạo nhũ nhi 1 hộp; sữa Kendamil Organic số 2 nếu sắp hết; bí đỏ 200 g; khoai lang 250 g; dầu ăn dặm 1 chai"),
     (7, "Đi chợ tuần 2", "Trứng gà 6 quả; bí đỏ 100 g"),
     (11, "Đi chợ lần 2 (tuần 2)", "Rau ngót 1 bó nhỏ (cần ~30 g lá)"),
     (14, "Đi chợ tuần 3", "Gạo tẻ 1 kg; thịt lợn nạc thăn 150 g (chia 9 phần ~15 g, trữ đông); thịt bò thăn 100 g (chia 5 phần ~15 g, trữ đông); bí đỏ 100 g; khoai lang 150 g"),
