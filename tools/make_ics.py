@@ -64,6 +64,8 @@ NEW_FOOD = {
     45: "Mai bắt đầu món mới: trứng cả quả (có lòng trắng), ngày đầu mỗi bữa ¼ quả, luộc chín kỹ 10 phút.",
     48: "Mai bắt đầu món mới: mồng tơi, ngày đầu mỗi bữa 10 g lá.",
     51: "Mai bắt đầu món mới: súp lơ xanh, ngày đầu mỗi bữa 10 g hoa, hấp mềm rồi nghiền.",
+    57: "Mai bắt đầu món mới: yến mạch, ngày đầu cả nồi chỉ 1–2 thìa cà phê.",
+    60: "Mai bắt đầu món mới: hạt kê, ngày đầu cả nồi chỉ 1–2 thìa cà phê. Tối nay ngâm kê cùng gạo.",
     54: "Mai bắt đầu món mới: bơ đậu phộng (dễ dị ứng): chỉ ¼ tcf vào bữa sáng, theo dõi kỹ 2 giờ sau ăn.",
     25: "Mai bắt đầu món mới: cá hồi, chỉ dùng nửa lượng (~8 g), gỡ kỹ xương.",
 }
@@ -82,7 +84,7 @@ SHOP = [
     (42, "Đi chợ tuần 7 (đồ cả tuần)", "Thịt bò 50 g (2 phần); cá hồi 50 g (2 miếng); đậu phụ non 1 bìa; rau ngót 1 bó; khoai lang 1 củ; bí đỏ 100 g; cà rốt 1 củ"),
     (44, "Đi chợ lần 2 (tuần 7)", "Đậu phụ non 1 bìa; cải ngọt 1 bó nhỏ; mồng tơi 1 bó nhỏ"),
     (49, "Đi chợ tuần 8 (đồ cả tuần)", "Thịt bò 100 g (4 phần); cá hồi 100 g (4 miếng); thịt lợn 50 g (2 phần); thịt gà 50 g (2 phần); trứng gà 4 quả; mồng tơi 1 bó; súp lơ xanh 1 bông nhỏ; bí đỏ 100 g; cà rốt 1 củ; khoai lang 1 củ; bơ đậu phộng nguyên chất 1 hũ nhỏ"),
-    (56, "Đi chợ tuần 9 (đồ cả tuần)", "Thịt bò 100 g (4 phần); cá hồi 100 g (4 miếng); thịt gà 50 g (2 phần); thịt lợn 50 g (2 phần); cải ngọt 1 bó; cà rốt 2 củ; khoai lang 1 củ; bí đỏ 100 g"),
+    (56, "Đi chợ tuần 9 (đồ cả tuần)", "Thịt bò 100 g (4 phần); cá hồi 100 g (4 miếng); thịt gà 50 g (2 phần); thịt lợn 50 g (2 phần); cải ngọt 1 bó; cà rốt 2 củ; khoai lang 1 củ; bí đỏ 100 g; yến mạch cán dẹt không đường 1 gói nhỏ; hạt kê 100 g"),
     (59, "Đi chợ lần 2 (tuần 9)", "Mồng tơi 1 bó nhỏ"),
 ]
 
