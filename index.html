@@ -284,6 +284,9 @@ details.g .gb{padding:0 16px 16px;font-size:14.5px}
 .drow{display:flex;flex-direction:column;gap:8px}
 .dlabel{font-size:12.5px;font-weight:700;color:var(--muted)}
 .mhbtns{display:flex;gap:6px}
+.adj{display:block;font-size:12.5px;font-weight:600;color:var(--mochi-deep);margin-top:2px}
+.adj.ok{color:var(--matcha)}
+.checklist li.covered .cbx{width:22px;height:22px;border-radius:7px;background:var(--matcha-soft);color:var(--matcha);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0 8px}
 .tbl th,.tbl td{text-align:left;vertical-align:top;padding:7px 6px;border-bottom:1px dashed var(--line)}
 .tbl th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -1098,18 +1101,42 @@ function openWeekICS(start){
 }
 
 /* ---------- Đi chợ ---------- */
+/* Ngăn đá dùng trước cho những ngày gần nhất; món đi chợ chỉ mua phần còn thiếu */
+let SHOP_ADJ={};
+function itemMeat(text){
+  const m=String(text).match(/(?:chia|cắt)\s+(\d+)\s+(phần|miếng)(?:\s*~(\d+)\s*g)?/i); if(!m) return null;
+  const ps=proteinsIn(String(text).replace(/^Cá[^·]*/i," cá ")); if(!ps.length) return null;
+  const days=[]; (String(text).match(/\(ngày ([^)]*)\)/g)||[]).forEach(g=>g.replace(/(\d+)\s*[–-]\s*(\d+)|(\d+)/g,(x,a,b,c)=>{if(c)days.push(+c);else for(let d=+a;d<=+b;d++)days.push(d)}));
+  return {p:ps[0],n:+m[1],unit:m[2],g:m[3]?+m[3]:0,days};
+}
+function shopPlan(chk){
+  const stock=frzStock(), short={}, todayN=dayNum(new Date());
+  for(let n=Math.max(1,todayN);n<=PLAN_DAYS;n++){
+    const ms=mealsFor(dateOf(n)).meals;
+    mealGroups(ms).forEach(g=>{ if(n===todayN&&g.some(j=>Store.data.meals[mid(n,j)])) return;
+      const m=ms[g[0]]; proteinsIn(m.t+" "+m.r).forEach(p=>{const c=portionsFor(n,g.length),use=Math.min(c,Math.max(0,+stock[p]||0));stock[p]=(+stock[p]||0)-use;if(c-use>0)short[n+"|"+p]=c-use})});
+  }
+  const adj={};
+  SHOP.forEach(s=>s.trips.forEach((t,ti)=>t.items.forEach((it,i)=>{const k=`w${s.w}-${ti}-${i}`;if(chk[k])return;const im=itemMeat(it);if(!im||!im.days.length)return;
+    const need=im.days.reduce((a,d)=>a+(short[d+"|"+im.p]||0),0), buy=Math.min(im.n,need);
+    if(buy<im.n) adj[k]={buy,n:im.n,unit:im.unit,g:im.g,p:im.p,days:im.days};})));
+  return adj;
+}
 function renderShop(){
   const chk=Store.data.shop.state?.checked||{}, today=atMid(new Date());
+  SHOP_ADJ=shopPlan(chk);
   let nextFound=false, h=`<p class="small muted" style="margin:0 2px">Chủ nhật mua thịt cá cho cả tuần, chia mỗi phần đủ cho 1 ngày (2 bữa), trữ đông, dùng hết trong tuần rồi mới mua tiếp. Giữa tuần chỉ mua thêm rau lá, đậu phụ.</p>`+freezerCard(), hidden=0;
   SHOP.forEach(s=>{
     const wk=WEEKS[s.w-1]; let head=false;
     s.trips.forEach((t,ti)=>{
-      const d=dateOf(1+t.d), keys=t.items.map((_,i)=>`w${s.w}-${ti}-${i}`), done=keys.every(k=>chk[k]);
+      const d=dateOf(1+t.d), keys=t.items.map((_,i)=>`w${s.w}-${ti}-${i}`), done=keys.every(k=>chk[k]||(SHOP_ADJ[k]&&SHOP_ADJ[k].buy===0));
       const past=done||addD(d,3)<today;
       if(past&&!state.showPast){hidden++;return}
       if(!head){h+=`<h2 class="sec" style="color:${weekColor(s.w)}">Tuần ${s.w} · ${wk.label}</h2>`;head=true}
       let badge=""; if(done) badge=`<span class="badge done">Đã mua xong</span>`; else if(!nextFound&&d>=addD(today,-1)){badge=`<span class="badge next">Lần tới</span>`;nextFound=true}
-      h+=`<div class="card trip"><div class="trip-head"><div><div class="when num">${wdm(d)}</div><div class="small muted">${t.label}${t.d<0?" · trước ngày 1":""}</div></div>${badge}</div><ul class="checklist">${t.items.map((it,i)=>{const k=keys[i];return `<li class="${chk[k]?"done":""}"><input type="checkbox" class="cb" id="c-${k}" data-act="chk" data-v="${k}" ${chk[k]?"checked":""}><span><label for="c-${k}">${esc(it)}</label></span></li>`}).join("")}</ul></div>`;
+      h+=`<div class="card trip"><div class="trip-head"><div><div class="when num">${wdm(d)}</div><div class="small muted">${t.label}${t.d<0?" · trước ngày 1":""}</div></div>${badge}</div><ul class="checklist">${t.items.map((it,i)=>{const k=keys[i],a=SHOP_ADJ[k];
+        if(a&&a.buy===0) return `<li class="done covered"><span class="cbx">✓</span><span><s>${esc(it)}</s><span class="adj ok">Ngăn đá còn đủ, không cần mua</span></span></li>`;
+        return `<li class="${chk[k]?"done":""}"><input type="checkbox" class="cb" id="c-${k}" data-act="chk" data-v="${k}" ${chk[k]?"checked":""}><span><label for="c-${k}">${esc(it)}</label>${a?`<span class="adj">Ngăn đá đã có một phần: chỉ cần mua ${a.buy} ${a.unit}${a.g?` (~${a.buy*a.g} g)`:""}</span>`:""}</span></li>`}).join("")}</ul></div>`;
     });
   });
   if(hidden||state.showPast) h+=`<button class="more-trips" data-act="showpast">${state.showPast?"Ẩn các lần đã mua":`Xem ${hidden} lần đi chợ đã qua`}</button>`;
@@ -1431,7 +1458,7 @@ function proteinsIn(text){
 function frzStock(){return {...(Store.data.freezer.state||{})}}
 function freezerAdj(k,dn){const s=frzStock();s[k]=Math.max(0,(+s[k]||0)+dn);Store.set("freezer","state",s)}
 function freezerConsume(text){const ps=proteinsIn(text);if(!ps.length)return;const s=frzStock();let ch=false;ps.forEach(p=>{if((+s[p]||0)>0){s[p]=+s[p]-1;ch=true}});if(ch)Store.set("freezer","state",s)}
-function freezerFromShop(text,sign){const m=String(text).match(/(?:chia|cắt)\s+(\d+)\s+(?:phần|miếng)/i);if(!m)return;const ps=proteinsIn(text.replace(/^Cá[^·]*/i," cá "));if(!ps.length)return;const s=frzStock();s[ps[0]]=Math.max(0,(+s[ps[0]]||0)+sign*(+m[1]));Store.set("freezer","state",s);toast(sign>0?`Ngăn đá +${m[1]} ${FRZ.find(f=>f[0]===ps[0])[1].toLowerCase()}`:"Đã trừ khỏi ngăn đá")}
+function freezerFromShop(text,sign,cnt){const m=String(text).match(/(?:chia|cắt)\s+(\d+)\s+(?:phần|miếng)/i);if(!m)return;const ps=proteinsIn(text.replace(/^Cá[^·]*/i," cá "));if(!ps.length)return;const n=cnt!=null?cnt:+m[1];if(!n)return;const s=frzStock();s[ps[0]]=Math.max(0,(+s[ps[0]]||0)+sign*n);Store.set("freezer","state",s);toast(sign>0?`Ngăn đá +${n} ${FRZ.find(f=>f[0]===ps[0])[1].toLowerCase()}`:"Đã trừ khỏi ngăn đá")}
 function shopItemText(key){const m=key.match(/^w(\d+)-(\d+)-(\d+)$/);if(!m)return null;const w=SHOP.find(x=>x.w===+m[1]);return w&&w.trips[+m[2]]?w.trips[+m[2]].items[+m[3]]:null}
 // Từ ngày 36 mỗi phần trữ đông đủ cho cả ngày; ngày 31–35 đã chia theo bữa từ trước
 function portionsFor(n,k){if(n===33)return 1;return n<=35?k:1}
@@ -1448,7 +1475,7 @@ function freezerCard(){
 }
 function freezerSheetBody(){
   const s=frzStock(), need=freezerNeed();
-  return `<h4>Ngăn đá</h4><p class="small muted" style="margin:0">Tự cộng khi tick thịt cá ở danh sách đi chợ, tự trừ khi ghi bữa có món đó. Chỉnh tay nếu lệch.</p>
+  return `<h4>Ngăn đá</h4><p class="small muted" style="margin:0">Mỗi phần = đủ cho 1 ngày (~40 g thịt cá, nấu 1 lần cho 2 bữa). Phần nhỏ 15–20 g chia từ trước thì 2 phần nhỏ tính là 1. Tự cộng khi tick đi chợ, tự trừ khi ghi bữa. Ngăn đá còn đủ thì danh sách đi chợ tự bớt.</p>
    <div>${FRZ.map(([k,l,u])=>{const v=+s[k]||0,nd=need[k]||0,low=nd>v;return `<div class="frow"><div><b>${l}</b><div class="small muted">${u}</div></div><span class="need ${low?"low":""}">${nd?(low?`Thiếu ${nd-v}`:`Đủ 7 ngày`):"Chưa cần"}</span><div class="fstep"><button data-sh="frz" data-v="${k}" data-n="-1" aria-label="Bớt ${l}">−</button><output class="num">${v}</output><button data-sh="frz" data-v="${k}" data-n="1" aria-label="Thêm ${l}">+</button></div></div>`}).join("")}</div>
    <button class="btn soft" data-sh="close">Xong</button>`;
 }
@@ -1835,9 +1862,11 @@ $("#main").addEventListener("click",e=>{
 });
 $("#main").addEventListener("change",e=>{
   const b=e.target.closest('[data-act="chk"]'); if(!b) return;
-  const cur=Store.data.shop.state?.checked||{}; const checked={...cur,[b.dataset.v]:b.checked}; if(!b.checked) delete checked[b.dataset.v];
+  const k=b.dataset.v, cur=Store.data.shop.state?.checked||{}, it=shopItemText(k), a=SHOP_ADJ[k];
+  const prev=cur[k], cnt=b.checked?(a?a.buy:true):prev;
+  const checked={...cur,[k]:b.checked?cnt:false}; if(!b.checked) delete checked[k];
   Store.set("shop","state",{checked});
-  const it=shopItemText(b.dataset.v); if(it) freezerFromShop(it,b.checked?1:-1);
+  if(it) freezerFromShop(it,b.checked?1:-1,typeof cnt==="number"?cnt:null);
 });
 $("#main").addEventListener("input",e=>{if(e.target.id==="askIn")state.ask.q=e.target.value});
 $("#main").addEventListener("keydown",e=>{if(e.target.id==="askIn"&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(e.target.value)}});
