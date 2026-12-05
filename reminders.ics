@@ -506,9 +506,9 @@ DTSTAMP:20261015T000000Z
 DTSTART:20261212T124900Z
 DTEND:20261212T130400Z
 SUMMARY:Mochi: chuẩn bị cho mai
-DESCRIPTION:Rã đông 1 phần thịt gà (~40 g)\, nấu 1 lần cho cả
-  ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng ma
- i.
+DESCRIPTION:Rã đông 1 phần thịt lợn (~40 g)\, nấu 1 lần cho c
+ ả ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng
+  mai.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mochi: chuẩn bị cho mai
@@ -952,10 +952,9 @@ DTSTART:20261206T004600Z
 DTEND:20261206T011600Z
 SUMMARY:Mochi: đi chợ tuần 6 (đồ cả tuần 07–13/12)
 DESCRIPTION:Thịt bò 100 g (2 phần ~40 g)\; cá hồi 100 g (2 miếng 
- ~40 g)\; thịt lợn 50 g (1 phần)\; thịt gà 50 g (1 phần)\; trứ
- ng gà 2 quả\; cải ngọt 1 bó\; cà rốt 2 củ nhỏ\; bí đỏ 1
- 00 g. Dùng hết trong tuần. Thịt cá chia phần\, trữ đông ngay
-  khi về.
+ ~40 g)\; thịt lợn 100 g (2 phần)\; trứng gà 2 quả\; cải ngọ
+ t 1 bó\; cà rốt 2 củ nhỏ\; bí đỏ 100 g. Dùng hết trong tu
+ ần. Thịt cá chia phần\, trữ đông ngay khi về.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mochi: đi chợ tuần 6 (đồ cả tuần 07–13/12)
