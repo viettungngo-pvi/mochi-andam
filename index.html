@@ -587,8 +587,8 @@ const FOODS = {
   longdo:{n:"Lòng đỏ trứng",g:"dam",day:10}, raungot:{n:"Rau ngót",g:"rau",day:13}, lon:{n:"Thịt lợn",g:"dam",day:16},
   bo:{n:"Thịt bò",g:"dam",day:19}, ca:{n:"Cá hồi",g:"dam",day:25},
   ga:{n:"Thịt gà",g:"dam",day:33}, caingot:{n:"Cải ngọt",g:"rau",day:36},
-  carot:{n:"Cà rốt",g:"cu",day:39}, dauphu:{n:"Đậu phụ",g:"dam",day:42}, trung:{n:"Trứng cả quả",g:"dam",day:45}, mongtoi:{n:"Mồng tơi",g:"rau",day:48},
-  suplo:{n:"Súp lơ xanh",g:"cu",day:51}, yenmach:{n:"Yến mạch",g:"nen",day:57}, hatke:{n:"Hạt kê",g:"nen",day:60}, bdp:{n:"Bơ đậu phộng",g:"beo",day:54}
+  carot:{n:"Cà rốt",g:"cu",day:39}, dauphu:{n:"Đậu phụ",g:"dam",day:43}, trung:{n:"Trứng cả quả",g:"dam",day:50}, mongtoi:{n:"Mồng tơi",g:"rau",day:46},
+  suplo:{n:"Súp lơ xanh",g:"cu",day:53}, yenmach:{n:"Yến mạch",g:"nen",day:60}, hatke:{n:"Hạt kê",g:"nen"}, bdp:{n:"Bơ đậu phộng",g:"beo",day:57}
 };
 const QUEUE = ["ga","caingot","dauphu","trung","carot","mongtoi","suplo","bdp","yenmach","hatke"];
 const GROUP_NAME = {nen:"Nền",cu:"Củ",rau:"Rau xanh",dam:"Đạm",beo:"Chất béo"};
@@ -600,9 +600,9 @@ const WEEKS = [
   {w:4,label:"Cháo đặc",meals:1,base:"Vẫn 1 bữa/ngày, mỗi ngày đổi rau củ hoặc thịt. Cháo nền: 2 thìa canh gạo (~25 g) + 200 ml nước, nấu nhừ, xay còn ~120 ml."},
   {w:5,label:"Tròn 7 tháng",meals:2,base:"30/11–01/12 vẫn 1 bữa. Từ 02/12 Mochi tròn 7 tháng, ăn 2 bữa cùng một món: sáng nấu 1 nồi cho cả ngày, 3 thìa canh gạo (~40 g) + 200 ml nước → ~170 ml cháo nền đặc, thịt rau cân đủ cho 2 bữa, nấu chung rồi chia đôi. Phần chiều múc ra hộp sạch, nguội thì cất ngăn mát, hâm sôi lại trước khi ăn. Từ 04/12 thử thịt gà."},
   {w:6,label:"Cải ngọt, cà rốt",meals:2,base:"2 bữa cùng món, mỗi ngày đổi món. Mỗi bữa 20 g thịt hoặc cá cân sống. Mỗi tuần: thịt bò 2–3 ngày (sắt, kẽm cho tăng trưởng), cá hồi 2 ngày (DHA cho trí não), trứng 1–2 ngày. Cháo xay mịn nhưng không rây nữa (xem bước Chỉnh độ thô khi nấu). Sáng nấu 1 nồi, chia đôi."},
-  {w:7,label:"Đậu phụ, trứng",meals:2,base:"2 bữa cùng món. Đậu phụ, trứng thay thịt trong những ngày thử. Trứng luộc 10 phút, dầm nát cả lòng trắng lẫn lòng đỏ."},
-  {w:8,label:"Súp lơ, bơ đậu phộng",meals:2,base:"2 bữa cùng món. Súp lơ xanh: chỉ dùng phần hoa, ngâm nước muối loãng 10 phút, rửa sạch, hấp 7–8 phút đến khi mềm rồi nghiền. Bơ đậu phộng là món dễ dị ứng: ngày đầu chỉ ¼ tcf vào bữa sáng, theo dõi kỹ."},
-  {w:9,label:"Yến mạch, hạt kê",meals:2,base:"Từ 02/01 Mochi tròn 8 tháng: không xay cháo nữa, thịt băm thật nhỏ, củ dầm bằng thìa, rau lá thái nhỏ. Đổi nền cháo cho đa dạng ngũ cốc. Cháo nền gạo + yến mạch: 2 thìa canh gạo + 1 thìa canh yến mạch cán dẹt (~15 g) + 200 ml nước, yến mạch cho vào khi gạo đã nở. Cháo nền gạo + kê: 2 thìa canh gạo + 1 thìa canh hạt kê, ngâm cùng gạo từ tối hôm trước, nấu nhừ rồi xay. Mỗi loại thử 3 ngày. 02/01/2027 Mochi tròn 8 tháng: có thể tăng dần lên 130–150 ml mỗi bữa nếu bé còn đòi ăn."}
+  {w:7,label:"Đậu phụ, mồng tơi",meals:2,base:"2 bữa cùng món, nấu 1 lần cho cả ngày. Mỗi tuần chỉ thử 2 món mới. Đậu phụ thay thịt trong 3 ngày thử, nghiền nhuyễn rồi nấu cùng cháo."},
+  {w:8,label:"Trứng, súp lơ",meals:2,base:"2 bữa cùng món. Trứng cả quả luộc 10 phút, dầm nát cả lòng trắng lẫn lòng đỏ. Súp lơ xanh: chỉ dùng phần hoa, ngâm nước muối loãng 10 phút, rửa sạch, xay cùng thịt rồi nấu chung."},
+  {w:9,label:"Bơ đậu phộng, yến mạch",meals:2,base:"Từ 02/01 Mochi tròn 8 tháng: không xay cháo nữa, thịt băm thật nhỏ, củ dầm bằng thìa, rau lá thái nhỏ. Bơ đậu phộng là món dễ dị ứng: ngày đầu chỉ ¼ tcf khuấy vào bát buổi sáng. Cháo nền gạo + yến mạch: 2 thìa canh gạo + 1 thìa canh yến mạch cán dẹt (~15 g) + 200 ml nước, yến mạch cho vào khi gạo đã nở. Hạt kê để thử sau 04/01."}
 ];
 
 // Mỗi khối: ngày from–to, món mới, các bữa {t: tên, r: công thức, y: thành phẩm ml, e: bé ăn ml, n: ghi chú, w: gram cân sống mỗi bữa}
@@ -658,72 +658,72 @@ const PLAN = [
   {from:41,to:41,meals:[
     {t:"Cháo cá hồi cà rốt",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g cà rốt (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["cà rốt đã gọt vỏ",20]]},
     {t:"Cháo cá hồi cà rốt",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g cà rốt (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["cà rốt đã gọt vỏ",20]]}]},
-  {from:42,to:42,nf:"dauphu",meals:[
+  {from:42,to:42,meals:[
+    {t:"Cháo gà bí đỏ",r:"~80 ml cháo nền đặc + 20 g thịt gà bỏ da + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["thịt gà bỏ da",20],["bí đỏ đã gọt vỏ",20]]},
+    {t:"Cháo gà bí đỏ",r:"~80 ml cháo nền đặc + 20 g thịt gà bỏ da + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["thịt gà bỏ da",20],["bí đỏ đã gọt vỏ",20]]}]},
+  {from:43,to:43,nf:"dauphu",meals:[
     {t:"Cháo đậu phụ bí đỏ",r:"~80 ml cháo nền đặc + 30 g đậu phụ non nghiền + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn đậu phụ: cả ngày chỉ 30 g",w:[["đậu phụ non",30],["bí đỏ đã gọt vỏ",20]]},
     {t:"Cháo đậu phụ bí đỏ",r:"~80 ml cháo nền đặc + 30 g đậu phụ non nghiền + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn đậu phụ: cả ngày chỉ 30 g",w:[["đậu phụ non",30],["bí đỏ đã gọt vỏ",20]]}]},
-  {from:43,to:43,meals:[
+  {from:44,to:44,meals:[
     {t:"Cháo đậu phụ rau ngót",r:"~80 ml cháo nền đặc + 30 g đậu phụ non nghiền + 15 g lá rau ngót + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["đậu phụ non",30],["lá rau ngót",15]]},
     {t:"Cháo đậu phụ rau ngót",r:"~80 ml cháo nền đặc + 30 g đậu phụ non nghiền + 15 g lá rau ngót + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["đậu phụ non",30],["lá rau ngót",15]]}]},
-  {from:44,to:44,meals:[
+  {from:45,to:45,meals:[
     {t:"Cháo đậu phụ khoai lang",r:"~80 ml cháo nền đặc + 30 g đậu phụ non nghiền + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["đậu phụ non",30],["khoai lang đã gọt vỏ",20]]},
     {t:"Cháo đậu phụ khoai lang",r:"~80 ml cháo nền đặc + 30 g đậu phụ non nghiền + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["đậu phụ non",30],["khoai lang đã gọt vỏ",20]]}]},
-  {from:45,to:45,nf:"trung",meals:[
-    {t:"Cháo bí đỏ trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn cả lòng trắng: cả ngày chỉ ½ quả trứng",w:[["bí đỏ đã gọt vỏ",20]]},
-    {t:"Cháo bí đỏ trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn cả lòng trắng: cả ngày chỉ ½ quả trứng",w:[["bí đỏ đã gọt vỏ",20]]}]},
-  {from:46,to:46,meals:[
-    {t:"Cháo cà rốt trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 20 g cà rốt + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["cà rốt đã gọt vỏ",20]]},
-    {t:"Cháo cà rốt trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 20 g cà rốt + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["cà rốt đã gọt vỏ",20]]}]},
-  {from:47,to:47,meals:[
-    {t:"Cháo cải ngọt trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["lá cải ngọt",15]]},
-    {t:"Cháo cải ngọt trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["lá cải ngọt",15]]}]},
-  {from:48,to:48,nf:"mongtoi",meals:[
+  {from:46,to:46,nf:"mongtoi",meals:[
     {t:"Cháo bò mồng tơi",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn mồng tơi: cả ngày chỉ 20 g lá",w:[["thịt bò thăn",20],["lá mồng tơi",15]]},
     {t:"Cháo bò mồng tơi",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn mồng tơi: cả ngày chỉ 20 g lá",w:[["thịt bò thăn",20],["lá mồng tơi",15]]}]},
-  {from:49,to:49,meals:[
+  {from:47,to:47,meals:[
     {t:"Cháo cá hồi mồng tơi",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 15 g lá mồng tơi (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["lá mồng tơi",15]]},
     {t:"Cháo cá hồi mồng tơi",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 15 g lá mồng tơi (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["lá mồng tơi",15]]}]},
-  {from:50,to:50,meals:[
-    {t:"Cháo mồng tơi trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["lá mồng tơi",15]]},
-    {t:"Cháo mồng tơi trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["lá mồng tơi",15]]}]},
-  {from:51,to:51,nf:"suplo",meals:[
+  {from:48,to:48,meals:[
+    {t:"Cháo lợn mồng tơi",r:"~80 ml cháo nền đặc + 20 g thịt lợn nạc + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["thịt lợn nạc",20],["lá mồng tơi",15]]},
+    {t:"Cháo lợn mồng tơi",r:"~80 ml cháo nền đặc + 20 g thịt lợn nạc + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["thịt lợn nạc",20],["lá mồng tơi",15]]}]},
+  {from:49,to:49,meals:[
+    {t:"Cháo bò cà rốt",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g cà rốt + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["thịt bò thăn",20],["cà rốt đã gọt vỏ",20]]},
+    {t:"Cháo bò cà rốt",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g cà rốt + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["thịt bò thăn",20],["cà rốt đã gọt vỏ",20]]}]},
+  {from:50,to:50,nf:"trung",meals:[
+    {t:"Cháo bí đỏ trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn cả lòng trắng: cả ngày chỉ ½ quả trứng",w:[["bí đỏ đã gọt vỏ",20]]},
+    {t:"Cháo bí đỏ trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn cả lòng trắng: cả ngày chỉ ½ quả trứng",w:[["bí đỏ đã gọt vỏ",20]]}]},
+  {from:51,to:51,meals:[
+    {t:"Cháo cà rốt trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 20 g cà rốt + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["cà rốt đã gọt vỏ",20]]},
+    {t:"Cháo cà rốt trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 20 g cà rốt + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["cà rốt đã gọt vỏ",20]]}]},
+  {from:52,to:52,meals:[
+    {t:"Cháo cải ngọt trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["lá cải ngọt",15]]},
+    {t:"Cháo cải ngọt trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["lá cải ngọt",15]]}]},
+  {from:53,to:53,nf:"suplo",meals:[
     {t:"Cháo bò súp lơ",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g hoa súp lơ xanh + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn súp lơ: cả ngày chỉ 20 g hoa",w:[["thịt bò thăn",20],["hoa súp lơ xanh",20]]},
     {t:"Cháo bò súp lơ",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g hoa súp lơ xanh + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn súp lơ: cả ngày chỉ 20 g hoa",w:[["thịt bò thăn",20],["hoa súp lơ xanh",20]]}]},
-  {from:52,to:52,meals:[
+  {from:54,to:54,meals:[
     {t:"Cháo cá hồi súp lơ",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g hoa súp lơ xanh (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["hoa súp lơ xanh",20]]},
     {t:"Cháo cá hồi súp lơ",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g hoa súp lơ xanh (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["hoa súp lơ xanh",20]]}]},
-  {from:53,to:53,meals:[
+  {from:55,to:55,meals:[
     {t:"Cháo lợn súp lơ",r:"~80 ml cháo nền đặc + 20 g thịt lợn nạc + 20 g hoa súp lơ xanh + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["thịt lợn nạc",20],["hoa súp lơ xanh",20]]},
     {t:"Cháo lợn súp lơ",r:"~80 ml cháo nền đặc + 20 g thịt lợn nạc + 20 g hoa súp lơ xanh + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["thịt lợn nạc",20],["hoa súp lơ xanh",20]]}]},
-  {from:54,to:54,nf:"bdp",meals:[
-    {t:"Cháo bò bí đỏ bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g bí đỏ + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",n:"Ngày đầu ăn bơ đậu phộng: chỉ cho vào bữa sáng, ¼ tcf. Theo dõi kỹ 2 giờ sau ăn",w:[["thịt bò thăn",20],["bí đỏ đã gọt vỏ",20]]},
-    {t:"Cháo bò bí đỏ bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g bí đỏ + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",n:"Ngày đầu ăn bơ đậu phộng: chỉ cho vào bữa sáng, ¼ tcf. Theo dõi kỹ 2 giờ sau ăn",w:[["thịt bò thăn",20],["bí đỏ đã gọt vỏ",20]]}]},
-  {from:55,to:55,meals:[
+  {from:56,to:56,meals:[
+    {t:"Cháo cá hồi khoai lang",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g khoai lang (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["khoai lang đã gọt vỏ",20]]},
+    {t:"Cháo cá hồi khoai lang",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g khoai lang (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["khoai lang đã gọt vỏ",20]]}]},
+  {from:57,to:57,nf:"bdp",meals:[
+    {t:"Cháo bò bí đỏ bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g bí đỏ + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",n:"Ngày đầu ăn bơ đậu phộng: chỉ khuấy ¼ tcf vào bát buổi sáng. Theo dõi kỹ 2 giờ sau ăn",w:[["thịt bò thăn",20],["bí đỏ đã gọt vỏ",20]]},
+    {t:"Cháo bò bí đỏ bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g bí đỏ + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",n:"Ngày đầu ăn bơ đậu phộng: chỉ khuấy ¼ tcf vào bát buổi sáng. Theo dõi kỹ 2 giờ sau ăn",w:[["thịt bò thăn",20],["bí đỏ đã gọt vỏ",20]]}]},
+  {from:58,to:58,meals:[
     {t:"Cháo gà cà rốt bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g thịt gà bỏ da + 20 g cà rốt + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["thịt gà bỏ da",20],["cà rốt đã gọt vỏ",20]]},
     {t:"Cháo gà cà rốt bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g thịt gà bỏ da + 20 g cà rốt + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["thịt gà bỏ da",20],["cà rốt đã gọt vỏ",20]]}]},
-  {from:56,to:56,meals:[
+  {from:59,to:59,meals:[
     {t:"Cháo cá hồi khoai lang bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g khoai lang (không thêm dầu) + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["khoai lang đã gọt vỏ",20]]},
     {t:"Cháo cá hồi khoai lang bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g khoai lang (không thêm dầu) + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["khoai lang đã gọt vỏ",20]]}]},
-  {from:57,to:57,nf:"yenmach",meals:[
+  {from:60,to:60,nf:"yenmach",meals:[
     {t:"Cháo bò cải ngọt (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g thịt bò thăn + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn yến mạch: cả nồi chỉ cho 1–2 thìa cà phê yến mạch",w:[["thịt bò thăn",20],["lá cải ngọt",15]]},
     {t:"Cháo bò cải ngọt (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g thịt bò thăn + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn yến mạch: cả nồi chỉ cho 1–2 thìa cà phê yến mạch",w:[["thịt bò thăn",20],["lá cải ngọt",15]]}]},
-  {from:58,to:58,meals:[
+  {from:61,to:61,meals:[
     {t:"Cháo cá hồi cà rốt (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g cà rốt (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["cà rốt đã gọt vỏ",20]]},
     {t:"Cháo cá hồi cà rốt (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g cà rốt (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["cà rốt đã gọt vỏ",20]]}]},
-  {from:59,to:59,meals:[
-    {t:"Cháo gà khoai lang (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g thịt gà bỏ da + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["thịt gà bỏ da",20],["khoai lang đã gọt vỏ",20]]},
-    {t:"Cháo gà khoai lang (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g thịt gà bỏ da + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["thịt gà bỏ da",20],["khoai lang đã gọt vỏ",20]]}]},
-  {from:60,to:60,nf:"hatke",meals:[
-    {t:"Cháo cải ngọt trứng (nền kê)",r:"~80 ml cháo nền đặc gạo + kê + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn hạt kê: cả nồi chỉ cho 1–2 thìa cà phê hạt kê. Tối hôm trước ngâm kê cùng gạo",w:[["lá cải ngọt",15]]},
-    {t:"Cháo cải ngọt trứng (nền kê)",r:"~80 ml cháo nền đặc gạo + kê + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn hạt kê: cả nồi chỉ cho 1–2 thìa cà phê hạt kê. Tối hôm trước ngâm kê cùng gạo",w:[["lá cải ngọt",15]]}]},
-  {from:61,to:61,meals:[
-    {t:"Cháo bò mồng tơi bơ đậu phộng (nền kê)",r:"~80 ml cháo nền đặc gạo + kê + 20 g thịt bò thăn + 15 g lá mồng tơi + 1 tcf dầu ô liu + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["thịt bò thăn",20],["lá mồng tơi",15]]},
-    {t:"Cháo bò mồng tơi bơ đậu phộng (nền kê)",r:"~80 ml cháo nền đặc gạo + kê + 20 g thịt bò thăn + 15 g lá mồng tơi + 1 tcf dầu ô liu + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["thịt bò thăn",20],["lá mồng tơi",15]]}]},
   {from:62,to:62,meals:[
-    {t:"Cháo cá hồi bí đỏ (nền kê)",r:"~80 ml cháo nền đặc gạo + kê + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g bí đỏ (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["bí đỏ đã gọt vỏ",20]]},
-    {t:"Cháo cá hồi bí đỏ (nền kê)",r:"~80 ml cháo nền đặc gạo + kê + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 20 g bí đỏ (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["bí đỏ đã gọt vỏ",20]]}]},
+    {t:"Cháo cải ngọt trứng (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["lá cải ngọt",15]]},
+    {t:"Cháo cải ngọt trứng (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + ½ quả trứng luộc chín kỹ, dầm nát + 15 g lá cải ngọt + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["lá cải ngọt",15]]}]},
   {from:63,to:63,meals:[
-    {t:"Cháo lợn cà rốt bơ đậu phộng (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g thịt lợn nạc + 20 g cà rốt + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["thịt lợn nạc",20],["cà rốt đã gọt vỏ",20]]},
-    {t:"Cháo lợn cà rốt bơ đậu phộng (nền yến mạch)",r:"~80 ml cháo nền đặc gạo + yến mạch + 20 g thịt lợn nạc + 20 g cà rốt + 1 tcf dầu mắc ca + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["thịt lợn nạc",20],["cà rốt đã gọt vỏ",20]]}]}
+    {t:"Cháo lợn mồng tơi bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g thịt lợn nạc + 15 g lá mồng tơi + 1 tcf dầu ô liu + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["thịt lợn nạc",20],["lá mồng tơi",15]]},
+    {t:"Cháo lợn mồng tơi bơ đậu phộng",r:"~80 ml cháo nền đặc + 20 g thịt lợn nạc + 15 g lá mồng tơi + 1 tcf dầu ô liu + ½ tcf bơ đậu phộng nguyên chất, khuấy tan khi cháo còn ấm",y:120,e:"60–120",w:[["thịt lợn nạc",20],["lá mồng tơi",15]]}]}
 ];
 
 const SHOP = [
@@ -732,10 +732,10 @@ const SHOP = [
   {w:3,trips:[{d:13,label:"Lần 1",items:["Gạo tẻ ngon · 1 kg","Thịt lợn nạc thăn · 150 g → chia 9 phần ~15 g, trữ đông","Thịt bò thăn · 100 g → chia 5 phần ~15 g, trữ đông","Bí đỏ · 100 g","Khoai lang · 150 g"]}]},
   {w:4,trips:[{d:20,label:"Lần 1",items:["Cá hồi phi lê · 100 g → cắt 6 miếng ~15 g, trữ đông (3 miếng dư, dùng trong 2 tuần)","Rau ngót · 1 bó nhỏ (ngày 22 cần ~10 g lá)","Bí đỏ · 100 g (ngày 23, 25)","Khoai lang · 1 củ ~150 g (ngày 24, 26)"]},{d:23,label:"Lần 2",items:["Rau ngót · 1 bó nhỏ (ngày 27 cần ~10 g lá)","Bí đỏ · 100 g (ngày 28)"]}]},
   {w:5,trips:[{d:27,label:"Lần 1 · đồ cả tuần",items:["Thịt bò thăn · ~50 g → chia 2 phần ~15 g, trữ đông (ngày 31)","Thịt gà bỏ da (lườn hoặc đùi) · 100 g → chia 3 phần: 1 phần ~20 g (ngày 33), 2 phần ~40 g (ngày 34, 35), trữ đông","Rau ngót · 1 bó nhỏ (ngày 29)","Bí đỏ · 200 g (ngày 30, 33)","Khoai lang · 2 củ ~150 g (ngày 31, 32, 35)"]},{d:31,label:"Lần 2 · rau lá",items:["Rau ngót · 1 bó nhỏ (ngày 34)"]}]},
-  {w:6,trips:[{d:34,label:"Lần 1 · đồ cả tuần",items:["Thịt bò thăn · 100 g → chia 2 phần ~40 g (mỗi phần cho 1 ngày), trữ đông (ngày 36, 39)","Cá hồi phi lê · 100 g → cắt 2 miếng ~40 g (mỗi miếng cho 1 ngày), trữ đông (ngày 37, 41)","Thịt lợn nạc · 50 g → chia 1 phần ~40 g (mỗi phần cho 1 ngày), trữ đông (ngày 40)","Trứng gà · 6 quả (ngày 38, 45–47)","Cải ngọt · 1 bó nhỏ (ngày 36–38)","Cà rốt · 2 củ nhỏ (ngày 39–41)","Bí đỏ · 100 g (ngày 42)"]}]},
-  {w:7,trips:[{d:41,label:"Lần 1 · đồ cả tuần",items:["Thịt bò thăn · 50 g → chia 1 phần ~40 g (mỗi phần cho 1 ngày), trữ đông (ngày 48)","Cá hồi phi lê · 50 g → cắt 1 miếng ~40 g (mỗi miếng cho 1 ngày), trữ đông (ngày 49)","Đậu phụ non · 1 bìa nhỏ (ngày 42–43, ngăn mát tối đa 2 ngày)","Rau ngót · 1 bó nhỏ (ngày 43)","Khoai lang · 1 củ nhỏ (ngày 44)","Bí đỏ · 100 g (ngày 45)","Cà rốt · 1 củ nhỏ (ngày 46)"]},{d:43,label:"Lần 2 · rau lá, đậu phụ",items:["Đậu phụ non · 1 bìa nhỏ (ngày 44)","Cải ngọt · 1 bó nhỏ (ngày 47)","Mồng tơi · 1 bó nhỏ (ngày 48–49)"]}]},
-  {w:8,trips:[{d:48,label:"Lần 1 · đồ cả tuần",items:["Thịt bò thăn · 100 g → chia 2 phần ~40 g (mỗi phần cho 1 ngày), trữ đông (ngày 51, 54)","Cá hồi phi lê · 100 g → cắt 2 miếng ~40 g (mỗi miếng cho 1 ngày), trữ đông (ngày 52, 56)","Thịt lợn nạc · 50 g → chia 1 phần ~40 g (mỗi phần cho 1 ngày), trữ đông (ngày 53)","Thịt gà bỏ da · 50 g → chia 1 phần ~40 g (mỗi phần cho 1 ngày), trữ đông (ngày 55)","Trứng gà · 4 quả (ngày 50, 60)","Mồng tơi · 1 bó nhỏ (ngày 50)","Súp lơ xanh · 1 bông nhỏ (ngày 51–53, cần ~120 g hoa)","Bí đỏ · 100 g (ngày 54)","Cà rốt · 1 củ nhỏ (ngày 55)","Khoai lang · 1 củ nhỏ (ngày 56)","Bơ đậu phộng nguyên chất, không đường muối · 1 hũ nhỏ (ngày 54–56, 61, 63)"]}]},
-  {w:9,trips:[{d:55,label:"Lần 1 · đồ cả tuần",items:["Thịt bò thăn · 100 g → chia 2 phần ~40 g (mỗi phần cho 1 ngày), trữ đông (ngày 57, 61)","Cá hồi phi lê · 100 g → cắt 2 miếng ~40 g (mỗi miếng cho 1 ngày), trữ đông (ngày 58, 62)","Thịt gà bỏ da · 50 g → chia 1 phần ~40 g (mỗi phần cho 1 ngày), trữ đông (ngày 59)","Thịt lợn nạc · 50 g → chia 1 phần ~40 g (mỗi phần cho 1 ngày), trữ đông (ngày 63)","Cải ngọt · 1 bó nhỏ (ngày 57, 60)","Cà rốt · 2 củ nhỏ (ngày 58, 63)","Khoai lang · 1 củ nhỏ (ngày 59)","Bí đỏ · 100 g (ngày 62)","Yến mạch cán dẹt nguyên chất, không đường (loại nấu nhanh) · 1 gói nhỏ (ngày 57–59, 63)","Hạt kê (kê vàng đã xát vỏ) · 100 g (ngày 60–62)"]},{d:58,label:"Lần 2 · rau lá",items:["Mồng tơi · 1 bó nhỏ (ngày 61)"]}]}
+  {w:6,trips:[{d:34,label:"Chủ nhật · đồ cả tuần (07–13/12)",items:["Thịt bò thăn · 100 g → chia 2 phần ~40 g, trữ đông (ngày 36, 39)","Cá hồi phi lê · 100 g → cắt 2 miếng ~40 g, trữ đông (ngày 37, 41)","Thịt lợn nạc · 50 g → chia 1 phần ~40 g, trữ đông (ngày 40)","Thịt gà bỏ da · 50 g → chia 1 phần ~40 g, trữ đông (ngày 42)","Trứng gà · 2 quả (ngày 38)","Cải ngọt · 1 bó nhỏ (ngày 36–38)","Cà rốt · 2 củ nhỏ (ngày 39–41)","Bí đỏ · 100 g (ngày 42)"]}]},
+  {w:7,trips:[{d:41,label:"Chủ nhật · đồ cả tuần (14–20/12)",items:["Thịt bò thăn · 100 g → chia 2 phần ~40 g, trữ đông (ngày 46, 49)","Cá hồi phi lê · 50 g → cắt 1 miếng ~40 g, trữ đông (ngày 47)","Thịt lợn nạc · 50 g → chia 1 phần ~40 g, trữ đông (ngày 48)","Đậu phụ non · 1 bìa nhỏ (ngày 43–44, ngăn mát tối đa 2 ngày)","Bí đỏ · 100 g (ngày 43)","Rau ngót · 1 bó nhỏ (ngày 44)","Khoai lang · 1 củ nhỏ (ngày 45)","Cà rốt · 1 củ nhỏ (ngày 49)"]},{d:43,label:"Giữa tuần · đồ tươi",items:["Đậu phụ non · 1 bìa nhỏ (ngày 45)","Mồng tơi · 1 bó nhỏ (ngày 46–48)"]}]},
+  {w:8,trips:[{d:48,label:"Chủ nhật · đồ cả tuần (21–27/12)",items:["Thịt bò thăn · 50 g → chia 1 phần ~40 g, trữ đông (ngày 53)","Cá hồi phi lê · 100 g → cắt 2 miếng ~40 g, trữ đông (ngày 54, 56)","Thịt lợn nạc · 50 g → chia 1 phần ~40 g, trữ đông (ngày 55)","Trứng gà · 4 quả (ngày 50–52)","Bí đỏ · 100 g (ngày 50)","Cà rốt · 1 củ nhỏ (ngày 51)","Cải ngọt · 1 bó nhỏ (ngày 52)","Súp lơ xanh · 1 bông nhỏ (ngày 53–55)","Khoai lang · 1 củ nhỏ (ngày 56)"]}]},
+  {w:9,trips:[{d:55,label:"Chủ nhật · đồ cả tuần (28/12–03/01)",items:["Thịt bò thăn · 100 g → chia 2 phần ~40 g, trữ đông (ngày 57, 60)","Cá hồi phi lê · 100 g → cắt 2 miếng ~40 g, trữ đông (ngày 59, 61)","Thịt gà bỏ da · 50 g → chia 1 phần ~40 g, trữ đông (ngày 58)","Thịt lợn nạc · 50 g → chia 1 phần ~40 g, trữ đông (ngày 63)","Trứng gà · 2 quả (ngày 62)","Bơ đậu phộng nguyên chất, không đường muối · 1 hũ nhỏ (ngày 57–59, 63)","Yến mạch cán dẹt nguyên chất, không đường · 1 gói nhỏ (ngày 60–62)","Bí đỏ · 100 g (ngày 57)","Cà rốt · 2 củ nhỏ (ngày 58, 61)","Khoai lang · 1 củ nhỏ (ngày 59)","Cải ngọt · 1 bó nhỏ (ngày 60)"]},{d:58,label:"Giữa tuần · rau lá",items:["Cải ngọt · 1 bó nhỏ (ngày 62)","Mồng tơi · 1 bó nhỏ (ngày 63)"]}]}
 ];
 const PRESTART = ["Ghế ăn có đệm lưng, thìa silicone mềm, cốc có vạch ml","Nồi nhỏ chống dính, rây inox hoặc máy xay cầm tay, khay đá có nắp","Thử cho Mochi ngồi ghế ăn: đầu giữ thẳng, lưng không đổ","Hỏi bác sĩ nhi về liều sắt khi bé bắt đầu ăn thịt","Học cách sơ cứu hóc dị vật cho trẻ dưới 1 tuổi (vỗ lưng, ấn ngực)","Đi chợ tuần 1 vào Chủ nhật 01/11"];
 
@@ -1125,7 +1125,7 @@ function shopPlan(chk){
 function renderShop(){
   const chk=Store.data.shop.state?.checked||{}, today=atMid(new Date());
   SHOP_ADJ=shopPlan(chk);
-  let nextFound=false, h=`<p class="small muted" style="margin:0 2px">Chủ nhật mua thịt cá cho cả tuần, chia mỗi phần đủ cho 1 ngày (2 bữa), trữ đông, dùng hết trong tuần rồi mới mua tiếp. Giữa tuần chỉ mua thêm rau lá, đậu phụ.</p>`+freezerCard(), hidden=0;
+  let nextFound=false, h=`<p class="small muted" style="margin:0 2px">Chủ nhật mua đồ cho thứ Hai đến Chủ nhật tuần đó, dùng hết trong tuần, không để dư sang tuần sau. Thịt cá chia mỗi phần đủ cho 1 ngày (2 bữa), trữ đông. Giữa tuần chỉ mua thêm rau lá, đậu phụ nếu cần.</p>`+freezerCard(), hidden=0;
   SHOP.forEach(s=>{
     const wk=WEEKS[s.w-1]; let head=false;
     s.trips.forEach((t,ti)=>{
@@ -1196,7 +1196,7 @@ const SWAPS=[
 function renderGuide(){
   const g=(t,b,open)=>`<details class="g"${open?" open":""}><summary>${t}</summary><div class="gb">${b}</div></details>`;
   let h="";
-  h+=g("Nguyên tắc",`<ul><li>Mỗi 3 ngày 1 món mới, cho ăn buổi sáng để theo dõi.</li><li>Từ khi ăn 2 bữa: 2 bữa trong ngày cùng một món (nấu 1 nồi chia đôi), sang ngày khác đổi rau củ hoặc thịt để bé không ngán. Đang thử món mới thì giữ nguyên món mới đó 3 ngày, chỉ đổi phần rau củ đã quen.</li><li>Giữ nguyên các cữ bú mẹ và cữ sữa Kendamil; ăn dặm khoảng 1 giờ sau bú.</li><li>Không muối, nước mắm, hạt nêm, đường trước 1 tuổi. Có đạm thì thêm dầu.</li><li>Bé quay đầu, ngậm miệng là dừng. Không ép.</li><li>Men vi sinh, DHA không trộn vào bột còn nóng.</li><li>Hỏi bác sĩ nhi về liều sắt khi bé ăn thịt bò, lòng đỏ.</li></ul>`,true);
+  h+=g("Nguyên tắc",`<ul><li>Mỗi tuần thử tối đa 2 món mới, mỗi món 3 ngày liền, cho ăn buổi sáng để theo dõi.</li><li>Từ khi ăn 2 bữa: 2 bữa trong ngày cùng một món (nấu 1 nồi chia đôi), sang ngày khác đổi rau củ hoặc thịt để bé không ngán. Đang thử món mới thì giữ nguyên món mới đó 3 ngày, chỉ đổi phần rau củ đã quen.</li><li>Giữ nguyên các cữ bú mẹ và cữ sữa Kendamil; ăn dặm khoảng 1 giờ sau bú.</li><li>Không muối, nước mắm, hạt nêm, đường trước 1 tuổi. Có đạm thì thêm dầu.</li><li>Bé quay đầu, ngậm miệng là dừng. Không ép.</li><li>Men vi sinh, DHA không trộn vào bột còn nóng.</li><li>Hỏi bác sĩ nhi về liều sắt khi bé ăn thịt bò, lòng đỏ.</li></ul>`,true);
   h+=g("Nấu nền",`<ul><li><b>Bột HiPP:</b> chỉ pha, không nấu, không hâm lò vi sóng. Bé ăn dở thì bỏ.</li><li><b>Cháo rây:</b> tối ngâm gạo; sáng nấu lửa nhỏ 30–40 phút (nồi áp suất 15 phút), xay mịn.</li><li><b>Củ:</b> hấp 10–15 phút, nghiền mịn.</li><li><b>Rau ngót:</b> luộc lá 3–4 phút, xay thật mịn.</li><li><b>Lòng đỏ:</b> luộc 10 phút cho chín hẳn.</li><li><b>Thịt:</b> rã đông qua đêm, dầm tơi với nước lạnh, thả vào cháo sôi, nấu 5–7 phút, xay lại.</li><li><b>Cá:</b> hấp 7–10 phút, bóp kỹ tìm xương.</li><li><b>Dầu:</b> cho vào bát sau khi tắt bếp.</li></ul>`);
   h+=g("Thiếu nguyên liệu thì thay",SWAPS.map(([f,alts])=>`<div class="swap"><div class="from">${f}</div>${alts.map(([a,y,c])=>`<div class="alt"><span class="tag ${y?"y":""}">${a}${y?" ✓":""}</span><span class="small">${c}</span></div>`).join("")}</div>`).join("")+`<p class="small muted">✓ là món Mochi đã ăn. Món chưa ăn coi như món mới: cho ít, theo dõi 3 ngày, không thử 2 món mới cùng lúc.</p>`);
   h+=g("Dị ứng: khi nào cần lo",`<ul><li><b>Bình thường:</b> phân đổi màu theo món, hơi táo, phân sẫm do sắt.</li><li><b>Dừng món, hỏi bác sĩ:</b> mẩn đỏ, mề đay, nôn, tiêu chảy sau món mới.</li><li style="color:var(--danger)"><b>Đi cấp cứu ngay:</b> sưng môi/mặt, khò khè, khó thở, lừ đừ.</li><li><b>Hóc nghẹn:</b> bé ọe, đỏ mặt nhưng còn ho là bình thường. Bé im lặng, không ho, tím tái là hóc — sơ cứu ngay.</li></ul>`);

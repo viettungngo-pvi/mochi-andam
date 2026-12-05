@@ -505,6 +505,21 @@ UID:toi-2026-12-12-34@mochi-andam
 DTSTAMP:20261015T000000Z
 DTSTART:20261212T124900Z
 DTEND:20261212T130400Z
+SUMMARY:Mochi: chuẩn bị cho mai
+DESCRIPTION:Rã đông 1 phần thịt gà (~40 g)\, nấu 1 lần cho cả
+  ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng ma
+ i.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mochi: chuẩn bị cho mai
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toi-2026-12-13-35@mochi-andam
+DTSTAMP:20261015T000000Z
+DTSTART:20261213T124900Z
+DTEND:20261213T130400Z
 SUMMARY:Mochi: mai có món mới
 DESCRIPTION:Mai bắt đầu món mới: đậu phụ non\, ngày đầu c
  ả ngày chỉ 30 g. Mua đậu phụ tươi. Vo và ngâm gạo cho chá
@@ -516,27 +531,13 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:toi-2026-12-13-35@mochi-andam
-DTSTAMP:20261015T000000Z
-DTSTART:20261213T124900Z
-DTEND:20261213T130400Z
-SUMMARY:Mochi: chuẩn bị cho mai
-DESCRIPTION:Vo và ngâm gạo cho cháo sáng mai.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Mochi: chuẩn bị cho mai
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:toi-2026-12-14-36@mochi-andam
 DTSTAMP:20261015T000000Z
 DTSTART:20261214T124900Z
 DTEND:20261214T130400Z
 SUMMARY:Mochi: chuẩn bị cho mai
-DESCRIPTION:Vo và ngâm gạo cho cháo sáng mai. Mai đi chợ lần 2 (
- tuần 7): Đậu phụ non 1 bìa\; cải ngọt 1 bó nhỏ\; mồng tơ
- i 1 bó nhỏ.
+DESCRIPTION:Vo và ngâm gạo cho cháo sáng mai. Mai đi chợ giữa tu
+ ần 7: Đậu phụ non 1 bìa\; mồng tơi 1 bó nhỏ.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mochi: chuẩn bị cho mai
@@ -548,13 +549,11 @@ UID:toi-2026-12-15-37@mochi-andam
 DTSTAMP:20261015T000000Z
 DTSTART:20261215T124900Z
 DTEND:20261215T130400Z
-SUMMARY:Mochi: mai có món mới
-DESCRIPTION:Mai bắt đầu món mới: trứng cả quả (có lòng tr
- ắng)\, ngày đầu cả ngày ½ quả\, luộc chín kỹ 10 phút. Vo
-  và ngâm gạo cho cháo sáng mai. Kiểm tra còn trứng.
+SUMMARY:Mochi: chuẩn bị cho mai
+DESCRIPTION:Vo và ngâm gạo cho cháo sáng mai.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mochi: mai có món mới
+DESCRIPTION:Mochi: chuẩn bị cho mai
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -563,32 +562,6 @@ UID:toi-2026-12-16-38@mochi-andam
 DTSTAMP:20261015T000000Z
 DTSTART:20261216T124900Z
 DTEND:20261216T130400Z
-SUMMARY:Mochi: chuẩn bị cho mai
-DESCRIPTION:Vo và ngâm gạo cho cháo sáng mai.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Mochi: chuẩn bị cho mai
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:toi-2026-12-17-39@mochi-andam
-DTSTAMP:20261015T000000Z
-DTSTART:20261217T124900Z
-DTEND:20261217T130400Z
-SUMMARY:Mochi: chuẩn bị cho mai
-DESCRIPTION:Vo và ngâm gạo cho cháo sáng mai.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Mochi: chuẩn bị cho mai
-TRIGGER:PT0M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:toi-2026-12-18-40@mochi-andam
-DTSTAMP:20261015T000000Z
-DTSTART:20261218T124900Z
-DTEND:20261218T130400Z
 SUMMARY:Mochi: mai có món mới
 DESCRIPTION:Mai bắt đầu món mới: mồng tơi\, ngày đầu cả ng
  ày chỉ 20 g lá. Rã đông 1 phần thịt bò (~40 g)\, nấu 1 lần
@@ -601,12 +574,42 @@ TRIGGER:PT0M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:toi-2026-12-17-39@mochi-andam
+DTSTAMP:20261015T000000Z
+DTSTART:20261217T124900Z
+DTEND:20261217T130400Z
+SUMMARY:Mochi: chuẩn bị cho mai
+DESCRIPTION:Rã đông 1 miếng cá hồi (~40 g)\, nấu 1 lần cho cả
+  ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng ma
+ i.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mochi: chuẩn bị cho mai
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:toi-2026-12-18-40@mochi-andam
+DTSTAMP:20261015T000000Z
+DTSTART:20261218T124900Z
+DTEND:20261218T130400Z
+SUMMARY:Mochi: chuẩn bị cho mai
+DESCRIPTION:Rã đông 1 phần thịt lợn (~40 g)\, nấu 1 lần cho c
+ ả ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng
+  mai.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mochi: chuẩn bị cho mai
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:toi-2026-12-19-41@mochi-andam
 DTSTAMP:20261015T000000Z
 DTSTART:20261219T124900Z
 DTEND:20261219T130400Z
 SUMMARY:Mochi: chuẩn bị cho mai
-DESCRIPTION:Rã đông 1 miếng cá hồi (~40 g)\, nấu 1 lần cho cả
+DESCRIPTION:Rã đông 1 phần thịt bò (~40 g)\, nấu 1 lần cho cả
   ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng ma
  i.
 BEGIN:VALARM
@@ -620,12 +623,13 @@ UID:toi-2026-12-20-42@mochi-andam
 DTSTAMP:20261015T000000Z
 DTSTART:20261220T124900Z
 DTEND:20261220T130400Z
-SUMMARY:Mochi: chuẩn bị cho mai
-DESCRIPTION:Vo và ngâm gạo cho cháo sáng mai. Kiểm tra còn trứng
- .
+SUMMARY:Mochi: mai có món mới
+DESCRIPTION:Mai bắt đầu món mới: trứng cả quả (có lòng tr
+ ắng)\, ngày đầu cả ngày ½ quả\, luộc chín kỹ 10 phút. Vo
+  và ngâm gạo cho cháo sáng mai. Kiểm tra còn trứng.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mochi: chuẩn bị cho mai
+DESCRIPTION:Mochi: mai có món mới
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -634,14 +638,11 @@ UID:toi-2026-12-21-43@mochi-andam
 DTSTAMP:20261015T000000Z
 DTSTART:20261221T124900Z
 DTEND:20261221T130400Z
-SUMMARY:Mochi: mai có món mới
-DESCRIPTION:Mai bắt đầu món mới: súp lơ xanh\, ngày đầu cả 
- ngày chỉ 20 g hoa\, hấp mềm rồi nghiền. Rã đông 1 phần th
- ịt bò (~40 g)\, nấu 1 lần cho cả ngày\, để ngăn mát qua đ
- êm. Vo và ngâm gạo cho cháo sáng mai.
+SUMMARY:Mochi: chuẩn bị cho mai
+DESCRIPTION:Vo và ngâm gạo cho cháo sáng mai.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mochi: mai có món mới
+DESCRIPTION:Mochi: chuẩn bị cho mai
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -651,9 +652,7 @@ DTSTAMP:20261015T000000Z
 DTSTART:20261222T124900Z
 DTEND:20261222T130400Z
 SUMMARY:Mochi: chuẩn bị cho mai
-DESCRIPTION:Rã đông 1 miếng cá hồi (~40 g)\, nấu 1 lần cho cả
-  ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng ma
- i.
+DESCRIPTION:Vo và ngâm gạo cho cháo sáng mai.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mochi: chuẩn bị cho mai
@@ -665,13 +664,14 @@ UID:toi-2026-12-23-45@mochi-andam
 DTSTAMP:20261015T000000Z
 DTSTART:20261223T124900Z
 DTEND:20261223T130400Z
-SUMMARY:Mochi: chuẩn bị cho mai
-DESCRIPTION:Rã đông 1 phần thịt lợn (~40 g)\, nấu 1 lần cho c
- ả ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng
-  mai.
+SUMMARY:Mochi: mai có món mới
+DESCRIPTION:Mai bắt đầu món mới: súp lơ xanh\, ngày đầu cả 
+ ngày chỉ 20 g hoa. Rã đông 1 phần thịt bò (~40 g)\, nấu 1 l
+ ần cho cả ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho c
+ háo sáng mai.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mochi: chuẩn bị cho mai
+DESCRIPTION:Mochi: mai có món mới
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -680,14 +680,13 @@ UID:toi-2026-12-24-46@mochi-andam
 DTSTAMP:20261015T000000Z
 DTSTART:20261224T124900Z
 DTEND:20261224T130400Z
-SUMMARY:Mochi: mai có món mới
-DESCRIPTION:Mai bắt đầu món mới: bơ đậu phộng (dễ dị ứn
- g): chỉ ¼ tcf vào bữa sáng\, theo dõi kỹ 2 giờ sau ăn. Rã đ
- ông 1 phần thịt bò (~40 g)\, nấu 1 lần cho cả ngày\, để ng
- ăn mát qua đêm. Vo và ngâm gạo cho cháo sáng mai.
+SUMMARY:Mochi: chuẩn bị cho mai
+DESCRIPTION:Rã đông 1 miếng cá hồi (~40 g)\, nấu 1 lần cho cả
+  ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng ma
+ i.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mochi: mai có món mới
+DESCRIPTION:Mochi: chuẩn bị cho mai
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -697,9 +696,9 @@ DTSTAMP:20261015T000000Z
 DTSTART:20261225T124900Z
 DTEND:20261225T130400Z
 SUMMARY:Mochi: chuẩn bị cho mai
-DESCRIPTION:Rã đông 1 phần thịt gà (~40 g)\, nấu 1 lần cho cả
-  ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng ma
- i.
+DESCRIPTION:Rã đông 1 phần thịt lợn (~40 g)\, nấu 1 lần cho c
+ ả ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng
+  mai.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mochi: chuẩn bị cho mai
@@ -727,10 +726,10 @@ DTSTAMP:20261015T000000Z
 DTSTART:20261227T124900Z
 DTEND:20261227T130400Z
 SUMMARY:Mochi: mai có món mới
-DESCRIPTION:Mai bắt đầu món mới: yến mạch\, ngày đầu cả n
- ồi chỉ 1–2 thìa cà phê. Rã đông 1 phần thịt bò (~40 g)\, 
- nấu 1 lần cho cả ngày\, để ngăn mát qua đêm. Vo và ngâm g
- ạo cho cháo sáng mai.
+DESCRIPTION:Mai bắt đầu món mới: bơ đậu phộng (dễ dị ứn
+ g): chỉ ¼ tcf khuấy vào bát buổi sáng\, theo dõi kỹ 2 giờ s
+ au ăn. Rã đông 1 phần thịt bò (~40 g)\, nấu 1 lần cho cả ng
+ ày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng mai.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mochi: mai có món mới
@@ -743,7 +742,7 @@ DTSTAMP:20261015T000000Z
 DTSTART:20261228T124900Z
 DTEND:20261228T130400Z
 SUMMARY:Mochi: chuẩn bị cho mai
-DESCRIPTION:Rã đông 1 miếng cá hồi (~40 g)\, nấu 1 lần cho cả
+DESCRIPTION:Rã đông 1 phần thịt gà (~40 g)\, nấu 1 lần cho cả
   ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng ma
  i.
 BEGIN:VALARM
@@ -758,9 +757,10 @@ DTSTAMP:20261015T000000Z
 DTSTART:20261229T124900Z
 DTEND:20261229T130400Z
 SUMMARY:Mochi: chuẩn bị cho mai
-DESCRIPTION:Rã đông 1 phần thịt gà (~40 g)\, nấu 1 lần cho cả
+DESCRIPTION:Rã đông 1 miếng cá hồi (~40 g)\, nấu 1 lần cho cả
   ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng ma
- i. Mai đi chợ lần 2 (tuần 9): Mồng tơi 1 bó nhỏ.
+ i. Mai đi chợ giữa tuần 9: Cải ngọt 1 bó nhỏ\; mồng tơi 1
+  bó nhỏ.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mochi: chuẩn bị cho mai
@@ -773,9 +773,10 @@ DTSTAMP:20261015T000000Z
 DTSTART:20261230T124900Z
 DTEND:20261230T130400Z
 SUMMARY:Mochi: mai có món mới
-DESCRIPTION:Mai bắt đầu món mới: hạt kê\, ngày đầu cả nồ
- i chỉ 1–2 thìa cà phê. Tối nay ngâm kê cùng gạo. Vo và ngâ
- m gạo cho cháo sáng mai. Kiểm tra còn trứng.
+DESCRIPTION:Mai bắt đầu món mới: yến mạch\, ngày đầu cả n
+ ồi chỉ 1–2 thìa cà phê. Rã đông 1 phần thịt bò (~40 g)\, 
+ nấu 1 lần cho cả ngày\, để ngăn mát qua đêm. Vo và ngâm g
+ ạo cho cháo sáng mai.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mochi: mai có món mới
@@ -788,7 +789,7 @@ DTSTAMP:20261015T000000Z
 DTSTART:20261231T124900Z
 DTEND:20261231T130400Z
 SUMMARY:Mochi: chuẩn bị cho mai
-DESCRIPTION:Rã đông 1 phần thịt bò (~40 g)\, nấu 1 lần cho cả
+DESCRIPTION:Rã đông 1 miếng cá hồi (~40 g)\, nấu 1 lần cho cả
   ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng ma
  i.
 BEGIN:VALARM
@@ -803,9 +804,8 @@ DTSTAMP:20261015T000000Z
 DTSTART:20270101T124900Z
 DTEND:20270101T130400Z
 SUMMARY:Mochi: chuẩn bị cho mai
-DESCRIPTION:Rã đông 1 miếng cá hồi (~40 g)\, nấu 1 lần cho cả
-  ngày\, để ngăn mát qua đêm. Vo và ngâm gạo cho cháo sáng ma
- i.
+DESCRIPTION:Vo và ngâm gạo cho cháo sáng mai. Kiểm tra còn trứng
+ .
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Mochi: chuẩn bị cho mai
@@ -950,15 +950,15 @@ UID:cho-2026-12-06@mochi-andam
 DTSTAMP:20261015T000000Z
 DTSTART:20261206T004600Z
 DTEND:20261206T011600Z
-SUMMARY:Mochi: đi chợ tuần 6 (đồ cả tuần)
+SUMMARY:Mochi: đi chợ tuần 6 (đồ cả tuần 07–13/12)
 DESCRIPTION:Thịt bò 100 g (2 phần ~40 g)\; cá hồi 100 g (2 miếng 
- ~40 g)\; thịt lợn 50 g (1 phần ~40 g)\; trứng gà 6 quả\; cải 
- ngọt 1 bó\; cà rốt 2 củ nhỏ\; bí đỏ 100 g. Mỗi phần th
- ịt cá ~40 g cho cả ngày\, trữ đông\, dùng hết trong tuần. T
- hịt cá chia phần\, trữ đông ngay khi về.
+ ~40 g)\; thịt lợn 50 g (1 phần)\; thịt gà 50 g (1 phần)\; trứ
+ ng gà 2 quả\; cải ngọt 1 bó\; cà rốt 2 củ nhỏ\; bí đỏ 1
+ 00 g. Dùng hết trong tuần. Thịt cá chia phần\, trữ đông ngay
+  khi về.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mochi: đi chợ tuần 6 (đồ cả tuần)
+DESCRIPTION:Mochi: đi chợ tuần 6 (đồ cả tuần 07–13/12)
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -967,14 +967,14 @@ UID:cho-2026-12-13@mochi-andam
 DTSTAMP:20261015T000000Z
 DTSTART:20261213T004600Z
 DTEND:20261213T011600Z
-SUMMARY:Mochi: đi chợ tuần 7 (đồ cả tuần)
-DESCRIPTION:Thịt bò 50 g (1 phần ~40 g)\; cá hồi 50 g (1 miếng ~4
- 0 g)\; đậu phụ non 1 bìa\; rau ngót 1 bó\; khoai lang 1 củ\; bí
-  đỏ 100 g\; cà rốt 1 củ. Thịt cá chia phần\, trữ đông nga
- y khi về.
+SUMMARY:Mochi: đi chợ tuần 7 (đồ cả tuần 14–20/12)
+DESCRIPTION:Thịt bò 100 g (2 phần)\; cá hồi 50 g (1 miếng)\; th
+ ịt lợn 50 g (1 phần)\; đậu phụ non 1 bìa\; bí đỏ 100 g\; r
+ au ngót 1 bó\; khoai lang 1 củ\; cà rốt 1 củ. Thịt cá chia ph
+ ần\, trữ đông ngay khi về.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mochi: đi chợ tuần 7 (đồ cả tuần)
+DESCRIPTION:Mochi: đi chợ tuần 7 (đồ cả tuần 14–20/12)
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -983,12 +983,12 @@ UID:cho-2026-12-15@mochi-andam
 DTSTAMP:20261015T000000Z
 DTSTART:20261215T004600Z
 DTEND:20261215T011600Z
-SUMMARY:Mochi: đi chợ lần 2 (tuần 7)
-DESCRIPTION:Đậu phụ non 1 bìa\; cải ngọt 1 bó nhỏ\; mồng tơ
- i 1 bó nhỏ. Thịt cá chia phần\, trữ đông ngay khi về.
+SUMMARY:Mochi: đi chợ giữa tuần 7
+DESCRIPTION:Đậu phụ non 1 bìa\; mồng tơi 1 bó nhỏ. Thịt cá c
+ hia phần\, trữ đông ngay khi về.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mochi: đi chợ lần 2 (tuần 7)
+DESCRIPTION:Mochi: đi chợ giữa tuần 7
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -997,16 +997,14 @@ UID:cho-2026-12-20@mochi-andam
 DTSTAMP:20261015T000000Z
 DTSTART:20261220T004600Z
 DTEND:20261220T011600Z
-SUMMARY:Mochi: đi chợ tuần 8 (đồ cả tuần)
-DESCRIPTION:Thịt bò 100 g (2 phần ~40 g)\; cá hồi 100 g (2 miếng 
- ~40 g)\; thịt lợn 50 g (1 phần ~40 g)\; thịt gà 50 g (1 phần ~4
- 0 g)\; trứng gà 4 quả\; mồng tơi 1 bó\; súp lơ xanh 1 bông nh
- ỏ\; bí đỏ 100 g\; cà rốt 1 củ\; khoai lang 1 củ\; bơ đậu 
- phộng nguyên chất 1 hũ nhỏ. Thịt cá chia phần\, trữ đông 
- ngay khi về.
+SUMMARY:Mochi: đi chợ tuần 8 (đồ cả tuần 21–27/12)
+DESCRIPTION:Thịt bò 50 g (1 phần)\; cá hồi 100 g (2 miếng)\; th
+ ịt lợn 50 g (1 phần)\; trứng gà 4 quả\; bí đỏ 100 g\; cà r
+ ốt 1 củ\; cải ngọt 1 bó\; súp lơ xanh 1 bông nhỏ\; khoai lan
+ g 1 củ. Thịt cá chia phần\, trữ đông ngay khi về.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mochi: đi chợ tuần 8 (đồ cả tuần)
+DESCRIPTION:Mochi: đi chợ tuần 8 (đồ cả tuần 21–27/12)
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -1015,15 +1013,16 @@ UID:cho-2026-12-27@mochi-andam
 DTSTAMP:20261015T000000Z
 DTSTART:20261227T004600Z
 DTEND:20261227T011600Z
-SUMMARY:Mochi: đi chợ tuần 9 (đồ cả tuần)
-DESCRIPTION:Thịt bò 100 g (2 phần ~40 g)\; cá hồi 100 g (2 miếng 
- ~40 g)\; thịt gà 50 g (1 phần ~40 g)\; thịt lợn 50 g (1 phần ~4
- 0 g)\; cải ngọt 1 bó\; cà rốt 2 củ\; khoai lang 1 củ\; bí đ
- ỏ 100 g\; yến mạch cán dẹt không đường 1 gói nhỏ\; hạt 
- kê 100 g. Thịt cá chia phần\, trữ đông ngay khi về.
+SUMMARY:Mochi: đi chợ tuần 9 (đồ cả tuần 28/12–03/01)
+DESCRIPTION:Thịt bò 100 g (2 phần)\; cá hồi 100 g (2 miếng)\; th
+ ịt gà 50 g (1 phần)\; thịt lợn 50 g (1 phần)\; trứng gà 2 qu
+ ả\; bơ đậu phộng 1 hũ nhỏ\; yến mạch cán dẹt không đư
+ ờng 1 gói nhỏ\; bí đỏ 100 g\; cà rốt 2 củ\; khoai lang 1 c
+ ủ\; cải ngọt 1 bó. Thịt cá chia phần\, trữ đông ngay khi v
+ ề.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mochi: đi chợ tuần 9 (đồ cả tuần)
+DESCRIPTION:Mochi: đi chợ tuần 9 (đồ cả tuần 28/12–03/01)
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT
@@ -1032,12 +1031,12 @@ UID:cho-2026-12-30@mochi-andam
 DTSTAMP:20261015T000000Z
 DTSTART:20261230T004600Z
 DTEND:20261230T011600Z
-SUMMARY:Mochi: đi chợ lần 2 (tuần 9)
-DESCRIPTION:Mồng tơi 1 bó nhỏ. Thịt cá chia phần\, trữ đông 
- ngay khi về.
+SUMMARY:Mochi: đi chợ giữa tuần 9
+DESCRIPTION:Cải ngọt 1 bó nhỏ\; mồng tơi 1 bó nhỏ. Thịt cá 
+ chia phần\, trữ đông ngay khi về.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mochi: đi chợ lần 2 (tuần 9)
+DESCRIPTION:Mochi: đi chợ giữa tuần 9
 TRIGGER:PT0M
 END:VALARM
 END:VEVENT

@@ -47,10 +47,16 @@ def meals(n):
     return {"chao": True, "thaw": [f"1 {unit} {name} (~40 g), nấu 1 lần cho cả ngày"], "egg": False}
 
 
-PLAN2 = {32: 'ca', 33: 'ga', 34: 'ga', 35: 'ga', 36: 'bo', 37: 'ca', 38: 'longdo', 39: 'bo', 40: 'lon', 41: 'ca', 42: 'dauphu', 43: 'dauphu', 44: 'dauphu', 45: 'trung', 46: 'trung', 47: 'trung', 48: 'bo', 49: 'ca', 50: 'trung', 51: 'bo', 52: 'ca', 53: 'lon', 54: 'bo', 55: 'ga', 56: 'ca', 57: 'bo', 58: 'ca', 59: 'ga', 60: 'trung', 61: 'bo', 62: 'ca', 63: 'lon'}
+PLAN2 = {32: 'ca', 33: 'ga', 34: 'ga', 35: 'ga', 36: 'bo', 37: 'ca', 38: 'longdo', 39: 'bo', 40: 'lon', 41: 'ca', 42: 'ga', 43: 'dauphu', 44: 'dauphu', 45: 'dauphu', 46: 'bo', 47: 'ca', 48: 'lon', 49: 'bo', 50: 'trung', 51: 'trung', 52: 'trung', 53: 'bo', 54: 'ca', 55: 'lon', 56: 'ca', 57: 'bo', 58: 'ga', 59: 'ca', 60: 'bo', 61: 'ca', 62: 'trung', 63: 'lon'}
 
 
 NEW_FOOD = {
+    43: "Mai bắt đầu món mới: đậu phụ non, ngày đầu cả ngày chỉ 30 g. Mua đậu phụ tươi.",
+    46: "Mai bắt đầu món mới: mồng tơi, ngày đầu cả ngày chỉ 20 g lá.",
+    50: "Mai bắt đầu món mới: trứng cả quả (có lòng trắng), ngày đầu cả ngày ½ quả, luộc chín kỹ 10 phút.",
+    53: "Mai bắt đầu món mới: súp lơ xanh, ngày đầu cả ngày chỉ 20 g hoa.",
+    57: "Mai bắt đầu món mới: bơ đậu phộng (dễ dị ứng): chỉ ¼ tcf khuấy vào bát buổi sáng, theo dõi kỹ 2 giờ sau ăn.",
+    60: "Mai bắt đầu món mới: yến mạch, ngày đầu cả nồi chỉ 1–2 thìa cà phê.",
     1: "Mai Mochi bắt đầu ăn dặm! Bột HiPP gạo pha sữa Kendamil, ngày 1 chỉ 2–3 thìa cà phê.",
     4: "Mai bắt đầu món mới: bí đỏ (hấp sáng mai, 10 g).",
     7: "Mai bắt đầu món mới: khoai lang (hấp sáng mai, 10 g).",
@@ -63,13 +69,6 @@ NEW_FOOD = {
     33: "Mai bắt đầu món mới: thịt gà, ngày đầu cả ngày chỉ ~20 g.",
     36: "Mai bắt đầu món mới: cải ngọt, ngày đầu cả ngày chỉ 20 g lá.",
     39: "Mai bắt đầu món mới: cà rốt, ngày đầu cả ngày chỉ 20 g.",
-    42: "Mai bắt đầu món mới: đậu phụ non, ngày đầu cả ngày chỉ 30 g. Mua đậu phụ tươi.",
-    45: "Mai bắt đầu món mới: trứng cả quả (có lòng trắng), ngày đầu cả ngày ½ quả, luộc chín kỹ 10 phút.",
-    48: "Mai bắt đầu món mới: mồng tơi, ngày đầu cả ngày chỉ 20 g lá.",
-    51: "Mai bắt đầu món mới: súp lơ xanh, ngày đầu cả ngày chỉ 20 g hoa, hấp mềm rồi nghiền.",
-    57: "Mai bắt đầu món mới: yến mạch, ngày đầu cả nồi chỉ 1–2 thìa cà phê.",
-    60: "Mai bắt đầu món mới: hạt kê, ngày đầu cả nồi chỉ 1–2 thìa cà phê. Tối nay ngâm kê cùng gạo.",
-    54: "Mai bắt đầu món mới: bơ đậu phộng (dễ dị ứng): chỉ ¼ tcf vào bữa sáng, theo dõi kỹ 2 giờ sau ăn.",
     25: "Mai bắt đầu món mới: cá hồi, chỉ dùng nửa lượng (~8 g), gỡ kỹ xương.",
 }
 
@@ -83,12 +82,12 @@ SHOP = [
     (24, "Đi chợ lần 2 (tuần 4)", "Rau ngót 1 bó nhỏ; bí đỏ 100 g"),
     (28, "Đi chợ tuần 5 (đồ cả tuần)", "Thịt bò ~50 g (chia 2 phần ~15 g, ngày 31); thịt gà 100 g (chia 5 phần ~20 g, ngày 33–35); rau ngót 1 bó nhỏ; bí đỏ 200 g; khoai lang 2 củ. Thịt cá trữ đông, dùng hết trong tuần"),
     (32, "Đi chợ lần 2 (tuần 5)", "Rau ngót 1 bó nhỏ"),
-    (35, "Đi chợ tuần 6 (đồ cả tuần)", "Thịt bò 100 g (2 phần ~40 g); cá hồi 100 g (2 miếng ~40 g); thịt lợn 50 g (1 phần ~40 g); trứng gà 6 quả; cải ngọt 1 bó; cà rốt 2 củ nhỏ; bí đỏ 100 g. Mỗi phần thịt cá ~40 g cho cả ngày, trữ đông, dùng hết trong tuần"),
-    (42, "Đi chợ tuần 7 (đồ cả tuần)", "Thịt bò 50 g (1 phần ~40 g); cá hồi 50 g (1 miếng ~40 g); đậu phụ non 1 bìa; rau ngót 1 bó; khoai lang 1 củ; bí đỏ 100 g; cà rốt 1 củ"),
-    (44, "Đi chợ lần 2 (tuần 7)", "Đậu phụ non 1 bìa; cải ngọt 1 bó nhỏ; mồng tơi 1 bó nhỏ"),
-    (49, "Đi chợ tuần 8 (đồ cả tuần)", "Thịt bò 100 g (2 phần ~40 g); cá hồi 100 g (2 miếng ~40 g); thịt lợn 50 g (1 phần ~40 g); thịt gà 50 g (1 phần ~40 g); trứng gà 4 quả; mồng tơi 1 bó; súp lơ xanh 1 bông nhỏ; bí đỏ 100 g; cà rốt 1 củ; khoai lang 1 củ; bơ đậu phộng nguyên chất 1 hũ nhỏ"),
-    (56, "Đi chợ tuần 9 (đồ cả tuần)", "Thịt bò 100 g (2 phần ~40 g); cá hồi 100 g (2 miếng ~40 g); thịt gà 50 g (1 phần ~40 g); thịt lợn 50 g (1 phần ~40 g); cải ngọt 1 bó; cà rốt 2 củ; khoai lang 1 củ; bí đỏ 100 g; yến mạch cán dẹt không đường 1 gói nhỏ; hạt kê 100 g"),
-    (59, "Đi chợ lần 2 (tuần 9)", "Mồng tơi 1 bó nhỏ"),
+    (35, "Đi chợ tuần 6 (đồ cả tuần 07–13/12)", "Thịt bò 100 g (2 phần ~40 g); cá hồi 100 g (2 miếng ~40 g); thịt lợn 50 g (1 phần); thịt gà 50 g (1 phần); trứng gà 2 quả; cải ngọt 1 bó; cà rốt 2 củ nhỏ; bí đỏ 100 g. Dùng hết trong tuần"),
+    (42, "Đi chợ tuần 7 (đồ cả tuần 14–20/12)", "Thịt bò 100 g (2 phần); cá hồi 50 g (1 miếng); thịt lợn 50 g (1 phần); đậu phụ non 1 bìa; bí đỏ 100 g; rau ngót 1 bó; khoai lang 1 củ; cà rốt 1 củ"),
+    (44, "Đi chợ giữa tuần 7", "Đậu phụ non 1 bìa; mồng tơi 1 bó nhỏ"),
+    (49, "Đi chợ tuần 8 (đồ cả tuần 21–27/12)", "Thịt bò 50 g (1 phần); cá hồi 100 g (2 miếng); thịt lợn 50 g (1 phần); trứng gà 4 quả; bí đỏ 100 g; cà rốt 1 củ; cải ngọt 1 bó; súp lơ xanh 1 bông nhỏ; khoai lang 1 củ"),
+    (56, "Đi chợ tuần 9 (đồ cả tuần 28/12–03/01)", "Thịt bò 100 g (2 phần); cá hồi 100 g (2 miếng); thịt gà 50 g (1 phần); thịt lợn 50 g (1 phần); trứng gà 2 quả; bơ đậu phộng 1 hũ nhỏ; yến mạch cán dẹt không đường 1 gói nhỏ; bí đỏ 100 g; cà rốt 2 củ; khoai lang 1 củ; cải ngọt 1 bó"),
+    (59, "Đi chợ giữa tuần 9", "Cải ngọt 1 bó nhỏ; mồng tơi 1 bó nhỏ"),
 ]
 
 
@@ -109,7 +108,7 @@ def evenings():
             parts.append("Rã đông " + " + ".join(m["thaw"]) + ", để ngăn mát qua đêm.")
         if m["chao"]:
             parts.append("Vo và ngâm gạo cho cháo sáng mai.")
-        if n in (10, 15, 38, 45, 50, 60):
+        if n in (10, 15, 38, 50, 62):
             parts.append("Kiểm tra còn trứng.")
         tomorrow = date_of(n)
         if tomorrow in shop_next and tomorrow.weekday() != 6:
