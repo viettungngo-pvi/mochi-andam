@@ -12,6 +12,7 @@ App lịch ăn dặm cho bé Mochi (sinh 02/05/2026), bắt đầu ăn dặm ki�
 - **Đi chợ** — chỉ hiện các lần đi chợ sắp tới (lần đã qua gom lại); **ngăn đá** một dòng tóm tắt, chạm để chỉnh; tự cộng khi tick thịt cá, tự trừ khi ghi bữa, cảnh báo thiếu cho 7 ngày tới.
 - **Nhật ký** — ba mục: *Bữa ăn*, *Cân nặng* (biểu đồ chuẩn WHO bé gái, P3–P97), *Tổng quan* (báo cáo 1 trang cho bác sĩ, lượng ăn 14 ngày, đi ngoài, bổ sung, các món đã thử).
 - **Sữa, dị ứng, ngăn đá** — thẻ *Sữa hôm nay* ghi cữ Kendamil (ml) hoặc bú mẹ, so với mức nên uống theo tuổi; thẻ *Duy trì món dễ dị ứng* đếm số lần trứng, cá, đậu phộng trong 7 ngày (mục tiêu 2 lần/tuần theo ASCIA) và thêm nhanh vào ngày mai; nút *Nấu gì từ ngăn đá* và gợi ý Đổi món ưu tiên thịt cá còn trong ngăn đá.
+- **Khoảnh khắc** (đầu tab Cùng con) — chụp hoặc chọn ảnh, thêm lời nhắn, gửi vào nhật ký chung; chấm hồng trên tab khi có ảnh mới của người kia; thông báo điện thoại qua app **ntfy** (mã chủ đề tạo từ mã gia đình, thông báo không kèm ảnh).
 - **Cùng con** — 2 trò chơi không màn hình mỗi ngày theo tháng tuổi (6–8 và 9–12 tháng), tick *Đã chơi*, đổi gợi ý; **Giờ ngủ**: nút *Bé ngủ / Bé dậy*, ghi bù giấc, tổng 24 giờ, số giấc ngày, trung bình 7 ngày, nhắc khi thức quá lâu, hướng dẫn ngủ an toàn; **Mốc phát triển** 6, 9, 12 tháng theo CDC, chạm để lưu ngày bé làm được.
 - **Hỏi đáp** — hỏi nhanh (bản Claude) và cẩm nang.
 - **Cài đặt** — nhật ký chung của gia đình (Firebase), nhắc việc Lịch iPhone, **sao lưu/khôi phục** ra file JSON.
