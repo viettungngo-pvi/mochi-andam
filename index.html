@@ -1074,7 +1074,7 @@ function renderToday(){
     else h+=quick(ids[0],i);
     h+=`</div>`;
   });
-  h+=milkCard(d);
+  if(iso(d)<=iso(new Date())) h+=milkCard(d);
   h+=dailyCard(d);
   if(iso(d)===iso(new Date())) h+=allergenCard();
   const p=prepTomorrow(d);
@@ -1520,7 +1520,8 @@ function milkCard(d){
    <div class="mini-row" style="margin-top:8px"><span class="lb">Cữ vừa bú</span>${[120,150,180,210].map(v=>`<button class="tg" data-act="milkadd" data-d="${k}" data-v="${v}">${v}</button>`).join("")}<button class="tg add" data-act="milksheet" data-d="${k}">Khác</button><button class="tg" data-act="bfadd" data-d="${k}">Bú mẹ</button></div>
    ${hint?`<div class="hint">${esc(hint)}</div>`:""}</div>`;
 }
-function milkAdd(k,ml,ts){if(!(ml>0&&ml<=400)){toast("Nhập số ml từ 1 đến 400");return false}ts=ts||(k===iso(new Date())?Date.now():new Date(k+"T12:00").getTime());Store.set("milk","k"+ts,{ts,ml:Math.round(ml),date:k});return true}
+const milkId=()=>"k"+Date.now()+Math.random().toString(36).slice(2,6);
+function milkAdd(k,ml,ts){if(k>iso(new Date())){toast("Chưa đến ngày này");return false}if(!(ml>0&&ml<=400)){toast("Nhập số ml từ 1 đến 400");return false}ts=ts||(k===iso(new Date())?Date.now():new Date(k+"T12:00").getTime());Store.set("milk",milkId(),{ts,ml:Math.round(ml),date:k});return true}
 function openMilk(k){sheetState={kind:"milk",k};const now=new Date();
   openSheet(`<h4>Ghi cữ sữa · ${dm(fromIso(k))}</h4><div class="row2"><div class="field"><label for="mkMl">Số ml</label><input id="mkMl" type="number" inputmode="numeric" min="1" max="400" value="150"></div><div class="field"><label for="mkT">Giờ bú</label><input id="mkT" type="time" value="${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}"></div></div>
   <div class="row2"><button class="btn soft" data-sh="close">Hủy</button><button class="btn pink" data-sh="mksave">Lưu</button></div>`)}
@@ -2070,8 +2071,8 @@ $("#sheet").addEventListener("click",async e=>{
   if(a==="export"){exportBackup();return}
   if(a==="momwho"){const v=b.dataset.v;s.who=v;try{localStorage.setItem("mochi-who",v)}catch(e){}b.parentElement.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));return}
   if(a==="momsave"){if(!s.who){toast("Chọn người gửi trước nhé");return}if(s.busy)return;s.busy=1;const ts=Date.now(),pid="p"+ts,cap=$("#momCap").value.trim();
-    PHOTO_CACHE[pid]=s.data;try{await Store.set("photos",pid,{data:s.data,ts});await Store.set("moments","m"+ts,{ts,pid,by:s.who,cap});}catch(e){}
-    closeSheet();toast(Store.fs?"Đã gửi cho cả nhà":"Đã lưu trên máy này (chưa bật nhật ký chung)");if(Store.fs)momNotify(s.who,cap);return}
+    PHOTO_CACHE[pid]=s.data;Store.set("photos",pid,{data:s.data,ts}).catch(()=>{});Store.set("moments","m"+ts,{ts,pid,by:s.who,cap}).catch(()=>{});
+    closeSheet();toast(!Store.fs?"Đã lưu trên máy này (chưa bật nhật ký chung)":navigator.onLine===false?"Đã lưu, sẽ tự gửi khi có mạng":"Đã gửi cho cả nhà");if(Store.fs)momNotify(s.who,cap);return}
   if(a==="ntfycopy"){const i=$("#ntfyTp");try{await navigator.clipboard.writeText(i.value);toast("Đã sao chép mã")}catch(e){i.select();toast("Nhấn giữ để sao chép")}return}
   if(a==="mksave"){const k=sheetState.k,ml=+$("#mkMl").value,tm=$("#mkT").value;const ts=tm?new Date(k+"T"+tm).getTime():null;if(ts&&ts>Date.now()+5*60e3){toast("Giờ bú đang ở tương lai");return}if(milkAdd(k,ml,ts)){closeSheet();toast(`Đã ghi cữ ${Math.round(ml)} ml`)}return}
   if(a==="frzcook"){closeSheet();const n=dayNum(new Date());if(n>=1&&n<=PLAN_DAYS)setTimeout(()=>openSwap(n,0),250);else toast("Hôm nay ngoài lộ trình");return}
@@ -2162,7 +2163,7 @@ $("#main").addEventListener("click",e=>{
   else if(a==="momnoti"){openMomNoti()}
   else if(a==="milkadd"){if(milkAdd(b.dataset.d,+v))toast(`Đã ghi cữ ${v} ml`)}
   else if(a==="milksheet"){openMilk(b.dataset.d)}
-  else if(a==="bfadd"){const k=b.dataset.d,ts=k===iso(new Date())?Date.now():new Date(k+"T12:00").getTime();Store.set("milk","k"+ts,{ts,ml:0,bf:true,date:k});toast("Đã ghi 1 lần bú mẹ")}
+  else if(a==="bfadd"){const k=b.dataset.d;if(k>iso(new Date())){toast("Chưa đến ngày này");return}const ts=k===iso(new Date())?Date.now():new Date(k+"T12:00").getTime();Store.set("milk",milkId(),{ts,ml:0,bf:true,date:k});toast("Đã ghi 1 lần bú mẹ")}
   else if(a==="milkdel"){Store.del("milk",v);toast("Đã xóa cữ sữa")}
   else if(a==="allerswap"){const A=ALLERGENS.find(x=>x.id===v);if(A&&+b.dataset.n<=PLAN_DAYS){const okId=A.ids.find(id=>SW_OKS.includes(foodStatus(id,dateOf(+b.dataset.n))));openSwap(+b.dataset.n,0,A.pre.beo?A.pre:{dam:okId||A.ids[0]})}else toast("Ngày mai ngoài lộ trình, thêm ở tab Lịch")}
   else if(a==="showpast"){state.showPast=!state.showPast;render(false)}
