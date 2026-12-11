@@ -11,6 +11,7 @@ App lịch ăn dặm cho bé Mochi (sinh 02/05/2026), bắt đầu ăn dặm ki�
 - **Lịch** — lộ trình 5 tuần (31 ngày); **Gợi ý tuần mới** đến tháng thứ 12, tự đổi số bữa (2 → 3 bữa từ 9 tháng), lượng đạm, độ thô theo tuổi, kèm danh sách đi chợ; lịch sử các tuần đã lưu.
 - **Đi chợ** — chỉ hiện các lần đi chợ sắp tới (lần đã qua gom lại); **ngăn đá** một dòng tóm tắt, chạm để chỉnh; tự cộng khi tick thịt cá, tự trừ khi ghi bữa, cảnh báo thiếu cho 7 ngày tới.
 - **Nhật ký** — ba mục: *Bữa ăn*, *Cân nặng* (biểu đồ chuẩn WHO bé gái, P3–P97), *Tổng quan* (báo cáo 1 trang cho bác sĩ, lượng ăn 14 ngày, đi ngoài, bổ sung, các món đã thử).
+- **Cùng con** — 2 trò chơi không màn hình mỗi ngày theo tháng tuổi (6–8 và 9–12 tháng), tick *Đã chơi*, đổi gợi ý; **Giờ ngủ**: nút *Bé ngủ / Bé dậy*, ghi bù giấc, tổng 24 giờ, số giấc ngày, trung bình 7 ngày, nhắc khi thức quá lâu, hướng dẫn ngủ an toàn; **Mốc phát triển** 6, 9, 12 tháng theo CDC, chạm để lưu ngày bé làm được.
 - **Hỏi đáp** — hỏi nhanh (bản Claude) và cẩm nang.
 - **Cài đặt** — nhật ký chung của gia đình (Firebase), nhắc việc Lịch iPhone, **sao lưu/khôi phục** ra file JSON.
 - Dùng được khi mất mạng (service worker), có màn hình chào khi mở từ màn hình chính. Tuổi bé luôn hiện ở đầu app; nền sáng và tối.

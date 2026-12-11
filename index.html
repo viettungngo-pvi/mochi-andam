@@ -68,7 +68,7 @@ input,select,textarea{font:inherit;color:var(--ink)}
 
 /* Tabs */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px))}
-.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
 .tab{background:none;border:0;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);border-radius:12px;cursor:pointer}
 .tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tab[aria-selected="true"]{color:var(--mochi-deep)}
@@ -284,6 +284,25 @@ details.g .gb{padding:0 16px 16px;font-size:14.5px}
 .drow{display:flex;flex-direction:column;gap:8px}
 .dlabel{font-size:12.5px;font-weight:700;color:var(--muted)}
 .mhbtns{display:flex;gap:6px}
+.game{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.game:first-of-type{border-top:0;margin-top:6px;padding-top:0}
+.game h3{font-family:var(--f-display);font-size:19px;line-height:1.15;margin:0 0 4px}
+.game p{margin:4px 0;font-size:14.5px}
+.tagk{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--surface-2);color:var(--mochi-deep);margin-right:4px}
+.gamebtns{display:flex;gap:8px;margin-top:8px}
+.sleepnow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface-2);border-radius:16px;padding:12px 14px}
+.sleepnow .big{font-family:var(--f-display);font-weight:800;font-size:22px;line-height:1.1}
+.slist{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.slist div{display:flex;justify-content:space-between;align-items:center;font-size:14px;border-bottom:1px dashed var(--line);padding:5px 0}
+.slist button{border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;padding:0 6px}
+.mile{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px;cursor:pointer}
+.mile:last-child{border-bottom:0}
+.mile .mb{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.mile.on .mb{background:var(--matcha);border-color:var(--matcha)}
+.mile small{display:block;color:var(--muted);font-size:12px}
+.mcat{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 2px}
+.prog{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+.prog i{display:block;height:100%;background:var(--matcha)}
 .adj{display:block;font-size:12.5px;font-weight:600;color:var(--mochi-deep);margin-top:2px}
 .adj.ok{color:var(--matcha)}
 .checklist li.covered .cbx{width:22px;height:22px;border-radius:7px;background:var(--matcha-soft);color:var(--matcha);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
@@ -542,6 +561,7 @@ details.g .gb{padding:0 16px 16px;font-size:14.5px}
     <button class="tab" role="tab" data-tab="cal" id="tab-cal"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Lịch<span class="dot"></span></button>
     <button class="tab" role="tab" data-tab="shop" id="tab-shop"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.3 10.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Đi chợ<span class="dot"></span></button>
     <button class="tab" role="tab" data-tab="log" id="tab-log"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg>Nhật ký<span class="dot"></span></button>
+    <button class="tab" role="tab" data-tab="kid" id="tab-kid"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5.5 20c.8-4 3.4-6.5 6.5-6.5s5.7 2.5 6.5 6.5"/><path d="M4 11.5l3 1.5M20 11.5l-3 1.5"/></svg>Cùng con<span class="dot"></span></button>
     <button class="tab" role="tab" data-tab="guide" id="tab-guide"><svg viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-8l-4.5 4v-4h-2.5z"/><path d="M9 9.5h6M9 12.5h4"/></svg>Hỏi đáp<span class="dot"></span></button>
   </div>
 </nav>
@@ -762,7 +782,7 @@ function blockFor(n){return PLAN.find(b=>n>=b.from&&n<=b.to)}
 const weekColor=w=>`var(--w${Math.min(w,6)})`;
 
 /* ===================== Lưu trữ ===================== */
-const COLS=["meals","weights","shop","weeks","foods","asks","notes","photos","daily","freezer","swaps"];
+const COLS=["meals","weights","shop","weeks","foods","asks","notes","photos","daily","freezer","swaps","play","miles","sleep"];
 const CAPS={sample:null,assets:null,downloads:null};
 async function connectCaps(){
   if(!window.claude||!window.claude.use) return;
@@ -771,7 +791,7 @@ async function connectCaps(){
   CAPS.sample=s;CAPS.assets=a;CAPS.downloads=d; render(false);
 }
 const Store={
-  mode:"local", db:null, fs:null, fam:null, data:{meals:{},weights:{},shop:{},weeks:{},foods:{},asks:{},notes:{},photos:{},daily:{},freezer:{},swaps:{}},
+  mode:"local", db:null, fs:null, fam:null, data:{meals:{},weights:{},shop:{},weeks:{},foods:{},asks:{},notes:{},photos:{},daily:{},freezer:{},swaps:{},play:{},miles:{},sleep:{}},
   load(){try{const s=localStorage.getItem("mochi-an-dam-v1");if(s){const o=JSON.parse(s);COLS.forEach(c=>{if(o[c])this.data[c]=o[c]})}}catch(e){}},
   cache(){try{localStorage.setItem("mochi-an-dam-v1",JSON.stringify(this.data))}catch(e){}},
   async connect(){
@@ -1616,7 +1636,7 @@ $("#cook").addEventListener("click",e=>{
 });
 
 /* ---------- Sao lưu & khôi phục ---------- */
-const BK_COLS=["meals","weights","shop","weeks","foods","notes","daily","freezer","swaps","asks"];
+const BK_COLS=["meals","weights","shop","weeks","foods","notes","daily","freezer","swaps","play","miles","sleep","asks"];
 function backupBlock(){return `<div class="field"><label>Sao lưu &amp; khôi phục</label><p class="small muted" style="margin:0 0 6px">Lưu toàn bộ nhật ký (trừ ảnh) thành một file. Khi đổi máy hay lỡ xóa app, nhập lại file này.</p><div class="row2"><button class="btn soft" data-sh="export">Xuất file sao lưu</button><label class="btn soft" for="importIn" style="cursor:pointer">Nhập file</label></div><input type="file" id="importIn" accept="application/json,.json" hidden><div id="importBox"></div></div>`}
 async function exportBackup(){
   const data={};BK_COLS.forEach(c=>data[c]=Store.data[c]||{});
@@ -1654,6 +1674,122 @@ function rawBlock(m,k){
   if(!m.w||!m.w.length) return "";
   if(k>1) return `<div class="raw"><div><span class="rk">Cân sống cả ngày · nấu 1 lần</span>${m.w.map(([l,g])=>`${l} <b class="num">${g*k} g</b>`).join(" · ")}</div><div>Nấu xong múc phần chiều ra hộp sạch trước khi bón, nguội thì cất ngăn mát, chiều hâm sôi lại 1 lần${m.w.some(([l])=>/^lá /.test(l))?". Có rau lá: ăn hết trong ngày, không để qua đêm":""}.</div>${safetyFor(m).map(x=>`<div class="safe">${esc(x)}</div>`).join("")}</div>`;
   return `<div class="raw"><div><span class="rk">Cân sống</span>${m.w.map(([l,g])=>`${l} <b class="num">${g} g</b>`).join(" · ")}</div>${safetyFor(m).map(x=>`<div class="safe">${esc(x)}</div>`).join("")}</div>`;
+}
+
+
+/* ===================== Cùng con: chơi, giờ ngủ, mốc phát triển ===================== */
+// Trò chơi không màn hình theo tháng tuổi
+const GAMES={
+ a:[ // 6–8 tháng
+  {id:"a1",t:"Ú òa",k:"Nhận thức",how:"Lấy khăn mỏng che mặt mình, hỏi \"Mochi đâu? Mẹ đâu rồi?\" rồi kéo khăn ra \"Ú òa!\". Sau đó che nhẹ lên mặt Mochi để bé tự kéo.",why:"Bé học rằng đồ vật, người vẫn còn dù không nhìn thấy; cười đùa giúp gắn kết."},
+  {id:"a2",t:"Giấu đồ chơi dưới khăn",k:"Nhận thức",how:"Để Mochi nhìn bạn đặt đồ chơi quen xuống sàn, phủ khăn lên một nửa, rồi cả món. Khen khi bé kéo khăn tìm ra.",why:"Rèn trí nhớ và hiểu đồ vật vẫn tồn tại."},
+  {id:"a3",t:"Soi gương",k:"Giao tiếp",how:"Bế Mochi ngồi trước gương, chỉ \"Mochi đây, mắt đây, mũi đây\". Làm mặt cười, mặt ngạc nhiên cho bé bắt chước.",why:"Bé nhận ra khuôn mặt, cảm xúc và bắt đầu biết về bản thân."},
+  {id:"a4",t:"Chuyền tay",k:"Vận động tinh",how:"Khi Mochi đang cầm một món bằng tay phải, đưa thêm món thứ hai vào phía tay đó để bé chuyển món đầu sang tay trái.",why:"Tập phối hợp hai tay, cầm nắm chắc hơn."},
+  {id:"a5",t:"Chai lắc kêu",k:"Nhân quả",how:"Cho một ít gạo hoặc đậu vào chai nhựa nhỏ, vặn chặt nắp và dán băng keo kín. Lắc cho bé nghe rồi để bé tự lắc.",why:"Bé hiểu \"mình làm thì có tiếng\", luyện nghe. Luôn kiểm tra nắp không mở được."},
+  {id:"a6",t:"Nói chuyện qua lại",k:"Ngôn ngữ",how:"Nhìn vào mắt Mochi, nói \"ba ba ba\", \"ma ma\" rồi dừng chờ bé đáp. Bé phát âm gì thì nhắc lại, như hai người đang trò chuyện.",why:"Nền tảng của tập nói: bé học lượt lời và bắt chước âm."},
+  {id:"a7",t:"Với đồ chơi khi nằm sấp",k:"Vận động thô",how:"Cho Mochi nằm sấp trên thảm, đặt đồ chơi màu sắc cách tay bé một chút. Cổ vũ bé rướn, xoay người, trườn tới.",why:"Khỏe cổ, vai, lưng; chuẩn bị cho ngồi vững và bò."},
+  {id:"a8",t:"Giỏ kho báu",k:"Cảm giác",how:"Cho vào giỏ vài đồ an toàn khác chất liệu: thìa gỗ, khăn vải, cốc nhựa, bàn chải mềm mới. Ngồi cạnh để Mochi tự lấy ra khám phá.",why:"Kích thích xúc giác, tò mò. Mỗi món phải to hơn lỗ ống giấy vệ sinh để tránh hóc."},
+  {id:"a9",t:"Gõ nhạc",k:"Nhân quả",how:"Đưa Mochi 2 thìa gỗ hoặc một nồi nhỏ úp ngược. Gõ mẫu cho bé xem rồi để bé gõ theo, hát theo nhịp.",why:"Phối hợp tay, cảm nhận nhịp điệu."},
+  {id:"a10",t:"Đọc sách tranh",k:"Ngôn ngữ",how:"Chọn sách bìa cứng hoặc sách vải hình to. Chỉ từng hình và gọi tên chậm rãi, đổi giọng cho vui. 5 phút là đủ.",why:"Vốn từ của bé lớn lên từ những lần được nghe gọi tên đồ vật."},
+  {id:"a11",t:"Đi dạo gọi tên",k:"Khám phá",how:"Bế Mochi đi quanh nhà hoặc ra sân, dừng lại ở cây, con chim, chiếc xe, gọi tên và để bé chạm vào lá cây.",why:"Kết nối từ ngữ với thế giới thật, bé học qua mọi giác quan."},
+  {id:"a12",t:"Hát và vận động",k:"Gắn kết",how:"Bế Mochi, hát một bài quen và nhún nhẹ, vỗ tay theo nhịp. Lặp lại cùng một bài mỗi ngày để bé nhận ra.",why:"Âm nhạc giúp bé vui, nhớ và chờ đợi điều quen thuộc."}],
+ b:[ // 9–12 tháng
+  {id:"b1",t:"Bỏ vào, lấy ra",k:"Vận động tinh",how:"Đưa Mochi một hộp to và vài khối hoặc bóng nhỏ (to hơn nắm tay bé). Làm mẫu thả vào rồi đổ ra, để bé làm theo.",why:"Luyện tay khéo, hiểu trong và ngoài."},
+  {id:"b2",t:"Xây tháp cốc",k:"Nhận thức",how:"Chồng 2–3 cốc nhựa lên nhau, để Mochi xô đổ rồi cùng xây lại.",why:"Bé học nhân quả và thích được lặp lại."},
+  {id:"b3",t:"Đoán cốc nào",k:"Nhận thức",how:"Giấu đồ chơi dưới 1 trong 2 cốc úp ngược trước mặt Mochi, hỏi \"Ở đâu nhỉ?\" để bé lật tìm.",why:"Trí nhớ và chú ý."},
+  {id:"b4",t:"Vỗ tay, vẫy tay",k:"Giao tiếp",how:"Hát và vỗ tay, vẫy tay \"bye bye\", lắc đầu \"không\" cho Mochi bắt chước.",why:"Cử chỉ là bước trước khi nói thành lời."},
+  {id:"b5",t:"Đường bò vượt chướng ngại",k:"Vận động thô",how:"Xếp gối, chăn cuộn trên thảm, đặt đồ chơi ở cuối đường để Mochi bò qua.",why:"Tăng sức, thăng bằng và phối hợp tay chân."},
+  {id:"b6",t:"Vịn đi men",k:"Vận động thô",how:"Đặt đồ chơi dọc sofa thấp, để Mochi vịn đứng và bước men theo lấy.",why:"Chuẩn bị cho tự đứng và bước đi."},
+  {id:"b7",t:"Bộ phận cơ thể",k:"Ngôn ngữ",how:"Hỏi \"Mũi Mochi đâu?\" rồi chạm mũi bé, \"Mắt đâu?\"… Lặp lại mỗi ngày với vài bộ phận.",why:"Bé hiểu từ trước khi nói được; đây là trò học từ nhanh nhất."},
+  {id:"b8",t:"Lăn bóng qua lại",k:"Tương tác",how:"Ngồi đối diện Mochi, dang chân tạo khung, lăn bóng mềm sang và cổ vũ bé đẩy lại.",why:"Luân phiên lượt chơi, phối hợp tay mắt."},
+  {id:"b9",t:"Nhón bằng hai ngón",k:"Vận động tinh",how:"Trong bữa ăn, đặt vài miếng bánh ăn dặm tan nhanh lên khay để Mochi tự nhón. Luôn ngồi cạnh trông bé.",why:"Rèn kiểu cầm gọng kìm bằng ngón cái và ngón trỏ."},
+  {id:"b10",t:"Chơi nước khi tắm",k:"Cảm giác",how:"Cho Mochi cốc nhựa để múc, rót nước trong chậu tắm. Người lớn luôn ở cạnh, không rời mắt.",why:"Khám phá đầy, vơi, nóng, lạnh."},
+  {id:"b11",t:"Tiếng con vật",k:"Ngôn ngữ",how:"Xem tranh con vật, nói \"Con mèo kêu meo meo\", chờ Mochi bắt chước âm.",why:"Âm con vật dễ phát âm, giúp bé tập nói."},
+  {id:"b12",t:"Lật sách",k:"Ngôn ngữ",how:"Đọc sách bìa cứng, để Mochi tự lật trang và chỉ hình. Hỏi \"Con chó đâu?\".",why:"Tập trung, vận động tinh và vốn từ."}]
+};
+function gameBand(){return age(new Date()).m>=9?"b":"a"}
+function dayHash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function todayGames(){const L=GAMES[gameBand()],k=iso(new Date()),o=(state.gameOff||0),h=dayHash(k)+o*2;return [L[h%L.length],L[(h+5)%L.length]]}
+
+// Mốc phát triển (CDC "Learn the Signs. Act Early.", 2022)
+const MILES=[
+ {m:6,items:[
+  ["xh","Nhận ra người quen"],["xh","Thích nhìn mình trong gương"],["xh","Cười thành tiếng"],
+  ["nn","Thay phiên phát âm với bạn"],["nn","Thổi phì phì (thổi bong bóng nước bọt)"],["nn","Ré lên khi thích"],
+  ["nt","Cho đồ vào miệng để khám phá"],["nt","Với lấy đồ chơi mình thích"],["nt","Mím môi khi không muốn ăn nữa"],
+  ["vd","Lật từ sấp sang ngửa"],["vd","Nằm sấp chống thẳng tay đẩy người lên"],["vd","Ngồi chống tay xuống sàn"]]},
+ {m:9,items:[
+  ["xh","Ngại hoặc bám người thân khi gặp người lạ"],["xh","Có nhiều nét mặt: vui, buồn, giận, ngạc nhiên"],["xh","Quay lại khi được gọi tên"],["xh","Phản ứng khi bạn rời đi (nhìn theo, khóc)"],["xh","Cười khi chơi ú òa"],
+  ["nn","Phát nhiều âm như \"mamama\", \"bababa\""],["nn","Giơ tay đòi bế"],
+  ["nt","Tìm đồ vật khi bị rơi khỏi tầm nhìn"],["nt","Đập hai đồ vật vào nhau"],
+  ["vd","Tự ngồi dậy được"],["vd","Chuyền đồ từ tay này sang tay kia"],["vd","Dùng ngón tay cào thức ăn về phía mình"],["vd","Ngồi vững không cần đỡ"]]},
+ {m:12,items:[
+  ["xh","Chơi trò vỗ tay, ú òa cùng bạn"],
+  ["nn","Vẫy tay tạm biệt"],["nn","Gọi bố mẹ bằng \"ba\", \"mẹ\" hoặc tên riêng"],["nn","Hiểu \"không\" (dừng lại khi nghe)"],
+  ["nt","Bỏ đồ vào hộp, cốc"],["nt","Tìm đồ khi thấy bạn giấu"],
+  ["vd","Vịn để đứng lên"],["vd","Vịn đồ đạc đi men"],["vd","Uống bằng cốc không nắp khi bạn cầm"],["vd","Nhặt đồ bằng ngón cái và ngón trỏ"]]}
+];
+const MCAT={xh:"Giao tiếp, cảm xúc",nn:"Ngôn ngữ",nt:"Nhận thức",vd:"Vận động"};
+function mileKey(m,i){return "m"+m+"-"+i}
+
+// Giờ ngủ
+const fmtH=min=>{min=Math.max(0,Math.round(min));const h=Math.floor(min/60),m=min%60;return h?`${h} giờ${m?" "+m+" phút":""}`:`${m} phút`};
+function sleepSegs(){const out=[];Object.entries(Store.data.sleep||{}).forEach(([k,d])=>(d.segs||[]).forEach((s,i)=>out.push({k,i,s:s.s,e:s.e||null})));return out.sort((a,b)=>a.s-b.s)}
+function sleepGuide(){const m=age(new Date()).m;
+  if(m<9) return {naps:"2–3 giấc ngày",ww:[150,210],wwTxt:"2½–3½ giờ"};
+  return {naps:"2 giấc ngày",ww:[180,240],wwTxt:"3–4 giờ"};}
+function sleepStats(){
+  const now=Date.now(),segs=sleepSegs(),from=now-24*3600e3; let tot=0,naps=0;
+  segs.forEach(x=>{const e=x.e||now;const ov=Math.min(e,now)-Math.max(x.s,from);if(ov>0)tot+=ov/60000;const h=new Date(x.s).getHours();if(x.s>=from&&h>=6&&h<18)naps++});
+  const open=segs.filter(x=>!x.e).pop(), last=segs.filter(x=>x.e).pop();
+  let days=0,sum=0;for(let i=1;i<=7;i++){const a=now-i*24*3600e3,b=a+24*3600e3;let d=0;segs.forEach(x=>{const ov=Math.min(x.e||now,b)-Math.max(x.s,a);if(ov>0)d+=ov/60000});if(d>0){days++;sum+=d}}
+  return {tot,naps,open,last,avg7:days?sum/days:0,segs};
+}
+function renderKid(){
+  const a=age(new Date()), G=todayGames(), done=(Store.data.play[iso(new Date())]||{}).ids||[];
+  let h=`<div class="card"><div class="eyebrow">Chơi cùng con hôm nay · ${a.m} tháng</div>
+   ${G.map(g=>`<div class="game"><h3>${esc(g.t)}</h3><span class="tagk">${esc(g.k)}</span><p>${esc(g.how)}</p><p class="small muted">${esc(g.why)}</p>
+     <div class="gamebtns"><button class="btn ${done.includes(g.id)?"soft":"pink"}" data-act="playdone" data-v="${g.id}">${done.includes(g.id)?"✓ Đã chơi":"Đã chơi"}</button></div></div>`).join("")}
+   <div class="gamebtns"><button class="btn soft block" data-act="playnext">Gợi ý trò khác</button></div>
+   <p class="small muted" style="margin:10px 0 0">Mỗi trò 5–10 phút lúc Mochi tỉnh táo, vui vẻ. Bé chán, quay đi thì dừng.</p></div>`;
+  // Giờ ngủ
+  const g=sleepGuide(), st=sleepStats(), now=Date.now();
+  let status;
+  if(st.open) status=`<div class="sleepnow"><div><div class="small muted">Đang ngủ từ ${hhmm(st.open.s)}</div><div class="big">${fmtH((now-st.open.s)/60000)}</div></div><button class="btn pink" data-act="sleepend">Bé dậy</button></div>`;
+  else { const aw=st.last?(now-st.last.e)/60000:null, late=aw!==null&&aw>g.ww[1];
+    status=`<div class="sleepnow" ${late?'style="background:var(--yolk-soft)"':""}><div><div class="small muted">${st.last?`Thức từ ${hhmm(st.last.e)}`:"Chưa ghi giấc nào"}</div><div class="big">${aw!==null?fmtH(aw):"—"}</div>${late?`<div class="small">Đã thức hơn ${g.wwTxt}: Mochi có thể đã buồn ngủ</div>`:""}</div><button class="btn pink" data-act="sleepstart">Bé ngủ</button></div>`; }
+  const recent=st.segs.filter(x=>x.s>now-36*3600e3).slice(-6).reverse();
+  h+=`<div class="card"><div class="eyebrow">Giờ ngủ</div>${status}
+   <div class="kpis" style="margin-top:10px"><div class="qbox"><div class="k">24 giờ qua</div><div class="v num">${st.tot?fmtH(st.tot):"—"}</div></div><div class="qbox"><div class="k">Giấc ngày</div><div class="v num">${st.naps}</div></div><div class="qbox"><div class="k">TB 7 ngày</div><div class="v num">${st.avg7?fmtH(st.avg7):"—"}</div></div></div>
+   ${recent.length?`<div class="slist">${recent.map(x=>`<div><span class="num">${dm(new Date(x.s))} · ${hhmm(x.s)}–${x.e?hhmm(x.e):"…"}${x.e?` (${fmtH((x.e-x.s)/60000)})`:""}</span><button data-act="sleepdel" data-v="${x.k}" data-i="${x.i}" aria-label="Xóa">×</button></div>`).join("")}</div>`:""}
+   <button class="btn soft block" style="margin-top:10px" data-act="sleepadd">Ghi bù một giấc</button>
+   <details class="g" style="margin-top:10px;box-shadow:none"><summary>Mochi cần ngủ bao nhiêu?</summary><div class="gb"><ul>
+    <li><b>Tổng 12–16 giờ mỗi 24 giờ</b>, gồm cả giấc ngày (khuyến nghị cho bé 4–12 tháng). Hiện Mochi thường ${g.naps}, khoảng thức giữa hai giấc ${g.wwTxt}.</li>
+    <li><b>Dấu hiệu buồn ngủ:</b> dụi mắt, ngáp, nhìn xa xăm, cáu, giảm hứng thú chơi. Cho bé ngủ ngay lúc này, đợi quá mệt bé khó ngủ hơn.</li>
+    <li><b>Nếp đi ngủ tối</b>, cùng thứ tự mỗi ngày, khoảng 20–30 phút: tắm, mát xa, thay đồ, cữ sữa, đọc sách hoặc hát ru, tắt đèn. Giờ lên giường đều đặn, thường 19:00–20:00.</li>
+    <li>Đặt Mochi vào cũi khi <b>buồn ngủ nhưng còn thức</b> để bé tập tự ngủ.</li>
+    <li><b>Ngủ an toàn:</b> nằm ngửa, nệm phẳng cứng, trong cũi không có gối, chăn dày, thú bông. Phòng thoáng, không quá nóng.</li>
+    <li>Ngủ ngày quá muộn (sau 17:00) dễ làm bé khó ngủ tối.</li></ul></div></details></div>`;
+  // Mốc phát triển
+  const cur=MILES.find(x=>x.m>a.m||(x.m===a.m&&a.days===0))||MILES[MILES.length-1], got=Store.data.miles.state||{};
+  const block=M=>{const n=M.items.filter((_,i)=>got[mileKey(M.m,i)]).length;
+    let s=`<div class="prog"><i style="width:${Math.round(n/M.items.length*100)}%"></i></div><div class="small muted">${n}/${M.items.length} mốc</div>`, lastc="";
+    M.items.forEach(([c,txt],i)=>{const k=mileKey(M.m,i),on=got[k];if(c!==lastc){s+=`<div class="mcat">${MCAT[c]}</div>`;lastc=c}
+      s+=`<div class="mile ${on?"on":""}" data-act="mile" data-v="${k}" role="checkbox" aria-checked="${!!on}"><span class="mb">${on?"✓":""}</span><span>${esc(txt)}${on?`<small>${dm(fromIso(on))}</small>`:""}</span></div>`});return s};
+  h+=`<div class="card"><div class="eyebrow">Mốc phát triển</div><div class="meal-name" style="margin-top:2px">Hầu hết bé làm được khi ${cur.m} tháng</div>
+   <p class="small muted" style="margin:4px 0 0">Chạm vào mốc Mochi đã làm được để lưu ngày. Mỗi bé phát triển một nhịp, sớm muộn vài tuần là bình thường.</p>${block(cur)}
+   ${MILES.filter(x=>x!==cur).map(M=>`<details class="g" style="margin-top:10px;box-shadow:none"><summary>Mốc ${M.m} tháng</summary><div class="gb">${block(M)}</div></details>`).join("")}
+   <div class="hint" style="margin-top:12px">Hỏi bác sĩ nhi nếu Mochi <b>mất kỹ năng đã từng làm được</b>, hoặc đến cuối mốc mà chưa làm được nhiều mục. Báo bác sĩ sớm luôn tốt hơn chờ đợi.</div>
+   <p class="small muted" style="margin:8px 0 0">Nguồn: CDC (Mỹ), chương trình "Learn the Signs. Act Early."</p></div>`;
+  return h;
+}
+function sleepSet(k,segs){Store.set("sleep",k,{segs})}
+function openSleepAdd(){
+  sheetState={type:"sleep"};
+  openSheet(`<h4>Ghi bù một giấc</h4><div class="field"><label for="slD">Ngày bắt đầu ngủ</label><input type="date" id="slD" value="${iso(new Date())}"></div>
+  <div class="row2"><div class="field"><label for="slS">Ngủ lúc</label><input type="time" id="slS" value="13:00"></div><div class="field"><label for="slE">Dậy lúc</label><input type="time" id="slE" value="14:30"></div></div>
+  <p class="small muted" style="margin:0">Giờ dậy sớm hơn giờ ngủ thì tính là sáng hôm sau (giấc đêm).</p>
+  <div class="row2"><button class="btn soft" data-sh="close">Hủy</button><button class="btn pink" data-sh="slsave">Lưu</button></div>`);
 }
 
 /* ---------- Đổi món ---------- */
@@ -1779,6 +1915,9 @@ $("#sheet").addEventListener("click",e=>{
   if(a==="close"){closeSheet();return}
   if(a==="create"){createFamily();return}
   if(a==="export"){exportBackup();return}
+  if(a==="slsave"){const d=$("#slD").value,s=$("#slS").value,e=$("#slE").value;if(!d||!s||!e){toast("Nhập đủ ngày và giờ");return}
+    const st=new Date(d+"T"+s).getTime();let en=new Date(d+"T"+e).getTime();if(en<=st)en+=24*3600e3;
+    const segs=((Store.data.sleep[d]||{}).segs||[]).slice();segs.push({s:st,e:en});segs.sort((x,y)=>x.s-y.s);sleepSet(d,segs);closeSheet();toast("Đã ghi giấc "+fmtH((en-st)/60000));return}
   if(s&&s.kind==="swap"){
     if(a==="swnew"){s.showNew=!s.showNew;redrawSwap();return}
     if(a==="swbase"){s.base=b.dataset.v;if(s.base!=="chao"&&s.dam&&s.dam!=="longdo")s.dam=null;redrawSwap();return}
@@ -1814,7 +1953,7 @@ function render(animate){
   renderAge();
   const main=$("#main");
   const y=window.scrollY;
-  const html={today:renderToday,cal:renderCal,shop:renderShop,log:renderLog,guide:()=>renderAsk()+renderGuide()}[state.tab]();
+  const html={today:renderToday,cal:renderCal,shop:renderShop,log:renderLog,kid:renderKid,guide:()=>renderAsk()+renderGuide()}[state.tab]();
   const fa=document.activeElement&&document.activeElement.id; const caret=fa&&document.activeElement.selectionStart;
   main.innerHTML=html;
   main.classList.remove("enter"); if(animate){void main.offsetWidth;main.classList.add("enter")}
@@ -1845,6 +1984,13 @@ $("#main").addEventListener("click",e=>{
   else if(a==="zoom"){e.stopPropagation();zoom(v)}
   else if(a==="qlog"){quickLog(v,+b.dataset.i,b.dataset.k)}
   else if(a==="cook"){openCook(+v,+b.dataset.i)}
+  else if(a==="playdone"){const k=iso(new Date()),cur=(Store.data.play[k]||{}).ids||[];Store.set("play",k,{ids:cur.includes(v)?cur.filter(x=>x!==v):[...cur,v]});if(!cur.includes(v))toast("Giỏi lắm! Đã ghi trò chơi hôm nay")}
+  else if(a==="playnext"){state.gameOff=(state.gameOff||0)+1;render(false)}
+  else if(a==="mile"){const s={...(Store.data.miles.state||{})};if(s[v])delete s[v];else s[v]=iso(new Date());Store.set("miles","state",s)}
+  else if(a==="sleepstart"){const k=iso(new Date()),segs=((Store.data.sleep[k]||{}).segs||[]).slice();segs.push({s:Date.now(),e:null});sleepSet(k,segs);toast("Chúc Mochi ngủ ngon")}
+  else if(a==="sleepend"){const o=sleepStats().open;if(o){const segs=(Store.data.sleep[o.k].segs||[]).slice();segs[o.i]={...segs[o.i],e:Date.now()};sleepSet(o.k,segs);toast("Mochi ngủ được "+fmtH((Date.now()-o.s)/60000))}}
+  else if(a==="sleepdel"){const segs=((Store.data.sleep[v]||{}).segs||[]).slice();segs.splice(+b.dataset.i,1);sleepSet(v,segs)}
+  else if(a==="sleepadd"){openSleepAdd()}
   else if(a==="swap"){openSwap(+v,+b.dataset.i)}
   else if(a==="poopsheet"){openPoop(b.dataset.d)}
   else if(a==="freezer"){openFreezer()}
