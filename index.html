@@ -786,7 +786,7 @@ function blockFor(n){return PLAN.find(b=>n>=b.from&&n<=b.to)}
 const weekColor=w=>`var(--w${Math.min(w,6)})`;
 
 /* ===================== Lưu trữ ===================== */
-const COLS=["meals","weights","shop","weeks","foods","asks","notes","photos","daily","freezer","swaps","play","miles","sleep"];
+const COLS=["meals","weights","shop","weeks","foods","asks","notes","photos","daily","freezer","swaps","play","miles","sleep","milk"];
 const CAPS={sample:null,assets:null,downloads:null};
 async function connectCaps(){
   if(!window.claude||!window.claude.use) return;
@@ -795,7 +795,7 @@ async function connectCaps(){
   CAPS.sample=s;CAPS.assets=a;CAPS.downloads=d; render(false);
 }
 const Store={
-  mode:"local", db:null, fs:null, fam:null, data:{meals:{},weights:{},shop:{},weeks:{},foods:{},asks:{},notes:{},photos:{},daily:{},freezer:{},swaps:{},play:{},miles:{},sleep:{}},
+  mode:"local", db:null, fs:null, fam:null, data:{meals:{},weights:{},shop:{},weeks:{},foods:{},asks:{},notes:{},photos:{},daily:{},freezer:{},swaps:{},play:{},miles:{},sleep:{},milk:{}},
   load(){try{const s=localStorage.getItem("mochi-an-dam-v1");if(s){const o=JSON.parse(s);COLS.forEach(c=>{if(o[c])this.data[c]=o[c]})}}catch(e){}},
   cache(){try{localStorage.setItem("mochi-an-dam-v1",JSON.stringify(this.data))}catch(e){}},
   async connect(){
@@ -1051,7 +1051,9 @@ function renderToday(){
     else h+=quick(ids[0],i);
     h+=`</div>`;
   });
+  h+=milkCard(d);
   h+=dailyCard(d);
+  if(iso(d)===iso(new Date())) h+=allergenCard();
   const p=prepTomorrow(d);
   if(p) h+=`<div class="prep"><span class="moon">${ICON_MOON}</span><div><b>Tối nay chuẩn bị cho ${wdm(p.d)}</b><ul>${p.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
   return h;
@@ -1336,6 +1338,8 @@ function contextText(){
   const st={ok:[],trying:[],react:[],new:[]};Object.keys(FOODS).forEach(id=>{const s=foodStatus(id);if(st[s])st[s].push(FOODS[id].n)});
   const today=mealsFor(t).meals.map(m=>m.t).join("; ")||"không có";
   const recent=R.logs.slice(-12).map(l=>`${l.date} ${l.dish}: ${l.ml} ml, ${MOODS[l.mood]||""}${l.note?", "+l.note:""}`).join("\n")||"chưa ghi";
+  const mk=[0,1,2].map(i=>{const k=iso(addD(t,-i));const s=milkOn(k).reduce((a,x)=>a+(+x.ml||0),0);return s?`${k}: ${s} ml`:null}).filter(Boolean).join("; ")||"chưa ghi";
+  const al=allergenStats().map(x=>`${x.n} ${x.wk}/2 lần trong 7 ngày`).join("; ")||"chưa có";
   const ws=R.ws.slice(-3).map(w=>`${w.date}: ${w.kg} kg${w.cm?", "+w.cm+" cm":""}`).join("; ")||"chưa ghi";
   return `THÔNG TIN BÉ
 - Mochi, bé gái, sinh 02/05/2026. Hôm nay ${iso(t)}, bé ${a.m} tháng ${a.days} ngày.
@@ -1349,6 +1353,8 @@ function contextText(){
 - Thực đơn hôm nay: ${today}
 - Cân nặng gần đây: ${ws}${R.ws.length?" ("+whoBandText(R.ws[R.ws.length-1]).t+")":""}
 - 7 ngày gần nhất: ${weekSummaryText()}
+- Sữa công thức ghi trong app (3 ngày gần nhất): ${mk}
+- Duy trì món dễ dị ứng: ${al}
 NHẬT KÝ GẦN ĐÂY
 ${recent}`;
 }
@@ -1468,6 +1474,53 @@ function weekSummaryText(){
 }
 function ironDays(){let c=0;for(let i=0;i<7;i++){const k=iso(addD(new Date(),-i));const ms=Object.values(Store.data.meals).filter(m=>m.date===k&&m.ml>0);if(ms.some(m=>/bò|lợn|lòng đỏ|trứng|cá|gan|gà|đậu phụ/i.test(m.dish)))c++}return c}
 
+
+/* ---------- Cữ sữa Kendamil ---------- */
+function milkTarget(d){const m=age(d).m;return m<10?{lo:500,hi:700,mid:600}:{lo:400,hi:600,mid:500}}
+function milkOn(k){return Object.entries(Store.data.milk||{}).filter(([,v])=>v&&v.date===k).map(([id,v])=>({id,...v})).sort((a,b)=>a.ts-b.ts)}
+function porridgeOn(k){return Object.values(Store.data.meals||{}).filter(m=>m.date===k).reduce((s,m)=>s+(+m.ml||0),0)}
+function milkCard(d){
+  const k=iso(d), L=milkOn(k), bf=L.filter(x=>x.bf).length, tot=L.reduce((s,x)=>s+(+x.ml||0),0), T=milkTarget(d), isToday=k===iso(new Date()), past=k<iso(new Date());
+  const pct=Math.min(100,Math.round(tot/T.hi*100)), por=porridgeOn(k);
+  let hint="";
+  if(bf) hint="";
+  else if(past&&L.length&&tot<T.lo) hint=`Cả ngày dưới ${T.lo} ml sữa. Sữa vẫn là nguồn dinh dưỡng chính đến 12 tháng: thử thêm 1 cữ, cho bú sau bữa cháo 1 tiếng. Dưới 500 ml/ngày thì nhớ cho uống D3K2 (vitamin D).`;
+  else if(past&&tot>T.hi+150) hint="Uống nhiều sữa quá có thể làm Mochi lười ăn cháo. Có thể giảm bớt cữ sát giờ ăn.";
+  return `<div class="card mini"><div class="eyebrow">Sữa ${isToday?"hôm nay":dm(d)}</div>
+   <div style="display:flex;align-items:baseline;gap:8px;margin-top:2px"><span class="meal-name num">${tot} ml</span><span class="small muted">${bf?`+ bú mẹ ${bf} lần`:`nên khoảng ${T.lo}–${T.hi} ml/ngày nếu chỉ bú bình`}${por?` · cháo ${por} ml`:""}</span></div>
+   ${bf?"":`<div class="prog"><i style="width:${pct}%;${tot>=T.lo?"":"background:var(--yolk)"}"></i></div>`}
+   ${L.length?`<div class="pchips" style="margin-top:6px">${L.map(x=>`<span class="pchip"><span class="num">${hhmm(x.ts)}</span> ${x.bf?"bú mẹ":x.ml+" ml"}<button data-act="milkdel" data-v="${x.id}" aria-label="Xóa cữ ${hhmm(x.ts)}">×</button></span>`).join("")}</div>`:""}
+   <div class="mini-row" style="margin-top:8px"><span class="lb">Cữ vừa bú</span>${[120,150,180,210].map(v=>`<button class="tg" data-act="milkadd" data-d="${k}" data-v="${v}">${v}</button>`).join("")}<button class="tg add" data-act="milksheet" data-d="${k}">Khác</button><button class="tg" data-act="bfadd" data-d="${k}">Bú mẹ</button></div>
+   ${hint?`<div class="hint">${esc(hint)}</div>`:""}</div>`;
+}
+function milkAdd(k,ml,ts){if(!(ml>0&&ml<=400)){toast("Nhập số ml từ 1 đến 400");return false}ts=ts||(k===iso(new Date())?Date.now():new Date(k+"T12:00").getTime());Store.set("milk","k"+ts,{ts,ml:Math.round(ml),date:k});return true}
+function openMilk(k){sheetState={kind:"milk",k};const now=new Date();
+  openSheet(`<h4>Ghi cữ sữa · ${dm(fromIso(k))}</h4><div class="row2"><div class="field"><label for="mkMl">Số ml</label><input id="mkMl" type="number" inputmode="numeric" min="1" max="400" value="150"></div><div class="field"><label for="mkT">Giờ bú</label><input id="mkT" type="time" value="${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}"></div></div>
+  <div class="row2"><button class="btn soft" data-sh="close">Hủy</button><button class="btn pink" data-sh="mksave">Lưu</button></div>`)}
+
+/* ---------- Duy trì món dễ dị ứng (ASCIA: sau khi thử xong, cho ăn đều 2 lần/tuần) ---------- */
+const ALLERGENS=[{id:"trung",n:"Trứng",ids:["trung","longdo"],re:/trứng|lòng đỏ/i,pre:{dam:"trung"}},{id:"ca",n:"Cá",ids:["ca"],re:/cá hồi|(^|\s)cá(\s|$)/i,pre:{dam:"ca"}},{id:"bdp",n:"Đậu phộng",ids:["bdp"],re:/đậu phộng/i,pre:{beo:true}}];
+function allergenStats(){
+  const today=iso(new Date()), logs=Object.values(Store.data.meals||{}).filter(m=>m.ml>0&&m.mood!=="refuse"&&m.mood!=="react");
+  return ALLERGENS.filter(A=>A.ids.some(id=>SW_OKS.includes(foodStatus(id)))).map(A=>{
+    const days=[...new Set(logs.filter(m=>A.re.test(m.dish||"")).map(m=>m.date))].sort();
+    const last=days[days.length-1]||null, since=last?Math.round((fromIso(today)-fromIso(last))/DAY):null;
+    const wk=days.filter(x=>(fromIso(today)-fromIso(x))/DAY<7).length;
+    let next=null;for(let i=0;i<=7&&!next;i++){const d=addD(new Date(),i),ms=mealsFor(d).meals;if(ms.some(m=>A.re.test(m.t+" "+(m.r||""))))next=i}
+    const ok=wk>=2||(wk>=1&&next!==null&&next<=3);
+    return {...A,count:days.length,since,wk,next,ok};
+  });
+}
+function allergenCard(){
+  const S=allergenStats(); if(!S.length) return "";
+  const tm=dayNum(addD(new Date(),1));
+  return `<div class="card mini"><div class="eyebrow">Duy trì món dễ dị ứng</div>
+   <p class="small muted" style="margin:2px 0 6px">Món đã thử xong vẫn cần ăn lại đều, khoảng 2 lần mỗi tuần, để cơ thể Mochi giữ được dung nạp.</p>
+   ${S.map(x=>`<div class="frow" style="padding:8px 0"><div><b>${x.n}</b><div class="small muted">Đã ăn ${x.count} ngày · ${x.since===null?"chưa ghi bữa nào":x.since===0?"lần cuối hôm nay":`lần cuối ${x.since} ngày trước`} · 7 ngày qua ${x.wk}/2</div>
+     <div class="small">${x.next===null?"Chưa có trong lịch 7 ngày tới":x.next===0?"Có trong thực đơn hôm nay":x.next===1?"Có trong thực đơn ngày mai":`Lịch có vào ${wdm(addD(new Date(),x.next))}`}</div></div>
+     ${x.ok?`<span class="need">Đều</span>`:(x.next!==null&&x.next<=2)?`<span class="need low">Sắp ăn</span>`:`<button class="btn soft" style="padding:6px 12px;font-size:13px" data-act="allerswap" data-v="${x.id}" data-n="${tm}">Thêm ngày mai</button>`}</div>`).join("")}</div>`;
+}
+
 /* ---------- Kho ngăn đá ---------- */
 const FRZ=[["lon","Thịt lợn","phần"],["bo","Thịt bò","phần"],["ga","Thịt gà","phần"],["ca","Cá","miếng"]];
 function proteinsIn(text){
@@ -1501,6 +1554,7 @@ function freezerSheetBody(){
   const s=frzStock(), need=freezerNeed();
   return `<h4>Ngăn đá</h4><p class="small muted" style="margin:0">Mỗi phần = đủ cho 1 ngày (~40 g thịt cá, nấu 1 lần cho 2 bữa). Phần nhỏ 15–20 g chia từ trước thì 2 phần nhỏ tính là 1. Tự cộng khi tick đi chợ, tự trừ khi ghi bữa. Ngăn đá còn đủ thì danh sách đi chợ tự bớt.</p>
    <div>${FRZ.map(([k,l,u])=>{const v=+s[k]||0,nd=need[k]||0,low=nd>v;return `<div class="frow"><div><b>${l}</b><div class="small muted">${u}</div></div><span class="need ${low?"low":""}">${nd?(low?`Thiếu ${nd-v}`:`Đủ 7 ngày`):"Chưa cần"}</span><div class="fstep"><button data-sh="frz" data-v="${k}" data-n="-1" aria-label="Bớt ${l}">−</button><output class="num">${v}</output><button data-sh="frz" data-v="${k}" data-n="1" aria-label="Thêm ${l}">+</button></div></div>`}).join("")}</div>
+   <button class="btn pink block" data-sh="frzcook">Nấu gì từ ngăn đá hôm nay?</button>
    <button class="btn soft" data-sh="close">Xong</button>`;
 }
 function openFreezer(){openSheet(freezerSheetBody());sheetState={kind:"freezer"}}
@@ -1640,7 +1694,7 @@ $("#cook").addEventListener("click",e=>{
 });
 
 /* ---------- Sao lưu & khôi phục ---------- */
-const BK_COLS=["meals","weights","shop","weeks","foods","notes","daily","freezer","swaps","play","miles","sleep","asks"];
+const BK_COLS=["meals","weights","shop","weeks","foods","notes","daily","freezer","swaps","play","miles","sleep","milk","asks"];
 function backupBlock(){return `<div class="field"><label>Sao lưu &amp; khôi phục</label><p class="small muted" style="margin:0 0 6px">Lưu toàn bộ nhật ký (trừ ảnh) thành một file. Khi đổi máy hay lỡ xóa app, nhập lại file này.</p><div class="row2"><button class="btn soft" data-sh="export">Xuất file sao lưu</button><label class="btn soft" for="importIn" style="cursor:pointer">Nhập file</label></div><input type="file" id="importIn" accept="application/json,.json" hidden><div id="importBox"></div></div>`}
 async function exportBackup(){
   const data={};BK_COLS.forEach(c=>data[c]=Store.data[c]||{});
@@ -1831,21 +1885,28 @@ function swapIngredients(st){
   const d=dateOf(st.n);
   return ["dam","cu","rau","beo"].map(g=>({g,ids:Object.keys(FOODS).filter(id=>FOODS[id].g===g&&!(st.base!=="chao"&&g==="dam"&&id!=="longdo"))}));
 }
+function proteinVeg(m){const t=(m.t+" "+m.r).toLowerCase();return ["bido","khoailang","carot","suplo","raungot","caingot","mongtoi"].find(v=>t.includes(FOODS[v].n.toLowerCase().replace(" xanh","")))||null}
+// Gợi ý nhanh: ưu tiên thịt cá đang có trong ngăn đá, rồi trứng, đậu phụ (không cần trữ đông)
 function swapQuick(st){
-  const d=dateOf(st.n), ok=id=>SW_OKS.includes(foodStatus(id,d));
+  const d=dateOf(st.n), ok=id=>SW_OKS.includes(foodStatus(id,d)), stock=frzStock(), FZ=["lon","bo","ga","ca"];
   const P=["bo","lon","ga","ca","longdo","dauphu","trung"].filter(ok), V=["bido","khoailang","carot","suplo","raungot","caingot","mongtoi"].filter(ok);
   const cur=proteinsIn(st.orig.t+" "+st.orig.r), out=[], seen=new Set([st.orig.t]);
   const base=st.n>=15?"chao":"bot";
-  const order=[...P.filter(p=>cur.includes(p)||(p==="longdo"&&/lòng đỏ/i.test(st.orig.t))),...P.filter(p=>!(cur.includes(p)||(p==="longdo"&&/lòng đỏ/i.test(st.orig.t))))];
+  const rank=p=>cur.includes(p)||(p==="longdo"&&/lòng đỏ/i.test(st.orig.t))?0:FZ.includes(p)?((+stock[p]||0)>0?1:3):2;
+  const order=P.slice().sort((a,b)=>rank(a)-rank(b)||(+stock[b]||0)-(+stock[a]||0));
   const prots=base==="bot"?(P.includes("longdo")?["longdo",null]:[null]):order;
-  for(const p of prots){for(const v of V){if(out.length>=4)break;const c=swapCompose({...st,base,dam:p,veg:[v],qua:null,beo:false});if(seen.has(c.t))continue;seen.add(c.t);
-    const thaw=p&&["lon","bo","ga","ca","gan"].includes(p)&&!cur.includes(p);c.note=thaw?`Cần rã đông ${FOODS[p].n.toLowerCase()}`:p&&cur.includes(p)?"Cùng loại đạm, không phải rã đông thêm":"";out.push(c)}}
+  const curV=proteinVeg(st.orig);
+  for(let r=0;r<V.length&&out.length<6;r++){for(const [pi,p] of prots.entries()){if(out.length>=6)break;
+    const v=V[(r+pi+(curV?V.indexOf(curV)+1:0))%V.length];const c=swapCompose({...st,base,dam:p,veg:[v],qua:null,beo:false});if(seen.has(c.t))continue;seen.add(c.t);
+    const n=+stock[p]||0;
+    c.note=!p?"":cur.includes(p)?"Cùng loại đạm với món theo lịch, không phải rã đông thêm":FZ.includes(p)?(n>0?`Ngăn đá còn ${n} ${p==="ca"?"miếng":"phần"}, rã đông qua đêm trong ngăn mát, gấp thì ngâm túi kín trong nước lạnh`:`Ngăn đá đã hết ${FOODS[p].n.toLowerCase()}, cần mua`):"Không cần trữ đông, nấu được ngay";out.push(c)}}
   return out;
 }
-function openSwap(n,i){
+function openSwap(n,i,pre){
   const d=dateOf(n), raw=mealsRaw(d).meals[i]; if(!raw) return;
   const B=swapBases(n,d), cur=Store.data.swaps[mid(n,i)];
   sheetState={kind:"swap",n,i,idx:sameIdx(mealsRaw(d).meals,i),orig:raw,base:(cur&&cur.base)||(n>=15?"chao":"bot"),dam:(cur&&cur.dam)||null,veg:(cur&&cur.veg)||[],qua:(cur&&cur.qua)||null,beo:!!(cur&&cur.beo),bases:B};
+  if(pre){if(pre.dam)sheetState.dam=pre.dam;if(pre.beo)sheetState.beo=true;if(!sheetState.veg.length){const v=proteinVeg(raw);if(v)sheetState.veg=[v]}}
   if(!B.some(b=>b[0]===sheetState.base))sheetState.base=B[0][0];
   openSheet(swapBody());
 }
@@ -1856,7 +1917,7 @@ function swapBody(){
   const chip=(id,on,g)=>{const s=foodStatus(id,d),isNew=!SW_OKS.includes(s);return `<button class="chip ${isNew?"newf":""}" data-sh="swpick" data-g="${g}" data-v="${id}" aria-pressed="${on}" ${s==="react"?"disabled":""}>${esc(FOODS[id].n)}${isNew?`<small>${s==="react"?"phản ứng":"chưa thử"}</small>`:""}</button>`};
   const grp={dam:"Đạm (chọn 1)",cu:"Củ (chọn 1)",rau:"Rau lá (chọn 1)",beo:"Thêm"};
   return `<div><div class="eyebrow">Ngày ${st.n} · ${st.idx.length>1?`${st.idx.length} bữa cùng món`:`Bữa ${st.i+1}`}</div><h4>Đổi món</h4><div class="small muted" style="margin-top:2px">Theo lịch: ${esc(st.orig.t)}</div></div>
-   ${q.length?`<div class="field"><label>Gợi ý nhanh từ món Mochi đã ăn được</label><div class="qalt">${q.map((x,k)=>`<button data-sh="swquick" data-v="${k}"><b>${esc(x.t)}</b><span>${esc(x.note||x.r)}</span></button>`).join("")}</div></div>`:""}
+   ${q.length?`<div class="field"><label>Gợi ý từ ngăn đá và món Mochi đã ăn được</label><div class="qalt">${q.map((x,k)=>`<button data-sh="swquick" data-v="${k}"><b>${esc(x.t)}</b><span>${esc(x.note||x.r)}</span></button>`).join("")}</div></div>`:""}
    <div class="field"><label>Hoặc tự ghép nguyên liệu</label>
     ${st.bases.length>1?`<div class="chips" style="margin-bottom:10px">${st.bases.map(([k,l])=>`<button class="chip" data-sh="swbase" data-v="${k}" aria-pressed="${st.base===k}">${esc(l)}</button>`).join("")}</div>`:""}
     ${swapIngredients(st).map(({g,ids})=>(ids=ids.filter(id=>st.showNew||SW_OKS.includes(foodStatus(id,d))||[st.dam,st.qua,...st.veg].includes(id)||(id==="bdp"&&st.beo))).length?`<div class="eyebrow" style="margin:8px 0 6px">${grp[g]}</div><div class="chips">${ids.map(id=>chip(id,g==="dam"?st.dam===id:g==="qua"?st.qua===id:g==="beo"?st.beo:st.veg.includes(id),g)).join("")}</div>`:"").join("")}
@@ -1930,6 +1991,8 @@ $("#sheet").addEventListener("click",e=>{
   if(a==="close"){closeSheet();return}
   if(a==="create"){createFamily();return}
   if(a==="export"){exportBackup();return}
+  if(a==="mksave"){const k=sheetState.k,ml=+$("#mkMl").value,tm=$("#mkT").value;const ts=tm?new Date(k+"T"+tm).getTime():null;if(ts&&ts>Date.now()+5*60e3){toast("Giờ bú đang ở tương lai");return}if(milkAdd(k,ml,ts)){closeSheet();toast(`Đã ghi cữ ${Math.round(ml)} ml`)}return}
+  if(a==="frzcook"){closeSheet();const n=dayNum(new Date());if(n>=1&&n<=PLAN_DAYS)setTimeout(()=>openSwap(n,0),250);else toast("Hôm nay ngoài lộ trình");return}
   if(a==="slsave"){const d=$("#slD").value,s=$("#slS").value,e=$("#slE").value;if(!d||!s||!e){toast("Nhập đủ ngày và giờ");return}
     const st=new Date(d+"T"+s).getTime();let en=new Date(d+"T"+e).getTime();if(en<=st)en+=24*3600e3;
     if(en>Date.now()+5*60e3){toast("Giờ dậy đang ở tương lai, kiểm tra lại ngày giờ");return}
@@ -2011,6 +2074,11 @@ $("#main").addEventListener("click",e=>{
   else if(a==="swap"){openSwap(+v,+b.dataset.i)}
   else if(a==="poopsheet"){openPoop(b.dataset.d)}
   else if(a==="freezer"){openFreezer()}
+  else if(a==="milkadd"){if(milkAdd(b.dataset.d,+v))toast(`Đã ghi cữ ${v} ml`)}
+  else if(a==="milksheet"){openMilk(b.dataset.d)}
+  else if(a==="bfadd"){const k=b.dataset.d,ts=k===iso(new Date())?Date.now():new Date(k+"T12:00").getTime();Store.set("milk","k"+ts,{ts,ml:0,bf:true,date:k});toast("Đã ghi 1 lần bú mẹ")}
+  else if(a==="milkdel"){Store.del("milk",v);toast("Đã xóa cữ sữa")}
+  else if(a==="allerswap"){const A=ALLERGENS.find(x=>x.id===v);if(A&&+b.dataset.n<=PLAN_DAYS){const okId=A.ids.find(id=>SW_OKS.includes(foodStatus(id,dateOf(+b.dataset.n))));openSwap(+b.dataset.n,0,A.pre.beo?A.pre:{dam:okId||A.ids[0]})}else toast("Ngày mai ngoài lộ trình, thêm ở tab Lịch")}
   else if(a==="showpast"){state.showPast=!state.showPast;render(false)}
   else if(a==="supp"){toggleSupp(b.dataset.d,v)}
 
