@@ -285,6 +285,21 @@ details.g .gb{padding:0 16px 16px;font-size:14.5px}
 .drow{display:flex;flex-direction:column;gap:8px}
 .dlabel{font-size:12.5px;font-weight:700;color:var(--muted)}
 .mhbtns{display:flex;gap:6px}
+.rmrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:14.5px;border-bottom:1px dashed var(--line)}
+.rmrow input[type=checkbox]{width:20px;height:20px;accent-color:var(--mochi-deep)}
+.rmrow input[type=time]{width:auto}
+.hub{padding:6px 16px}
+.hubsec{padding:12px 0}
+.hubsec+.hubsec{border-top:1px dashed var(--line)}
+.hubsec .mini-row+.mini-row{margin-top:12px}
+.hubsec .tg{padding:6px 11px}
+.hubal summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+.hubal summary::-webkit-details-marker{display:none}
+.alchips{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.alc{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--surface-2)}
+.alc.ok{background:color-mix(in srgb,var(--matcha) 22%,transparent)}
+.alc.soon{background:var(--surface-2)}
+.alc.bad{background:var(--yolk-soft)}
 .cookimg{display:block;width:100%;max-width:340px;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin:0 auto 14px;background:var(--surface-2)}
 .gimgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:0 0 10px}
 .gimgs figure{margin:0}.gimgs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;background:var(--surface-2)}
@@ -297,6 +312,15 @@ details.g .gb{padding:0 16px 16px;font-size:14.5px}
 .momgrid button{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--surface-2);cursor:pointer}
 .momgrid img{width:100%;height:100%;object-fit:cover;display:block}
 .momgrid .by{position:absolute;left:5px;bottom:5px;font-size:10.5px;font-weight:700;color:#fff;background:rgba(0,0,0,.38);border-radius:999px;padding:1px 7px}
+.momh{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+.momgrid .hc{position:absolute;right:5px;bottom:5px;font-size:10.5px;font-weight:700;color:#fff;background:rgba(0,0,0,.38);border-radius:999px;padding:1px 6px}
+.momago{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:var(--surface-2);border-radius:16px;padding:8px;margin-top:10px;cursor:pointer;color:inherit;font:inherit}
+.momago img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+.momrep{max-height:28vh;overflow:auto;text-align:left;margin:10px auto 0;max-width:420px}
+.momrep div{background:rgba(255,255,255,.12);border-radius:12px;padding:6px 10px;margin-top:6px;font-size:14px}
+.momrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.momrow input{flex:1;min-width:160px;max-width:300px;border-radius:999px;border:0;padding:9px 14px;font:inherit}
+.momview .on{background:var(--mochi)}
 .momgrid .nw{position:absolute;right:6px;top:6px;width:9px;height:9px;border-radius:9px;background:var(--mochi);box-shadow:0 0 0 2px #fff}
 .momsend{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:18px;padding:14px;font-weight:800;font-size:16px;color:#fff;background:var(--mochi-deep);cursor:pointer}
 .momsend input{display:none}
@@ -808,7 +832,7 @@ function blockFor(n){return PLAN.find(b=>n>=b.from&&n<=b.to)}
 const weekColor=w=>`var(--w${Math.min(w,6)})`;
 
 /* ===================== Lưu trữ ===================== */
-const COLS=["meals","weights","shop","weeks","foods","asks","notes","photos","daily","freezer","swaps","play","miles","sleep","milk","moments"];
+const COLS=["meals","weights","shop","weeks","foods","asks","notes","photos","daily","freezer","swaps","play","miles","sleep","milk","moments","cfg"];
 const CAPS={sample:null,assets:null,downloads:null};
 async function connectCaps(){
   if(!window.claude||!window.claude.use) return;
@@ -817,7 +841,7 @@ async function connectCaps(){
   CAPS.sample=s;CAPS.assets=a;CAPS.downloads=d; render(false);
 }
 const Store={
-  mode:"local", db:null, fs:null, fam:null, data:{meals:{},weights:{},shop:{},weeks:{},foods:{},asks:{},notes:{},photos:{},daily:{},freezer:{},swaps:{},play:{},miles:{},sleep:{},milk:{},moments:{}},
+  mode:"local", db:null, fs:null, fam:null, data:{meals:{},weights:{},shop:{},weeks:{},foods:{},asks:{},notes:{},photos:{},daily:{},freezer:{},swaps:{},play:{},miles:{},sleep:{},milk:{},moments:{},cfg:{}},
   load(){try{const s=localStorage.getItem("mochi-an-dam-v1");if(s){const o=JSON.parse(s);COLS.forEach(c=>{if(o[c])this.data[c]=o[c]})}}catch(e){}},
   cache(){try{localStorage.setItem("mochi-an-dam-v1",JSON.stringify(this.data))}catch(e){}},
   async connect(){
@@ -1074,9 +1098,7 @@ function renderToday(){
     else h+=quick(ids[0],i);
     h+=`</div>`;
   });
-  if(iso(d)<=iso(new Date())) h+=milkCard(d);
-  h+=dailyCard(d);
-  if(iso(d)===iso(new Date())) h+=allergenCard();
+  h+=todayHub(d);
   const p=prepTomorrow(d);
   if(p) h+=`<div class="prep"><span class="moon">${ICON_MOON}</span><div><b>Tối nay chuẩn bị cho ${wdm(p.d)}</b><ul>${p.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
   return h;
@@ -1483,7 +1505,7 @@ function dailyCard(d){
   else if(hard) hint="Táo: cho bé thêm vài ngụm nước, tăng khoai lang, rau xanh. Kéo dài hoặc đau khi đi thì hỏi bác sĩ.";
   else if(gap!==null&&gap>=3) hint=`Đã ${gap} ngày chưa ghi đi ngoài. Nếu bé chưa đi thật, thêm nước và rau củ; quá 4–5 ngày hoặc bụng chướng thì hỏi bác sĩ.`;
   return `<div class="card mini"><div class="eyebrow">Mochi ${isToday?"hôm nay":dm(d)}</div>
-   <div class="mini-row"><span class="lb">Đã uống</span>${SUPPS.map(([s,l])=>`<button class="tg" data-act="supp" data-d="${k}" data-v="${s}" aria-pressed="${!!doc.supp[s]}">${l}</button>`).join("")}</div>
+   <div class="mini-row"><span class="lb">Bổ sung đã uống</span>${SUPPS.map(([s,l])=>`<button class="tg" data-act="supp" data-d="${k}" data-v="${s}" aria-pressed="${!!doc.supp[s]}">${l}</button>`).join("")}</div>
    <div class="mini-row"><span class="lb">Đi ngoài</span>${doc.poop.map((p,i)=>`<button class="tg" data-act="poopsheet" data-d="${k}" aria-pressed="true">${POOP[p.t]} <span class="num">${hhmm(p.ts)}</span></button>`).join("")}<button class="tg add" data-act="poopsheet" data-d="${k}">+ Ghi</button></div>
    ${hint?`<div class="hint">${esc(hint)}</div>`:""}</div>`;
 }
@@ -1502,6 +1524,21 @@ function weekSummaryText(){
 function ironDays(){let c=0;for(let i=0;i<7;i++){const k=iso(addD(new Date(),-i));const ms=Object.values(Store.data.meals).filter(m=>m.date===k&&m.ml>0);if(ms.some(m=>/bò|lợn|lòng đỏ|trứng|cá|gan|gà|đậu phụ/i.test(m.dish)))c++}return c}
 
 
+
+/* ---------- Gom các thẻ phụ của Hôm nay thành 1 thẻ ---------- */
+function stripCard(s){return String(s||"").trim().replace(/^<div class="card mini">/,"").replace(/<\/div>$/,"")}
+function allergenCompact(){
+  const S=allergenStats();if(!S.length)return "";const bad=S.filter(x=>!x.ok&&!(x.next!==null&&x.next<=2));
+  return `<details class="hubal" ${state.alOpen?"open":""} ontoggle="state.alOpen=this.open"><summary><span class="eyebrow" style="margin:0">Món dễ dị ứng</span><span class="alchips">${S.map(x=>`<span class="alc ${x.ok?"ok":(x.next!==null&&x.next<=2)?"soon":"bad"}">${esc(x.n)} ${x.wk}/2</span>`).join("")}</span></summary>${stripCard(allergenCard()).replace(/^\s*<div class="eyebrow">[^<]*<\/div>/,"")}</details>`;
+}
+function todayHub(d){
+  const k=iso(d),today=iso(new Date()),parts=[];
+  if(k<=today)parts.push(stripCard(milkCard(d)));
+  parts.push(stripCard(dailyCard(d)).replace(/<div class="eyebrow">Mochi [^<]*<\/div>/,""));
+  if(k===today){const a=allergenCompact();if(a)parts.push(a)}
+  return `<div class="card hub">${parts.map(x=>`<div class="hubsec">${x}</div>`).join("")}</div>`;
+}
+
 /* ---------- Cữ sữa Kendamil ---------- */
 function milkTarget(d){const m=age(d).m;return m<10?{lo:500,hi:700,mid:600}:{lo:400,hi:600,mid:500}}
 function milkOn(k){return Object.entries(Store.data.milk||{}).filter(([,v])=>v&&v.date===k).map(([id,v])=>({id,...v})).sort((a,b)=>a.ts-b.ts)}
@@ -1514,7 +1551,7 @@ function milkCard(d){
   else if(past&&L.length&&tot<T.lo) hint=`Cả ngày dưới ${T.lo} ml sữa. Sữa vẫn là nguồn dinh dưỡng chính đến 12 tháng: thử thêm 1 cữ, cho bú sau bữa cháo 1 tiếng. Dưới 500 ml/ngày thì nhớ cho uống D3K2 (vitamin D).`;
   else if(past&&tot>T.hi+150) hint="Uống nhiều sữa quá có thể làm Mochi lười ăn cháo. Có thể giảm bớt cữ sát giờ ăn.";
   return `<div class="card mini"><img class="mkimg" src="img/guide/${bf?"bu-me":"bu-binh"}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div class="eyebrow">Sữa ${isToday?"hôm nay":dm(d)}</div>
-   <div style="display:flex;align-items:baseline;gap:8px;margin-top:2px"><span class="meal-name num">${tot} ml</span><span class="small muted">${bf?`+ bú mẹ ${bf} lần`:`nên khoảng ${T.lo}–${T.hi} ml/ngày nếu chỉ bú bình`}${por?` · cháo ${por} ml`:""}</span></div>
+   <div style="display:flex;align-items:baseline;gap:8px;margin-top:2px"><span class="meal-name num">${tot} ml</span><span class="small muted">${bf?`+ bú mẹ ${bf} lần`:`/ ${T.lo}–${T.hi} ml nên uống`}${por?` · cháo ${por} ml`:""}</span></div>
    ${bf?"":`<div class="prog"><i style="width:${pct}%;${tot>=T.lo?"":"background:var(--yolk)"}"></i></div>`}
    ${L.length?`<div class="pchips" style="margin-top:6px">${L.map(x=>`<span class="pchip"><span class="num">${hhmm(x.ts)}</span> ${x.bf?"bú mẹ":x.ml+" ml"}<button data-act="milkdel" data-v="${x.id}" aria-label="Xóa cữ ${hhmm(x.ts)}">×</button></span>`).join("")}</div>`:""}
    <div class="mini-row" style="margin-top:8px"><span class="lb">Cữ vừa bú</span>${[120,150,180,210].map(v=>`<button class="tg" data-act="milkadd" data-d="${k}" data-v="${v}">${v}</button>`).join("")}<button class="tg add" data-act="milksheet" data-d="${k}">Khác</button><button class="tg" data-act="bfadd" data-d="${k}">Bú mẹ</button></div>
@@ -1567,14 +1604,25 @@ function momCard(){
   return `<div class="card"><div class="eyebrow">Khoảnh khắc của Mochi</div>
    <p class="small muted" style="margin:2px 0 10px">Chụp hoặc chọn ảnh, cả nhà xem ngay trong app. Bật thông báo để điện thoại báo khi có ảnh mới.</p>
    <label class="momsend"><input type="file" id="momIn" accept="image/*">${ICON_CAM}Chụp hoặc chọn ảnh</label>
-   ${L.length?`<div class="momgrid">${L.slice(0,n).map(x=>`<button data-act="momview" data-v="${x.id}" aria-label="Ảnh ${esc(x.cap||"")}"><img src="${blobUrl("fb:"+x.pid)}" data-photo="fb:${x.pid}" alt="" loading="lazy" decoding="async"><span class="by">${esc(x.by||"")}</span>${x.ts>prev&&x.by!==me?'<span class="nw"></span>':""}</button>`).join("")}</div>
+   ${momAgo(L)}
+   ${L.length?`<div class="momgrid">${(()=>{let lm="";return L.slice(0,n).map(x=>{const d=new Date(x.ts),mk=`Tháng ${d.getMonth()+1}/${d.getFullYear()}`,hd=mk!==lm?`<div class="momh">${mk}</div>`:"";lm=mk;const hc=Object.keys(x.hearts||{}).length,rc=(x.replies||[]).length;
+     return hd+`<button data-act="momview" data-v="${x.id}" aria-label="Ảnh ${esc(x.cap||"")}"><img src="${blobUrl("fb:"+x.pid)}" data-photo="fb:${x.pid}" alt="" loading="lazy" decoding="async"><span class="by">${esc(x.by||"")}</span>${hc||rc?`<span class="hc">${hc?"♥ "+hc:""}${hc&&rc?" · ":""}${rc?"💬 "+rc:""}</span>`:""}${x.ts>prev&&x.by!==me?'<span class="nw"></span>':""}</button>`}).join("")})()}</div>
    ${L.length>n?`<button class="btn soft block" style="margin-top:10px" data-act="mommore">Xem thêm ${L.length-n} ảnh</button>`:""}`:`<p class="small muted" style="margin:10px 0 0;text-align:center">Chưa có ảnh nào. Gửi tấm đầu tiên nhé!</p>`}
-   <button class="btn soft block" style="margin-top:10px" data-act="momnoti">Bật thông báo trên điện thoại</button></div>`;
+   ${L.length?`<button class="btn soft block" style="margin-top:10px" data-act="recap">Tổng kết tháng của Mochi</button>`:""}
+   <button class="btn soft block" style="margin-top:10px" data-act="momnoti">Thông báo và nhắc việc</button></div>`;
 }
-function momViewer(id){const x=(Store.data.moments||{})[id];if(!x)return;const d=document.createElement("div");d.className="lightbox";
-  const when=new Date(x.ts);d.innerHTML=`<div class="momview"><img src="${blobUrl("fb:"+x.pid)}" data-photo="fb:${x.pid}" alt="Khoảnh khắc của Mochi">${x.cap?`<p>${esc(x.cap)}</p>`:""}<div class="meta">${esc(x.by||"")} · ${dm(when)} ${hhmm(x.ts)}</div><button data-del="1">Xóa ảnh này</button></div>`;
-  d.addEventListener("click",e=>{if(e.target.dataset.del){if(confirmDel(d,e.target)){Store.del("moments",id);Store.del("photos",x.pid);d.remove();toast("Đã xóa ảnh")}return}d.remove()});
+function momViewer(id){if(!(Store.data.moments||{})[id])return;const d=document.createElement("div");d.className="lightbox";d.innerHTML=momViewHtml(id);
+  const redraw=()=>{d.innerHTML=momViewHtml(id);hydratePhotos(d)};
+  d.addEventListener("click",e=>{const a=e.target.dataset.mv;if(e.target===d||a==="close"){d.remove();return}if(!a||a==="txt")return;
+    const x=(Store.data.moments||{})[id];if(!x){d.remove();return}
+    if(a==="del"){if(confirmDel(d,e.target)){Store.del("moments",id);Store.del("photos",x.pid);d.remove();toast("Đã xóa ảnh")}return}
+    const me=momAskWho();if(!me)return;
+    if(a==="heart"){const on=!(x.hearts||{})[me];momUpdate(id,y=>{if(on)y.hearts[me]=Date.now();else delete y.hearts[me];return y});if(on&&x.by!==me)momPing(`${me} thả tim ảnh${x.cap?` "${x.cap}"`:""} ♥`);redraw();return}
+    if(a==="send"){const inp=d.querySelector("[data-mv=txt]"),tx=(inp.value||"").trim();if(!tx)return;momUpdate(id,y=>{y.replies.push({by:me,t:tx,ts:Date.now()});return y});momPing(`${me}: ${tx}`);redraw();return}
+  });
+  d.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.mv==="txt"){e.preventDefault();d.querySelector("[data-mv=send]").click()}});
   document.body.appendChild(d);hydratePhotos(d)}
+async function momPing(body){try{const tp=await momTopic();if(!tp||!Store.fs)return;await fetch(NTFY+tp+"?title="+encodeURIComponent("Khoảnh khắc của Mochi")+"&tags=heart&click="+encodeURIComponent(location.origin+location.pathname+"?tab=kid"),{method:"POST",body})}catch(e){}}
 function confirmDel(d,b){if(b.dataset.sure)return true;b.dataset.sure="1";b.textContent="Chạm lần nữa để xóa hẳn";return false}
 function openMomSend(data){sheetState={kind:"mom",data,who:momWho()};
   openSheet(`<h4>Gửi khoảnh khắc</h4><img class="mompv" src="${data}" alt="Ảnh sắp gửi">
@@ -1582,12 +1630,13 @@ function openMomSend(data){sheetState={kind:"mom",data,who:momWho()};
    <div class="field"><label>Người gửi</label><div class="chips">${["Bố","Mẹ","Ông bà"].map(w=>`<button class="chip" data-sh="momwho" data-v="${w}" aria-pressed="${sheetState.who===w}">${w}</button>`).join("")}</div></div>
    <div class="row2"><button class="btn soft" data-sh="close">Hủy</button><button class="btn pink" data-sh="momsave">Gửi</button></div>`)}
 async function openMomNoti(){const tp=await momTopic();
-  openSheet(`<h4>Thông báo khi có ảnh mới</h4>${tp?`<ol class="small" style="padding-left:18px;margin:6px 0">
+  openSheet(`<h4>Thông báo và nhắc việc</h4>${tp?`<ol class="small" style="padding-left:18px;margin:6px 0">
    <li>Cài app <b>ntfy</b> miễn phí từ App Store (biểu tượng chuông trắng nền xanh).</li>
    <li>Mở ntfy, cho phép thông báo, bấm <b>+</b>. Dán mã bên dưới vào ô đầu tiên (<b>Topic name</b>), <b>không bật</b> "Use another server", rồi bấm <b>Subscribe</b>.</li>
    <li>Vợ chồng mỗi người làm một lần trên máy mình. Từ giờ ai gửi ảnh, điện thoại người kia sẽ hiện thông báo.</li></ol>
    <div class="field"><label>Mã chủ đề của nhà mình</label><input id="ntfyTp" readonly value="${tp}"></div>
    <button class="btn pink block" data-sh="ntfycopy">Sao chép mã</button>
+   ${rmSettingsHtml()}
    <p class="small muted" style="margin:8px 0 0">Thông báo chỉ gồm tên người gửi và lời nhắn, không kèm ảnh. Ảnh vẫn nằm trong nhật ký chung của gia đình. Mã được tạo từ mã gia đình nên người ngoài không đoán được; đừng chia sẻ mã này.</p>`:
    `<p>Cần bật nhật ký chung của gia đình (Cài đặt → Firebase) trước, để ảnh và thông báo đến được máy người kia.</p>`}
    <button class="btn soft" data-sh="close">Đóng</button>`);sheetState={kind:"momnoti"}}
@@ -1595,6 +1644,92 @@ document.addEventListener("change",async e=>{
   if(e.target.id!=="momIn"||!e.target.files||!e.target.files[0])return;const f=e.target.files[0];e.target.value="";
   try{let data=await compressToDataUrl(f);if(data.length>900000)throw 0;openMomSend(data)}catch(err){toast("Ảnh lỗi hoặc quá lớn, thử ảnh khác nhé")}
 });
+
+
+/* ---------- Nhắc việc tự động qua ntfy (hẹn giờ, mỗi nhắc chỉ hẹn 1 lần cho cả nhà) ---------- */
+const RM_DEF={on:true,prep:"20:00",supp:"09:00",newf:true,shop:true,aller:true};
+function rmCfg(){return {...RM_DEF,...((Store.data.cfg||{}).remind||{})}}
+function atTime(d,hm){const [h,m]=String(hm||"20:00").split(":").map(Number);const x=new Date(d);x.setHours(h||0,m||0,0,0);return x.getTime()}
+function rmList(){
+  const c=rmCfg(),out=[],now=Date.now();if(!c.on)return out;
+  for(let i=0;i<2;i++){const d=addD(atMid(new Date()),i),k=iso(d),n=dayNum(d);
+    if(c.prep){const p=prepTomorrow(d);if(p&&p.items.length)out.push({id:k+"-prep",at:atTime(d,c.prep),title:"Tối nay chuẩn bị cho Mochi",body:p.items.join(". ")})}
+    if(c.supp&&n>=1)out.push({id:k+"-supp",at:atTime(d,c.supp),title:"Bổ sung cho Mochi",body:"Nhớ cho Mochi uống "+SUPPS.map(s=>s[1]).join(", ")+". Uống xong nhớ tick trong app nhé."});
+    if(c.newf){const f=mealsFor(d);if(f.nf&&FOODS[f.nf])out.push({id:k+"-newf",at:atTime(d,"07:30"),title:"Hôm nay Mochi thử món mới",body:`Món mới: ${FOODS[f.nf].n}. Cho ăn bữa sáng, lượng ít, theo dõi 2 giờ sau ăn.`})}
+    if(c.shop){SHOP.forEach(w=>w.trips.forEach(tr=>{if(iso(dateOf(1+tr.d))===k)out.push({id:k+"-shop"+tr.d,at:atTime(d,"08:30"),title:"Hôm nay đi chợ",body:`${tr.label||"Đi chợ"}: ${tr.items.length} món. Mở tab Đi chợ để xem, ngăn đá còn đủ món nào thì app đã gạch sẵn.`})}))}
+    if(c.aller&&i===0){const S=allergenStats().filter(x=>!x.ok&&(x.next===null||x.next>2));if(S.length)out.push({id:k+"-aller",at:atTime(d,"18:00"),title:"Duy trì món dễ dị ứng",body:S.map(x=>`${x.n}: 7 ngày qua mới ăn ${x.wk}/2 lần`).join("; ")+". Mở app, bấm Thêm ngày mai."})}
+  }
+  return out.filter(r=>r.at>now+60e3&&r.at<now+26*3600e3);
+}
+async function rmSchedule(){
+  if(!Store.fs||!Store.fam||navigator.onLine===false)return;const tp=await momTopic();if(!tp)return;
+  for(const r of rmList()){
+    const ref=Store.fs.doc(`families/${Store.fam}/remind/${r.id}`);let mine=false;
+    try{mine=await Store.fs.runTransaction(async tx=>{const s=await tx.get(ref);if(s.exists)return false;tx.set(ref,{at:r.at,ts:Date.now()});return true})}catch(e){continue}
+    if(!mine)continue;
+    try{const res=await fetch(NTFY+tp+"?title="+encodeURIComponent(r.title)+"&tags=bell&at="+Math.floor(r.at/1000)+"&click="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:r.body});if(!res.ok)throw 0}
+    catch(e){try{await ref.delete()}catch(_){}}
+  }
+}
+setTimeout(()=>{rmSchedule();setInterval(rmSchedule,3600e3)},8000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")setTimeout(rmSchedule,3000)});
+function rmSettingsHtml(){const c=rmCfg();const sw=(k,l)=>`<label class="rmrow"><input type="checkbox" data-rm="${k}" ${c[k]?"checked":""}> ${l}</label>`;
+  return `<div class="field"><label>Nhắc việc tự động</label>${sw("on","Bật nhắc việc qua ntfy")}
+   <div class="rmrow">Nhắc chuẩn bị tối <input type="time" data-rmt="prep" value="${c.prep||""}"></div>
+   <div class="rmrow">Nhắc uống bổ sung <input type="time" data-rmt="supp" value="${c.supp||""}"></div>
+   ${sw("newf","Sáng ngày có món mới (7:30)")}${sw("shop","Sáng ngày đi chợ (8:30)")}${sw("aller","Món dễ dị ứng ăn chưa đủ (18:00)")}
+   <p class="small muted" style="margin:6px 0 0">App hẹn trước các nhắc trong khoảng 1 ngày tới mỗi khi có người mở app; cả nhà chỉ nhận 1 lần. Để trống giờ nào là tắt nhắc đó. Đã bật ở đây thì có thể xoá các nhắc cũ trong Lịch iPhone cho khỏi trùng.</p></div>`}
+
+
+function momAgo(L){const now=new Date();for(const back of [12,6,3,2,1]){const t0=new Date(now.getFullYear(),now.getMonth()-back,now.getDate()).getTime();
+  const x=L.find(m=>Math.abs(atMid(new Date(m.ts))-t0)<=DAY);if(x)return `<button class="momago" data-act="momview" data-v="${x.id}"><img src="${blobUrl("fb:"+x.pid)}" data-photo="fb:${x.pid}" alt=""><span><b>${back===12?"1 năm":back+" tháng"} trước hôm nay</b><br><span class="small muted">${x.cap?esc(x.cap):"Xem Mochi lúc đó nhé"}</span></span></button>`}return ""}
+function momViewHtml(id){const x=(Store.data.moments||{})[id];if(!x)return "";const me=momWho(),H=x.hearts||{},hn=Object.keys(H);
+  return `<div class="momview"><img src="${blobUrl("fb:"+x.pid)}" data-photo="fb:${x.pid}" alt="Khoảnh khắc của Mochi">${x.cap?`<p>${esc(x.cap)}</p>`:""}<div class="meta">${esc(x.by||"")} · ${dm(new Date(x.ts))} ${hhmm(x.ts)}${hn.length?` · ♥ ${esc(hn.join(", "))}`:""}</div>
+   ${(x.replies||[]).length?`<div class="momrep">${x.replies.map(r=>`<div><b>${esc(r.by)}:</b> ${esc(r.t)}</div>`).join("")}</div>`:""}
+   <div class="momrow"><button data-mv="heart" class="${me&&H[me]?"on":""}">${me&&H[me]?"♥ Đã thả tim":"♡ Thả tim"}</button><input data-mv="txt" maxlength="120" placeholder="Trả lời…"><button data-mv="send">Gửi</button></div>
+   <div class="momrow"><button data-mv="close">Đóng</button><button data-mv="del">Xóa ảnh này</button></div></div>`}
+function momUpdate(id,fn){const x=(Store.data.moments||{})[id];if(!x)return;const y=fn({...x,hearts:{...(x.hearts||{})},replies:(x.replies||[]).slice()});Store.set("moments",id,y).catch(()=>{});return y}
+function momAskWho(){let w=momWho();if(w)return w;w=(prompt("Bạn là ai? Gõ: Bố, Mẹ hoặc Ông bà","Bố")||"").trim();if(!w)return "";try{localStorage.setItem("mochi-who",w)}catch(e){}return w}
+
+/* ---------- Tổng kết tháng (ảnh để lưu hoặc gửi ông bà) ---------- */
+function recapMonths(){const s=new Set();momList().forEach(x=>{const d=new Date(x.ts);s.add(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"))});const n=new Date();s.add(n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0"));return [...s].sort().reverse().slice(0,6)}
+function openRecap(){sheetState={kind:"recap"};openSheet(`<h4>Tổng kết tháng của Mochi</h4><p class="small muted" style="margin:0">Chọn tháng, app làm 1 tấm ảnh gồm ảnh Khoảnh khắc, cân nặng, món đã thử, mốc mới, giấc ngủ. Lưu về máy hoặc gửi Zalo cho ông bà.</p>
+  <div class="chips" style="margin-top:6px">${recapMonths().map(m=>`<button class="chip" data-sh="recapgo" data-v="${m}">Tháng ${+m.slice(5)}/${m.slice(0,4)}</button>`).join("")}</div><button class="btn soft" data-sh="close">Đóng</button>`)}
+function recapData(mk){const [Y,M]=mk.split("-").map(Number),a=new Date(Y,M-1,1),b=new Date(Y,M,1),end=new Date(Math.min(b-1,Date.now())),inM=ts=>ts>=a.getTime()&&ts<b.getTime(),inK=k=>k>=iso(a)&&k<iso(b);
+  const photos=momList().filter(x=>inM(x.ts)).sort((p,q)=>Object.keys(q.hearts||{}).length-Object.keys(p.hearts||{}).length||q.ts-p.ts).slice(0,4);
+  const ws=Object.values(Store.data.weights||{}).filter(w=>w.date<=iso(end)).sort((p,q)=>p.date<q.date?-1:1),w=ws[ws.length-1]||null,w0=ws.filter(x=>x.date<iso(a)).pop()||null;
+  const tried=Object.keys(FOODS).filter(id=>SW_OKS.includes(foodStatus(id,end))),newF=Object.keys(FOODS).filter(id=>FOODS[id].day&&inK(iso(dateOf(FOODS[id].day)))&&SW_OKS.includes(foodStatus(id,end)));
+  const got=mileGot(),miles=[];MILES.forEach(B=>B.items.forEach(([c,tx],i)=>{const d=got[mileKey(B.m,i)];if(d&&inK(d))miles.push(tx)}));
+  const segs=sleepSegs();let sd=0,sum=0;for(let d=new Date(a);d<b&&d<=end;d=addD(d,1)){const s0=d.getTime(),s1=s0+DAY;let m=0;segs.forEach(x=>{const o=Math.min(x.e||Date.now(),s1)-Math.max(x.s,s0);if(o>0)m+=o/60000});if(m>0){sd++;sum+=m}}
+  let games=0;Object.entries(Store.data.play||{}).forEach(([k,v])=>{if(inK(k))games+=(v.ids||[]).length});
+  const meals=Object.values(Store.data.meals||{}).filter(m=>inK(m.date)&&m.ml>0);
+  return {Y,M,age:age(end),photos,w,w0,tried,newF,miles,sleep:sd?sum/sd:0,games,meals:meals.length,mealAvg:meals.length?Math.round(meals.reduce((s,m)=>s+m.ml,0)/meals.length):0}}
+async function recapDraw(mk){const R=recapData(mk),W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+  const css=getComputedStyle(document.documentElement),col=v=>css.getPropertyValue(v).trim()||"#c94f78";
+  g.fillStyle="#fdf6ef";g.fillRect(0,0,W,H);
+  const F=(w,s)=>`${w} ${s}px -apple-system, "SF Pro Display", "Segoe UI", Roboto, sans-serif`;
+  g.fillStyle="#3a2430";g.font=F(800,64);g.fillText(`Mochi tháng ${R.M}/${R.Y}`,70,120);
+  g.font=F(500,34);g.fillStyle="#8a6b78";g.fillText(`${R.age.m} tháng ${R.age.days} ngày · ăn dặm cùng bố mẹ`,70,172);
+  const imgs=await Promise.all(R.photos.map(async x=>{const src=await getPhoto("fb:"+x.pid);return new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src})}));
+  const ph=imgs.filter(Boolean),gx=70,gy=215,gw=W-140,gh=520;
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+  const cover=(im,x,y,w,h)=>{const k=Math.max(w/im.width,h/im.height),sw=w/k,sh=h/k;g.save();rr(x,y,w,h,28);g.clip();g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h);g.restore()};
+  if(!ph.length){g.fillStyle="#f6e3ea";rr(gx,gy,gw,gh,28);g.fill();g.fillStyle="#8a6b78";g.font=F(600,36);g.fillText("Chưa có ảnh Khoảnh khắc trong tháng này",gx+60,gy+gh/2)}
+  else if(ph.length===1)cover(ph[0],gx,gy,gw,gh);
+  else if(ph.length===3){const cw=(gw-20)/2,ch=(gh-20)/2;cover(ph[0],gx,gy,cw,gh);cover(ph[1],gx+cw+20,gy,cw,ch);cover(ph[2],gx+cw+20,gy+ch+20,cw,ch)}
+  else{const cols=2,rows=Math.ceil(ph.length/2),cw=(gw-20)/cols,ch=(gh-20*(rows-1))/rows;ph.forEach((im,i)=>cover(im,gx+(i%2)*(cw+20),gy+Math.floor(i/2)*(ch+20),cw,ch))}
+  let y=gy+gh+75;const row=(icon,label,val)=>{g.font=F(700,26);g.fillStyle="#8a6b78";g.fillText(label.toUpperCase(),70,y);g.font=F(700,34);g.fillStyle="#3a2430";
+    const words=String(val).split(" ");let line="",yy=y+44;words.forEach(wd=>{if(g.measureText(line+wd).width>W-140){g.fillText(line,70,yy);line="";yy+=42}line+=wd+" "});g.fillText(line,70,yy);y=yy+58};
+  if(R.w)row("","Cân nặng",`${R.w.kg} kg${R.w.cm?` · ${R.w.cm} cm`:""}${R.w0?` (${R.w.kg-R.w0.kg>=0?"+":""}${Math.round((R.w.kg-R.w0.kg)*100)/100} kg so với tháng trước)`:""}`);
+  row("","Ăn dặm",`Đã ăn ${R.tried.length} món${R.newF.length?`, tháng này thêm ${R.newF.map(id=>FOODS[id].n.toLowerCase()).join(", ")}`:""}${R.meals?` · ${R.meals} bữa, trung bình ${R.mealAvg} ml`:""}`);
+  if(R.miles.length&&y<H-130)row("","Mốc mới",R.miles.slice(0,3).join("; "));
+  if((R.sleep||R.games)&&y<H-130)row("",R.sleep?"Ngủ và chơi":"Chơi cùng con",cap(`${R.sleep?`ngủ trung bình ${fmtH(R.sleep)} mỗi ngày`:""}${R.sleep&&R.games?" · ":""}${R.games?`chơi cùng con ${R.games} lần`:""}`));
+  g.font=F(600,26);g.fillStyle="#b08a99";g.fillText("Mochi ăn dặm · nhà mình",70,H-50);
+  return c.toDataURL("image/jpeg",0.9)}
+async function recapShow(mk){toast("Đang làm ảnh tổng kết…");let url;try{url=await recapDraw(mk)}catch(e){toast("Chưa làm được ảnh, thử lại nhé");return}
+  const d=document.createElement("div");d.className="lightbox";d.innerHTML=`<div class="momview"><img src="${url}" alt="Tổng kết tháng của Mochi"><div class="momrow"><button data-r="share">Chia sẻ / Lưu ảnh</button><button data-r="close">Đóng</button></div><div class="meta" style="margin-top:8px">Hoặc nhấn giữ ảnh để lưu</div></div>`;
+  d.addEventListener("click",async e=>{const r=e.target.dataset.r;if(r==="share"){try{const blob=await (await fetch(url)).blob();const f=new File([blob],`mochi-thang-${mk}.jpg`,{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"Mochi tháng "+mk.slice(5)});else toast("Nhấn giữ ảnh để lưu")}catch(err){}return}if(r==="close"||e.target===d)d.remove()});
+  document.body.appendChild(d)}
 
 /* ---------- Kho ngăn đá ---------- */
 const FRZ=[["lon","Thịt lợn","phần"],["bo","Thịt bò","phần"],["ga","Thịt gà","phần"],["ca","Cá","miếng"]];
@@ -1772,7 +1907,7 @@ $("#cook").addEventListener("click",e=>{
 });
 
 /* ---------- Sao lưu & khôi phục ---------- */
-const BK_COLS=["meals","weights","shop","weeks","foods","notes","daily","freezer","swaps","play","miles","sleep","milk","moments","asks"];
+const BK_COLS=["meals","weights","shop","weeks","foods","notes","daily","freezer","swaps","play","miles","sleep","milk","moments","cfg","asks"];
 function backupBlock(){return `<div class="field"><label>Sao lưu &amp; khôi phục</label><p class="small muted" style="margin:0 0 6px">Lưu toàn bộ nhật ký (trừ ảnh) thành một file. Khi đổi máy hay lỡ xóa app, nhập lại file này.</p><div class="row2"><button class="btn soft" data-sh="export">Xuất file sao lưu</button><label class="btn soft" for="importIn" style="cursor:pointer">Nhập file</label></div><input type="file" id="importIn" accept="application/json,.json" hidden><div id="importBox"></div></div>`}
 async function exportBackup(){
   const data={};BK_COLS.forEach(c=>data[c]=Store.data[c]||{});
@@ -2085,6 +2220,7 @@ function openWeight(){
   <div class="row2"><button class="btn soft" data-sh="close">Hủy</button><button class="btn pink" data-sh="savew">Lưu</button></div>`);
 }
 $("#scrim").addEventListener("click",closeSheet);
+$("#sheet").addEventListener("change",e=>{const el=e.target;if(el.dataset&&(el.dataset.rm||el.dataset.rmt)){const c=rmCfg();if(el.dataset.rm)c[el.dataset.rm]=el.checked;else c[el.dataset.rmt]=el.value||"";Store.set("cfg","remind",c);toast("Đã lưu cài đặt nhắc việc");return}});
 $("#sheet").addEventListener("change",e=>{if(e.target.id==="importIn"&&e.target.files&&e.target.files[0])readImport(e.target.files[0])});
 $("#sheet").addEventListener("change",async e=>{
   if(e.target.id!=="photoIn"||!e.target.files||!e.target.files[0]||!sheetState) return;
@@ -2105,6 +2241,7 @@ $("#sheet").addEventListener("click",async e=>{
   if(a==="momsave"){if(!s.who){toast("Chọn người gửi trước nhé");return}if(s.busy)return;s.busy=1;const ts=Date.now(),pid="p"+ts,cap=$("#momCap").value.trim();
     PHOTO_CACHE[pid]=s.data;Store.set("photos",pid,{data:s.data,ts}).catch(()=>{});Store.set("moments","m"+ts,{ts,pid,by:s.who,cap}).catch(()=>{});
     closeSheet();toast(!Store.fs?"Đã lưu trên máy này (chưa bật nhật ký chung)":navigator.onLine===false?"Đã lưu, sẽ tự gửi khi có mạng":"Đã gửi cho cả nhà");if(Store.fs)momNotify(s.who,cap);return}
+  if(a==="recapgo"){closeSheet();recapShow(b.dataset.v);return}
   if(a==="ntfycopy"){const i=$("#ntfyTp");try{await navigator.clipboard.writeText(i.value);toast("Đã sao chép mã")}catch(e){i.select();toast("Nhấn giữ để sao chép")}return}
   if(a==="mksave"){const k=sheetState.k,ml=+$("#mkMl").value,tm=$("#mkT").value;const ts=tm?new Date(k+"T"+tm).getTime():null;if(ts&&ts>Date.now()+5*60e3){toast("Giờ bú đang ở tương lai");return}if(milkAdd(k,ml,ts)){closeSheet();toast(`Đã ghi cữ ${Math.round(ml)} ml`)}return}
   if(a==="frzcook"){closeSheet();const n=dayNum(new Date());if(n>=1&&n<=PLAN_DAYS)setTimeout(()=>openSwap(n,0),250);else toast("Hôm nay ngoài lộ trình");return}
@@ -2193,6 +2330,7 @@ $("#main").addEventListener("click",e=>{
   else if(a==="momview"){momViewer(v)}
   else if(a==="mommore"){state.momN=(state.momN||9)+12;render(false)}
   else if(a==="momnoti"){openMomNoti()}
+  else if(a==="recap"){openRecap()}
   else if(a==="milkadd"){if(milkAdd(b.dataset.d,+v))toast(`Đã ghi cữ ${v} ml`)}
   else if(a==="milksheet"){openMilk(b.dataset.d)}
   else if(a==="bfadd"){const k=b.dataset.d;if(k>iso(new Date())){toast("Chưa đến ngày này");return}const ts=k===iso(new Date())?Date.now():new Date(k+"T12:00").getTime();Store.set("milk",milkId(),{ts,ml:0,bf:true,date:k});toast("Đã ghi 1 lần bú mẹ")}
