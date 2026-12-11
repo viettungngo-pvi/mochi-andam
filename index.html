@@ -1745,10 +1745,14 @@ function sleepGuide(){const m=age(new Date()).m;
   if(m<9) return {naps:"2–3 giấc ngày",ww:[150,210],wwTxt:"2½–3½ giờ"};
   return {naps:"2 giấc ngày",ww:[180,240],wwTxt:"3–4 giờ"};}
 function sleepStats(){
-  const now=Date.now(),segs=sleepSegs(),from=now-24*3600e3; let tot=0,naps=0;
-  segs.forEach(x=>{const e=x.e||now;const ov=Math.min(e,now)-Math.max(x.s,from);if(ov>0)tot+=ov/60000;const h=new Date(x.s).getHours();if(x.s>=from&&h>=6&&h<18)naps++});
-  const open=segs.filter(x=>!x.e).pop(), last=segs.filter(x=>x.e).pop();
-  let days=0,sum=0;for(let i=1;i<=7;i++){const a=now-i*24*3600e3,b=a+24*3600e3;let d=0;segs.forEach(x=>{const ov=Math.min(x.e||now,b)-Math.max(x.s,a);if(ov>0)d+=ov/60000});if(d>0){days++;sum+=d}}
+  const now=Date.now(),segs=sleepSegs(),from=now-24*3600e3; let naps=0;
+  // gộp các giấc ghi trùng giờ để không cộng hai lần
+  const mg=[];segs.map(x=>[x.s,Math.min(x.e||now,now)]).filter(x=>x[1]>x[0]).sort((a,b)=>a[0]-b[0]).forEach(x=>{const l=mg[mg.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else mg.push(x)});
+  const inWin=(a,b)=>mg.reduce((s,x)=>s+Math.max(0,Math.min(x[1],b)-Math.max(x[0],a)),0)/60000;
+  const tot=inWin(from,now);
+  mg.forEach(x=>{const h=new Date(x[0]).getHours();if(x[0]>=from&&h>=6&&h<18)naps++});
+  const open=segs.filter(x=>!x.e).pop(), last=segs.filter(x=>x.e).sort((a,b)=>a.e-b.e).pop();
+  let days=0,sum=0;for(let i=1;i<=7;i++){const a=now-i*24*3600e3,d=inWin(a,a+24*3600e3);if(d>0){days++;sum+=d}}
   return {tot,naps,open,last,avg7:days?sum/days:0,segs};
 }
 function renderKid(){
@@ -1761,9 +1765,10 @@ function renderKid(){
   // Giờ ngủ
   const g=sleepGuide(), st=sleepStats(), now=Date.now();
   let status;
-  if(st.open) status=`<div class="sleepnow"><div><div class="small muted">Đang ngủ từ ${hhmm(st.open.s)}</div><div class="big">${fmtH((now-st.open.s)/60000)}</div></div><button class="btn pink" data-act="sleepend">Bé dậy</button></div>`;
-  else { const aw=st.last?(now-st.last.e)/60000:null, late=aw!==null&&aw>g.ww[1];
-    status=`<div class="sleepnow" ${late?'style="background:var(--yolk-soft)"':""}><div><div class="small muted">${st.last?`Thức từ ${hhmm(st.last.e)}`:"Chưa ghi giấc nào"}</div><div class="big">${aw!==null?fmtH(aw):"—"}</div>${late?`<div class="small">Đã thức hơn ${g.wwTxt}: Mochi có thể đã buồn ngủ</div>`:""}</div><button class="btn pink" data-act="sleepstart">Bé ngủ</button></div>`; }
+  if(st.open&&now-st.open.s>14*3600e3) status=`<div class="sleepnow" style="background:var(--yolk-soft)"><div><div class="small muted">Giấc từ ${dm(new Date(st.open.s))} ${hhmm(st.open.s)} chưa bấm dậy</div><div class="small">Có thể đã quên bấm "Bé dậy". Xoá giấc này rồi ghi bù cho đúng.</div></div><button class="btn soft" data-act="sleepdel" data-v="${st.open.k}" data-i="${st.open.i}">Xoá</button></div>`;
+  else if(st.open) status=`<div class="sleepnow"><div><div class="small muted">Đang ngủ từ ${hhmm(st.open.s)}</div><div class="big">${fmtH((now-st.open.s)/60000)}</div></div><button class="btn pink" data-act="sleepend">Bé dậy</button></div>`;
+  else { const aw=st.last&&now-st.last.e<16*3600e3?(now-st.last.e)/60000:null, late=aw!==null&&aw>g.ww[1];
+    status=`<div class="sleepnow" ${late?'style="background:var(--yolk-soft)"':""}><div><div class="small muted">${aw!==null?`Thức từ ${hhmm(st.last.e)}`:st.last?"Chưa ghi giấc gần đây":"Chưa ghi giấc nào"}</div><div class="big">${aw!==null?fmtH(aw):"—"}</div>${late?`<div class="small">Đã thức hơn ${g.wwTxt}: Mochi có thể đã buồn ngủ</div>`:""}</div><button class="btn pink" data-act="sleepstart">Bé ngủ</button></div>`; }
   const recent=st.segs.filter(x=>x.s>now-36*3600e3).slice(-6).reverse();
   h+=`<div class="card"><div class="eyebrow">Giờ ngủ</div>${status}
    <div class="kpis" style="margin-top:10px"><div class="qbox"><div class="k">24 giờ qua</div><div class="v num">${st.tot?fmtH(st.tot):"—"}</div></div><div class="qbox"><div class="k">Giấc ngày</div><div class="v num">${st.naps}</div></div><div class="qbox"><div class="k">TB 7 ngày</div><div class="v num">${st.avg7?fmtH(st.avg7):"—"}</div></div></div>
@@ -1923,6 +1928,8 @@ $("#sheet").addEventListener("click",e=>{
   if(a==="export"){exportBackup();return}
   if(a==="slsave"){const d=$("#slD").value,s=$("#slS").value,e=$("#slE").value;if(!d||!s||!e){toast("Nhập đủ ngày và giờ");return}
     const st=new Date(d+"T"+s).getTime();let en=new Date(d+"T"+e).getTime();if(en<=st)en+=24*3600e3;
+    if(en>Date.now()+5*60e3){toast("Giờ dậy đang ở tương lai, kiểm tra lại ngày giờ");return}
+    if(en-st>16*3600e3){toast("Giấc dài hơn 16 giờ, kiểm tra lại");return}
     const segs=((Store.data.sleep[d]||{}).segs||[]).slice();segs.push({s:st,e:en});segs.sort((x,y)=>x.s-y.s);sleepSet(d,segs);closeSheet();toast("Đã ghi giấc "+fmtH((en-st)/60000));return}
   if(s&&s.kind==="swap"){
     if(a==="swnew"){s.showNew=!s.showNew;redrawSwap();return}
