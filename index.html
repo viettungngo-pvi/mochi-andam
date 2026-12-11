@@ -1584,7 +1584,7 @@ function openMomSend(data){sheetState={kind:"mom",data,who:momWho()};
 async function openMomNoti(){const tp=await momTopic();
   openSheet(`<h4>Thông báo khi có ảnh mới</h4>${tp?`<ol class="small" style="padding-left:18px;margin:6px 0">
    <li>Cài app <b>ntfy</b> miễn phí từ App Store (biểu tượng chuông trắng nền xanh).</li>
-   <li>Mở ntfy, cho phép thông báo, bấm <b>+</b> để đăng ký chủ đề, dán mã bên dưới. Máy chủ để mặc định <b>ntfy.sh</b>.</li>
+   <li>Mở ntfy, cho phép thông báo, bấm <b>+</b>. Dán mã bên dưới vào ô đầu tiên (<b>Topic name</b>), <b>không bật</b> "Use another server", rồi bấm <b>Subscribe</b>.</li>
    <li>Vợ chồng mỗi người làm một lần trên máy mình. Từ giờ ai gửi ảnh, điện thoại người kia sẽ hiện thông báo.</li></ol>
    <div class="field"><label>Mã chủ đề của nhà mình</label><input id="ntfyTp" readonly value="${tp}"></div>
    <button class="btn pink block" data-sh="ntfycopy">Sao chép mã</button>
