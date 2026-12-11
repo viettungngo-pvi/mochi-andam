@@ -1042,7 +1042,7 @@ function renderToday(){
     const quick=(x,k)=>`<div class="quick4"><button class="qbtn all" data-act="qlog" data-v="${x}" data-i="${k}" data-k="all">Ăn hết</button><button class="qbtn" data-act="qlog" data-v="${x}" data-i="${k}" data-k="half">Một nửa</button><button class="qbtn refuse" data-act="qlog" data-v="${x}" data-i="${k}" data-k="refuse">Từ chối</button><button class="qbtn more" data-act="log" data-v="${x}" data-i="${k}" aria-label="Ghi chi tiết: ml, phản ứng, ảnh"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.2"/></svg></button></div>`;
     const logged=(lg,x,k)=>`<div class="logged ${lg.mood==="react"?"react":""}"><span class="check">${ICON_CHECK}</span><div style="min-width:0"><b class="num">${lg.ml} ml</b> · ${MOODS[lg.mood]||""}${lg.note?`<div class="small muted">${esc(lg.note)}</div>`:""}</div><button class="edit" data-act="log" data-v="${x}" data-i="${k}">Sửa</button></div>${thumbs(lg.photos)}`;
     if(allDone&&!multi){h+=`<div class="card meal done">${head}<div class="meal-name">${esc(m.t)}</div>${logged(lgs[0],ids[0],i)}</div>`;return}
-    h+=`<div class="card meal ${allDone?"done":""} ${isNew?"isnew":""}">${head}<div class="mtitle"><img class="mthumb" src="${foodImg(m.t)}" alt="" loading="lazy" onerror="this.remove()"><div class="meal-name">${esc(m.t)}</div></div>${m.swapped?`<div class="swapnote">Đã đổi từ <b>${esc(m.orig)}</b></div>`:""}`;
+    h+=`<div class="card meal ${allDone?"done":""} ${isNew?"isnew":""}">${head}<div class="mtitle"><img class="mthumb" src="${foodImg(m.t)}" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div class="meal-name">${esc(m.t)}</div></div>${m.swapped?`<div class="swapnote">Đã đổi từ <b>${esc(m.orig)}</b></div>`:""}`;
     if(!allDone){
       h+=`<div class="recipe">${esc(scaleRecipe(m.r,gidx.length))}${m.f?`<br><span class="muted">+ ${esc(m.f)}</span>`:""}${m.n?`<span class="note">${esc(m.n)}</span>`:""}</div>${rawBlock(m,gidx.length)}
       <div class="qty"><div class="qbox"><div class="k">Thành phẩm${multi?" mỗi bữa":""}</div><div class="v num">~${m.y} ml</div></div><div class="qbox eat"><div class="k">Bé ăn${multi?" mỗi bữa":""}</div><div class="v num">${esc(m.e)} ml</div></div></div>`;
@@ -1737,10 +1737,11 @@ const MILES=[
 ];
 const MCAT={xh:"Giao tiếp, cảm xúc",nn:"Ngôn ngữ",nt:"Nhận thức",vd:"Vận động"};
 function mileKey(m,i){return "m"+m+"-"+i}
+function mileGot(){const M=Store.data.miles||{},g={...(M.state||{})};Object.entries(M).forEach(([k,v])=>{if(k!=="state"&&v&&v.d)g[k]=v.d});return g}
 
 // Giờ ngủ
 const fmtH=min=>{min=Math.max(0,Math.round(min));const h=Math.floor(min/60),m=min%60;return h?`${h} giờ${m?" "+m+" phút":""}`:`${m} phút`};
-function sleepSegs(){const out=[];Object.entries(Store.data.sleep||{}).forEach(([k,d])=>(d.segs||[]).forEach((s,i)=>out.push({k,i,s:s.s,e:s.e||null})));return out.sort((a,b)=>a.s-b.s)}
+function sleepSegs(){const out=[];Object.entries(Store.data.sleep||{}).forEach(([k,d])=>{if(!d)return;if(Array.isArray(d.segs))d.segs.forEach((s,i)=>out.push({k,i,s:s.s,e:s.e||null}));else if(d.s)out.push({k,i:-1,s:d.s,e:d.e||null})});return out.sort((a,b)=>a.s-b.s)}
 function sleepGuide(){const m=age(new Date()).m;
   if(m<9) return {naps:"2–3 giấc ngày",ww:[150,210],wwTxt:"2½–3½ giờ"};
   return {naps:"2 giấc ngày",ww:[180,240],wwTxt:"3–4 giờ"};}
@@ -1755,10 +1756,11 @@ function sleepStats(){
   let days=0,sum=0;for(let i=1;i<=7;i++){const a=now-i*24*3600e3,d=inWin(a,a+24*3600e3);if(d>0){days++;sum+=d}}
   return {tot,naps,open,last,avg7:days?sum/days:0,segs};
 }
+setInterval(()=>{if(state.tab==="kid"&&!document.querySelector(".sheet.show")&&document.visibilityState==="visible")render(false)},60000);
 function renderKid(){
   const a=age(new Date()), G=todayGames(), done=(Store.data.play[iso(new Date())]||{}).ids||[];
   let h=`<div class="card"><div class="eyebrow">Chơi cùng con hôm nay · ${a.m} tháng</div>
-   ${G.map(g=>`<div class="game"><img class="gimg" src="img/play/${g.id}.webp" alt="" loading="lazy" onerror="this.remove()"><h3>${esc(g.t)}</h3><span class="tagk">${esc(g.k)}</span><p>${esc(g.how)}</p><p class="small muted">${esc(g.why)}</p>
+   ${G.map(g=>`<div class="game"><img class="gimg" src="img/play/${g.id}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><h3>${esc(g.t)}</h3><span class="tagk">${esc(g.k)}</span><p>${esc(g.how)}</p><p class="small muted">${esc(g.why)}</p>
      <div class="gamebtns"><button class="btn ${done.includes(g.id)?"soft":"pink"}" data-act="playdone" data-v="${g.id}">${done.includes(g.id)?"✓ Đã chơi":"Đã chơi"}</button></div></div>`).join("")}
    <div class="gamebtns"><button class="btn soft block" data-act="playnext">Gợi ý trò khác</button></div>
    <p class="small muted" style="margin:10px 0 0">Mỗi trò 5–10 phút lúc Mochi tỉnh táo, vui vẻ. Bé chán, quay đi thì dừng.</p></div>`;
@@ -1782,11 +1784,11 @@ function renderKid(){
     <li><b>Ngủ an toàn:</b> nằm ngửa, nệm phẳng cứng, trong cũi không có gối, chăn dày, thú bông. Phòng thoáng, không quá nóng.</li>
     <li>Ngủ ngày quá muộn (sau 17:00) dễ làm bé khó ngủ tối.</li></ul></div></details></div>`;
   // Mốc phát triển
-  const cur=MILES.find(x=>x.m>a.m||(x.m===a.m&&a.days===0))||MILES[MILES.length-1], got=Store.data.miles.state||{};
+  const cur=MILES.find(x=>x.m>a.m||(x.m===a.m&&a.days===0))||MILES[MILES.length-1], got=mileGot();
   const block=M=>{const n=M.items.filter((_,i)=>got[mileKey(M.m,i)]).length;
     let s=`<div class="prog"><i style="width:${Math.round(n/M.items.length*100)}%"></i></div><div class="small muted">${n}/${M.items.length} mốc</div>`, lastc="";
     M.items.forEach(([c,txt],i)=>{const k=mileKey(M.m,i),on=got[k];if(c!==lastc){s+=`<div class="mcat">${MCAT[c]}</div>`;lastc=c}
-      s+=`<div class="mile ${on?"on":""}" data-act="mile" data-v="${k}" role="checkbox" aria-checked="${!!on}"><span class="mb">${on?"✓":""}</span><img class="mthm" src="img/miles/${k}.webp" alt="" loading="lazy" onerror="this.remove()"><span>${esc(txt)}${on?`<small>${dm(fromIso(on))}</small>`:""}</span></div>`});return s};
+      s+=`<div class="mile ${on?"on":""}" data-act="mile" data-v="${k}" role="checkbox" aria-checked="${!!on}"><span class="mb">${on?"✓":""}</span><img class="mthm" src="img/miles/${k}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span>${esc(txt)}${on?`<small>${dm(fromIso(on))}</small>`:""}</span></div>`});return s};
   h+=`<div class="card"><div class="eyebrow">Mốc phát triển</div><div class="meal-name" style="margin-top:2px">Hầu hết bé làm được khi ${cur.m} tháng</div>
    <p class="small muted" style="margin:4px 0 0">Chạm vào mốc Mochi đã làm được để lưu ngày. Mỗi bé phát triển một nhịp, sớm muộn vài tuần là bình thường.</p>${block(cur)}
    ${MILES.filter(x=>x!==cur).map(M=>`<details class="g" style="margin-top:10px;box-shadow:none"><summary>Mốc ${M.m} tháng</summary><div class="gb">${block(M)}</div></details>`).join("")}
@@ -1795,6 +1797,8 @@ function renderKid(){
   return h;
 }
 function sleepSet(k,segs){Store.set("sleep",k,{segs})}
+function sleepPut(s,e){Store.set("sleep","s"+s,{s,e:e||null})}
+function sleepRemove(k,i){if(i<0){Store.del("sleep",k);return}const segs=((Store.data.sleep[k]||{}).segs||[]).slice();segs.splice(i,1);if(segs.length)sleepSet(k,segs);else Store.del("sleep",k)}
 function openSleepAdd(){
   sheetState={type:"sleep"};
   openSheet(`<h4>Ghi bù một giấc</h4><div class="field"><label for="slD">Ngày bắt đầu ngủ</label><input type="date" id="slD" value="${iso(new Date())}"></div>
@@ -1930,7 +1934,7 @@ $("#sheet").addEventListener("click",e=>{
     const st=new Date(d+"T"+s).getTime();let en=new Date(d+"T"+e).getTime();if(en<=st)en+=24*3600e3;
     if(en>Date.now()+5*60e3){toast("Giờ dậy đang ở tương lai, kiểm tra lại ngày giờ");return}
     if(en-st>16*3600e3){toast("Giấc dài hơn 16 giờ, kiểm tra lại");return}
-    const segs=((Store.data.sleep[d]||{}).segs||[]).slice();segs.push({s:st,e:en});segs.sort((x,y)=>x.s-y.s);sleepSet(d,segs);closeSheet();toast("Đã ghi giấc "+fmtH((en-st)/60000));return}
+    sleepPut(st,en);closeSheet();toast("Đã ghi giấc "+fmtH((en-st)/60000));return}
   if(s&&s.kind==="swap"){
     if(a==="swnew"){s.showNew=!s.showNew;redrawSwap();return}
     if(a==="swbase"){s.base=b.dataset.v;if(s.base!=="chao"&&s.dam&&s.dam!=="longdo")s.dam=null;redrawSwap();return}
@@ -1999,10 +2003,10 @@ $("#main").addEventListener("click",e=>{
   else if(a==="cook"){openCook(+v,+b.dataset.i)}
   else if(a==="playdone"){const k=iso(new Date()),cur=(Store.data.play[k]||{}).ids||[];Store.set("play",k,{ids:cur.includes(v)?cur.filter(x=>x!==v):[...cur,v]});if(!cur.includes(v))toast("Giỏi lắm! Đã ghi trò chơi hôm nay")}
   else if(a==="playnext"){state.gameOff=(state.gameOff||0)+1;render(false)}
-  else if(a==="mile"){const s={...(Store.data.miles.state||{})};if(s[v])delete s[v];else s[v]=iso(new Date());Store.set("miles","state",s)}
-  else if(a==="sleepstart"){const k=iso(new Date()),segs=((Store.data.sleep[k]||{}).segs||[]).slice();segs.push({s:Date.now(),e:null});sleepSet(k,segs);toast("Chúc Mochi ngủ ngon")}
-  else if(a==="sleepend"){const o=sleepStats().open;if(o){const segs=(Store.data.sleep[o.k].segs||[]).slice();segs[o.i]={...segs[o.i],e:Date.now()};sleepSet(o.k,segs);toast("Mochi ngủ được "+fmtH((Date.now()-o.s)/60000))}}
-  else if(a==="sleepdel"){const segs=((Store.data.sleep[v]||{}).segs||[]).slice();segs.splice(+b.dataset.i,1);sleepSet(v,segs)}
+  else if(a==="mile"){const g=mileGot();if(g[v]){Store.del("miles",v);const s={...((Store.data.miles||{}).state||{})};if(s[v]){delete s[v];Store.set("miles","state",s)}}else Store.set("miles",v,{d:iso(new Date())})}
+  else if(a==="sleepstart"){sleepPut(Date.now(),null);toast("Chúc Mochi ngủ ngon")}
+  else if(a==="sleepend"){const o=sleepStats().open;if(o){const now=Date.now();if(o.i<0)sleepPut(o.s,now);else{const segs=(Store.data.sleep[o.k].segs||[]).slice();segs[o.i]={...segs[o.i],e:now};sleepSet(o.k,segs)}toast("Mochi ngủ được "+fmtH((now-o.s)/60000))}}
+  else if(a==="sleepdel"){sleepRemove(v,+b.dataset.i)}
   else if(a==="sleepadd"){openSleepAdd()}
   else if(a==="swap"){openSwap(+v,+b.dataset.i)}
   else if(a==="poopsheet"){openPoop(b.dataset.d)}
