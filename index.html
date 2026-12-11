@@ -110,7 +110,7 @@ h2.sec{font-family:var(--f-display);font-weight:700;font-size:20px;margin:6px 2p
 .hero h3{font-family:var(--f-display);font-weight:800;font-size:28px;line-height:1.05;margin:4px 0 0;letter-spacing:-.4px;text-wrap:balance}
 .ring{width:62px;height:62px;flex:none}
 .ring text{font-family:var(--f-display);font-weight:800;fill:var(--ink)}
-.pillrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pillrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;background:var(--surface-2);color:var(--ink)}
 .pill.new{background:var(--yolk-soft);color:var(--ink)}
 .pill.new::before{content:"";width:7px;height:7px;border-radius:9px;background:var(--yolk)}
@@ -285,6 +285,14 @@ details.g .gb{padding:0 16px 16px;font-size:14.5px}
 .drow{display:flex;flex-direction:column;gap:8px}
 .dlabel{font-size:12.5px;font-weight:700;color:var(--muted)}
 .mhbtns{display:flex;gap:6px}
+.cookimg{display:block;width:100%;max-width:340px;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin:0 auto 14px;background:var(--surface-2)}
+.gimgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:0 0 10px}
+.gimgs figure{margin:0}.gimgs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;background:var(--surface-2)}
+.gimgs figcaption{font-size:11.5px;color:var(--muted);text-align:center;margin-top:3px;line-height:1.25}
+.ingi{width:22px;height:22px;border-radius:6px;object-fit:cover;vertical-align:-6px;margin-right:5px}
+.nfimg{width:46px;height:46px;border-radius:12px;object-fit:cover;vertical-align:middle;margin-right:8px}
+.sleepnow .simg{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:none}
+.mkimg{width:40px;height:40px;border-radius:10px;object-fit:cover;float:right;margin-left:8px}
 .momgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
 .momgrid button{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--surface-2);cursor:pointer}
 .momgrid img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1041,7 +1049,7 @@ function renderToday(){
   const pct=Math.min(1,n/PLAN_DAYS);
   h+=`<div class="hero" style="--wc:${weekColor(w)}"><div class="hero-top"><div style="min-width:0"><div class="eyebrow">${wdm(d)} · Tuần ${w}${wk?` · ${wk.label}`:""}</div><h3>Ngày ${n}</h3></div>
     <svg class="ring" viewBox="0 0 62 62" aria-label="Tiến độ lộ trình"><circle cx="31" cy="31" r="26" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="31" cy="31" r="26" fill="none" stroke="${weekColor(Math.min(w,5))}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(163.4*pct).toFixed(1)} 200" transform="rotate(-90 31 31)"/><text x="31" y="36" text-anchor="middle" font-size="14">${n<=PLAN_DAYS?n+"/"+PLAN_DAYS:"✓"}</text></svg></div>
-    <div class="pillrow">${info.nf?`<span class="pill new">Món mới: ${esc(FOODS[info.nf].n)}</span>`:info.nfAny?`<span class="pill">Đang thử: ${esc(FOODS[info.nfAny].n)}</span>`:""}</div>
+    <div class="pillrow">${info.nf?`<img class="nfimg" src="img/ing/${info.nf}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="pill new">Món mới: ${esc(FOODS[info.nf].n)}</span>`:info.nfAny?`<span class="pill">Đang thử: ${esc(FOODS[info.nfAny].n)}</span>`:""}</div>
     ${wk&&info.src==="plan"?`<p class="small muted" style="margin:10px 0 0">${esc(wk.base)}</p>`:""}</div>`;
   if(info.src==="none"){
     h+=`<div class="card"><div class="meal-name">Chưa có thực đơn cho ngày này</div><p class="muted">Lộ trình 63 ngày đã xong. Tạo thực đơn tuần mới từ các món Mochi đã ăn ổn.</p><button class="btn pink" data-act="tosug">Tạo gợi ý tuần</button></div>`;
@@ -1235,7 +1243,11 @@ const SWAPS=[
  ["Dầu ăn dặm",[["Dầu ô liu / dầu gấc",0,"1 tcf sau khi tắt bếp"],["Mỡ lợn tự rán",0,"Rán mỡ lá, lọc, để ngăn mát; 1 tcf/bữa"]]]
 ];
 function renderGuide(){
-  const g=(t,b,open)=>`<details class="g"${open?" open":""}><summary>${t}</summary><div class="gb">${b}</div></details>`;
+  const GI={"Nguyên tắc":[["ngoi-an","Ngồi thẳng, có người cạnh bên"]],"Dị ứng: khi nào cần lo":[["oe","Ọe, đỏ mặt nhưng còn ho: bình thường"]],
+    "Chỉnh độ thô bằng rây và máy xay":[["tex1","Mịn, loãng"],["tex2","Mịn, sánh, lợn cợn nhỏ"],["tex3","Hạt vỡ, thấy hạt gạo"]],
+    "Nấu chín và vệ sinh":[["rua-tay","Rửa tay xà phòng trước khi nấu"]],"Bảo quản":[["ra-dong","Rã đông trong ngăn mát, để qua đêm"]]};
+  const gi=t=>GI[t]?`<div class="gimgs">${GI[t].map(([f,c])=>`<figure><img src="img/guide/${f}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>${c}</figcaption></figure>`).join("")}</div>`:"";
+  const g=(t,b,open)=>`<details class="g"${open?" open":""}><summary>${t}</summary><div class="gb">${gi(t)}${b}</div></details>`;
   let h="";
   h+=g("Nguyên tắc",`<ul><li>Mỗi tuần thử tối đa 2 món mới, mỗi món 3 ngày liền, cho ăn buổi sáng để theo dõi.</li><li>Từ khi ăn 2 bữa: 2 bữa trong ngày cùng một món (nấu 1 nồi chia đôi), sang ngày khác đổi rau củ hoặc thịt để bé không ngán. Đang thử món mới thì giữ nguyên món mới đó 3 ngày, chỉ đổi phần rau củ đã quen.</li><li>Giữ nguyên các cữ bú mẹ và cữ sữa Kendamil; ăn dặm khoảng 1 giờ sau bú.</li><li>Không muối, nước mắm, hạt nêm, đường trước 1 tuổi. Có đạm thì thêm dầu.</li><li>Bé quay đầu, ngậm miệng là dừng. Không ép.</li><li>Men vi sinh, DHA không trộn vào bột còn nóng.</li><li>Hỏi bác sĩ nhi về liều sắt khi bé ăn thịt bò, lòng đỏ.</li></ul>`,true);
   h+=g("Nấu nền",`<ul><li><b>Bột HiPP:</b> chỉ pha, không nấu, không hâm lò vi sóng. Bé ăn dở thì bỏ.</li><li><b>Cháo rây:</b> tối ngâm gạo; sáng nấu lửa nhỏ 30–40 phút (nồi áp suất 15 phút), xay mịn.</li><li><b>Củ:</b> hấp 10–15 phút, nghiền mịn.</li><li><b>Rau ngót:</b> luộc lá 3–4 phút, xay thật mịn.</li><li><b>Lòng đỏ:</b> luộc 10 phút cho chín hẳn.</li><li><b>Thịt:</b> rã đông qua đêm, dầm tơi với nước lạnh, thả vào cháo sôi, nấu 5–7 phút, xay lại.</li><li><b>Cá:</b> hấp 7–10 phút, bóp kỹ tìm xương.</li><li><b>Dầu:</b> cho vào bát sau khi tắt bếp.</li></ul>`);
@@ -1501,7 +1513,7 @@ function milkCard(d){
   if(bf) hint="";
   else if(past&&L.length&&tot<T.lo) hint=`Cả ngày dưới ${T.lo} ml sữa. Sữa vẫn là nguồn dinh dưỡng chính đến 12 tháng: thử thêm 1 cữ, cho bú sau bữa cháo 1 tiếng. Dưới 500 ml/ngày thì nhớ cho uống D3K2 (vitamin D).`;
   else if(past&&tot>T.hi+150) hint="Uống nhiều sữa quá có thể làm Mochi lười ăn cháo. Có thể giảm bớt cữ sát giờ ăn.";
-  return `<div class="card mini"><div class="eyebrow">Sữa ${isToday?"hôm nay":dm(d)}</div>
+  return `<div class="card mini"><img class="mkimg" src="img/guide/${bf?"bu-me":"bu-binh"}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div class="eyebrow">Sữa ${isToday?"hôm nay":dm(d)}</div>
    <div style="display:flex;align-items:baseline;gap:8px;margin-top:2px"><span class="meal-name num">${tot} ml</span><span class="small muted">${bf?`+ bú mẹ ${bf} lần`:`nên khoảng ${T.lo}–${T.hi} ml/ngày nếu chỉ bú bình`}${por?` · cháo ${por} ml`:""}</span></div>
    ${bf?"":`<div class="prog"><i style="width:${pct}%;${tot>=T.lo?"":"background:var(--yolk)"}"></i></div>`}
    ${L.length?`<div class="pchips" style="margin-top:6px">${L.map(x=>`<span class="pchip"><span class="num">${hhmm(x.ts)}</span> ${x.bf?"bú mẹ":x.ml+" ml"}<button data-act="milkdel" data-v="${x.id}" aria-label="Xóa cữ ${hhmm(x.ts)}">×</button></span>`).join("")}</div>`:""}
@@ -1715,6 +1727,9 @@ function cookSteps(m,n){
   S.push({h:"Thử nhiệt độ",x:"Để nguội vừa, nhỏ một chút lên cổ tay thấy ấm là được. Chúc Mochi ăn ngon!"});
   return S;
 }
+function cookImg(st){const h=st.h;if(h==="Chuẩn bị")return COOK?foodImg(COOK.m.t):null;if(h==="Nấu cháo nền")return "img/cook/nauchao.webp";
+  if(h.startsWith("Cháo nền"))return /không xay/i.test(h)?null:/bỏ rây|hạt vỡ/i.test(h)?"img/cook/xay.webp":"img/cook/ray.webp";
+  return {"Xay thịt, rau củ":"img/cook/xay.webp","Nấu chung":"img/cook/nauchung.webp","Áp chảo cá":"img/cook/apchao.webp","Thêm dầu":"img/cook/dau.webp"}[h]||null}
 function openCook(n,i){
   const ms=mealsFor(dateOf(n)).meals, m0=ms[i]; if(!m0) return;
   const k=sameIdx(ms,i).length;
@@ -1730,7 +1745,7 @@ function drawCook(){
   const rem=mine?(TIMER.running?(TIMER.end-Date.now())/1000:TIMER.left):(st.min||0)*60;
   $("#cook").innerHTML=`<div class="cook-top"><button class="x" data-ck="close" aria-label="Thoát chế độ nấu">×</button><div style="flex:1;min-width:0"><div class="cook-step">Bước ${COOK.k+1}/${N}</div><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(COOK.m.t)}</div></div></div>
    <div class="cook-prog"><i style="width:${Math.round((COOK.k+1)/N*100)}%"></i></div>
-   <div class="cook-body"><div class="cook-title">${esc(st.h)}</div><div class="cook-text">${esc(st.x)}</div>
+   <div class="cook-body">${cookImg(st)?`<img class="cookimg" src="${cookImg(st)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<div class="cook-title">${esc(st.h)}</div><div class="cook-text">${esc(st.x)}</div>
    ${st.min?`<div class="timer ${mine&&TIMER.done?"done":""}" id="tbox"><div class="tm" id="tm">${mine&&TIMER.done?"Xong!":fmt(rem)}</div><div class="tb">${mine&&TIMER.running?`<button class="btn soft" data-ck="pause">Tạm dừng</button>`:`<button class="btn pink" data-ck="start">${mine&&!TIMER.done&&TIMER.left<st.min*60?"Chạy tiếp":"Hẹn giờ "+st.min+" phút"}</button>`}${mine?`<button class="btn soft" data-ck="reset">Đặt lại</button>`:""}</div></div>`:""}</div>
    <div class="cook-nav"><button class="btn soft" data-ck="prev" ${COOK.k?"":"disabled style='opacity:.4'"}>Quay lại</button><button class="btn" data-ck="next">${COOK.k<N-1?"Bước tiếp":"Xong"}</button></div>`;
 }
@@ -1884,15 +1899,15 @@ function renderKid(){
   const g=sleepGuide(), st=sleepStats(), now=Date.now();
   let status;
   if(st.open&&now-st.open.s>14*3600e3) status=`<div class="sleepnow" style="background:var(--yolk-soft)"><div><div class="small muted">Giấc từ ${dm(new Date(st.open.s))} ${hhmm(st.open.s)} chưa bấm dậy</div><div class="small">Có thể đã quên bấm "Bé dậy". Xoá giấc này rồi ghi bù cho đúng.</div></div><button class="btn soft" data-act="sleepdel" data-v="${st.open.k}" data-i="${st.open.i}">Xoá</button></div>`;
-  else if(st.open) status=`<div class="sleepnow"><div><div class="small muted">Đang ngủ từ ${hhmm(st.open.s)}</div><div class="big">${fmtH((now-st.open.s)/60000)}</div></div><button class="btn pink" data-act="sleepend">Bé dậy</button></div>`;
+  else if(st.open) status=`<div class="sleepnow"><img class="simg" src="img/guide/ngu-an-toan.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div style="flex:1"><div class="small muted">Đang ngủ từ ${hhmm(st.open.s)}</div><div class="big">${fmtH((now-st.open.s)/60000)}</div></div><button class="btn pink" data-act="sleepend">Bé dậy</button></div>`;
   else { const aw=st.last&&now-st.last.e<16*3600e3?(now-st.last.e)/60000:null, late=aw!==null&&aw>g.ww[1];
-    status=`<div class="sleepnow" ${late?'style="background:var(--yolk-soft)"':""}><div><div class="small muted">${aw!==null?`Thức từ ${hhmm(st.last.e)}`:st.last?"Chưa ghi giấc gần đây":"Chưa ghi giấc nào"}</div><div class="big">${aw!==null?fmtH(aw):"—"}</div>${late?`<div class="small">Đã thức hơn ${g.wwTxt}: Mochi có thể đã buồn ngủ</div>`:""}</div><button class="btn pink" data-act="sleepstart">Bé ngủ</button></div>`; }
+    status=`<div class="sleepnow" ${late?'style="background:var(--yolk-soft)"':""}><img class="simg" src="img/guide/thuc.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><div style="flex:1"><div class="small muted">${aw!==null?`Thức từ ${hhmm(st.last.e)}`:st.last?"Chưa ghi giấc gần đây":"Chưa ghi giấc nào"}</div><div class="big">${aw!==null?fmtH(aw):"—"}</div>${late?`<div class="small">Đã thức hơn ${g.wwTxt}: Mochi có thể đã buồn ngủ</div>`:""}</div><button class="btn pink" data-act="sleepstart">Bé ngủ</button></div>`; }
   const recent=st.segs.filter(x=>x.s>now-36*3600e3).slice(-6).reverse();
   h+=`<div class="card"><div class="eyebrow">Giờ ngủ</div>${status}
    <div class="kpis" style="margin-top:10px"><div class="qbox"><div class="k">24 giờ qua</div><div class="v num">${st.tot?fmtH(st.tot):"—"}</div></div><div class="qbox"><div class="k">Giấc ngày</div><div class="v num">${st.naps}</div></div><div class="qbox"><div class="k">TB 7 ngày</div><div class="v num">${st.avg7?fmtH(st.avg7):"—"}</div></div></div>
    ${recent.length?`<div class="slist">${recent.map(x=>`<div><span class="num">${dm(new Date(x.s))} · ${hhmm(x.s)}–${x.e?hhmm(x.e):"…"}${x.e?` (${fmtH((x.e-x.s)/60000)})`:""}</span><button data-act="sleepdel" data-v="${x.k}" data-i="${x.i}" aria-label="Xóa">×</button></div>`).join("")}</div>`:""}
    <button class="btn soft block" style="margin-top:10px" data-act="sleepadd">Ghi bù một giấc</button>
-   <details class="g" style="margin-top:10px;box-shadow:none"><summary>Mochi cần ngủ bao nhiêu?</summary><div class="gb"><ul>
+   <details class="g" style="margin-top:10px;box-shadow:none"><summary>Mochi cần ngủ bao nhiêu?</summary><div class="gb"><div class="gimgs"><figure><img src="img/guide/ngu-an-toan.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Nằm ngửa, cũi trống, nệm phẳng</figcaption></figure></div><ul>
     <li><b>Tổng 12–16 giờ mỗi 24 giờ</b>, gồm cả giấc ngày (khuyến nghị cho bé 4–12 tháng). Hiện Mochi thường ${g.naps}, khoảng thức giữa hai giấc ${g.wwTxt}.</li>
     <li><b>Dấu hiệu buồn ngủ:</b> dụi mắt, ngáp, nhìn xa xăm, cáu, giảm hứng thú chơi. Cho bé ngủ ngay lúc này, đợi quá mệt bé khó ngủ hơn.</li>
     <li><b>Nếp đi ngủ tối</b>, cùng thứ tự mỗi ngày, khoảng 20–30 phút: tắm, mát xa, thay đồ, cữ sữa, đọc sách hoặc hát ru, tắt đèn. Giờ lên giường đều đặn, thường 19:00–20:00.</li>
@@ -1976,7 +1991,7 @@ function swapBody(){
   const st=sheetState, d=dateOf(st.n), cur=Store.data.swaps[mid(st.n,st.i)], q=swapQuick(st);
   const picked=st.dam||st.veg.length, c=picked?swapCompose(st):null;
   const newPicked=[st.dam,...st.veg,st.beo?"bdp":null].filter(x=>x&&!SW_OKS.includes(foodStatus(x,d)));
-  const chip=(id,on,g)=>{const s=foodStatus(id,d),isNew=!SW_OKS.includes(s);return `<button class="chip ${isNew?"newf":""}" data-sh="swpick" data-g="${g}" data-v="${id}" aria-pressed="${on}" ${s==="react"?"disabled":""}>${esc(FOODS[id].n)}${isNew?`<small>${s==="react"?"phản ứng":"chưa thử"}</small>`:""}</button>`};
+  const chip=(id,on,g)=>{const s=foodStatus(id,d),isNew=!SW_OKS.includes(s);return `<button class="chip ${isNew?"newf":""}" data-sh="swpick" data-g="${g}" data-v="${id}" aria-pressed="${on}" ${s==="react"?"disabled":""}><img class="ingi" src="img/ing/${id}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">${esc(FOODS[id].n)}${isNew?`<small>${s==="react"?"phản ứng":"chưa thử"}</small>`:""}</button>`};
   const grp={dam:"Đạm (chọn 1)",cu:"Củ (chọn 1)",rau:"Rau lá (chọn 1)",beo:"Thêm"};
   return `<div><div class="eyebrow">Ngày ${st.n} · ${st.idx.length>1?`${st.idx.length} bữa cùng món`:`Bữa ${st.i+1}`}</div><h4>Đổi món</h4><div class="small muted" style="margin-top:2px">Theo lịch: ${esc(st.orig.t)}</div></div>
    ${q.length?`<div class="field"><label>Gợi ý từ ngăn đá và món Mochi đã ăn được</label><div class="qalt">${q.map((x,k)=>`<button data-sh="swquick" data-v="${k}"><b>${esc(x.t)}</b><span>${esc(x.note||x.r)}</span></button>`).join("")}</div></div>`:""}
