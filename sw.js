@@ -2,7 +2,7 @@
 // Trang chính: lấy bản mới từ mạng trước, mất mạng thì dùng bản đã lưu (bỏ qua ?fam=…).
 // Thư viện Firebase, html2canvas, phông chữ: lưu lại sau lần tải đầu.
 // Không chặn kết nối Firestore (googleapis), Firebase tự lo phần ngoại tuyến.
-const CACHE = "mochi-v41";
+const CACHE = "mochi-v42";
 // Ảnh minh hoạ ít đổi: để cache riêng, không tải lại mỗi lần cập nhật app. Khi thay ảnh cũ thì tăng số này.
 const IMG_CACHE = "mochi-img-2";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./assets/apple-touch-icon.png", "./assets/logo-512.png", "./assets/icon-192.png", "./reminders.ics"];
@@ -44,4 +44,29 @@ self.addEventListener("fetch", e => {
       })
     );
   }
+});
+
+// ---------- Thông báo đẩy (Web Push) từ máy chủ mochi-push ----------
+self.addEventListener("push", e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data ? e.data.text() : "" }; }
+  const title = d.title || "Mochi ăn dặm";
+  e.waitUntil(self.registration.showNotification(title, {
+    body: d.body || "",
+    icon: "./assets/icon-192.png",
+    badge: "./assets/icon-192.png",
+    tag: d.tag || undefined,
+    data: { url: d.url || "./" },
+  }));
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const target = new URL((e.notification.data && e.notification.data.url) || "./", self.registration.scope).href;
+  e.waitUntil((async () => {
+    const all = await clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const c of all) {
+      if (c.url.startsWith(self.registration.scope)) { try { await c.focus(); if ("navigate" in c) await c.navigate(target); } catch (err) {} return; }
+    }
+    await clients.openWindow(target);
+  })());
 });

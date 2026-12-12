@@ -1597,7 +1597,7 @@ function momSeen(){const l=momList();if(l.length){try{const s=momSeenTs();state.
 async function momTopic(){const fam=getFam();if(!fam)return null;if(momTopic._c&&momTopic._f===fam)return momTopic._c;
   const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(fam+"|mochi-khoanh-khac"));const hex=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,20);
   momTopic._f=fam;return momTopic._c="mochi-"+hex}
-async function momNotify(by,cap){try{const tp=await momTopic();if(!tp)return;const app=location.origin+location.pathname;
+async function momNotify(by,cap){if(await pushNotify("Khoảnh khắc mới của Mochi",`${by||"Nhà mình"} vừa gửi ảnh Mochi${cap?": "+cap:""}`))return;try{const tp=await momTopic();if(!tp)return;const app=location.origin+location.pathname;
   await fetch(NTFY+tp+"?title="+encodeURIComponent("Khoảnh khắc mới của Mochi")+"&tags=camera",{method:"POST",body:`${by||"Nhà mình"} vừa gửi ảnh Mochi${cap?": "+cap:""}`})}catch(e){}}
 function momCard(){
   const L=momList(), n=state.momN||9, prev=state.momPrevSeen||0, me=momWho();
@@ -1622,7 +1622,7 @@ function momViewer(id){if(!(Store.data.moments||{})[id])return;const d=document.
   });
   d.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.mv==="txt"){e.preventDefault();d.querySelector("[data-mv=send]").click()}});
   document.body.appendChild(d);hydratePhotos(d)}
-async function momPing(body){try{const tp=await momTopic();if(!tp||!Store.fs)return;await fetch(NTFY+tp+"?title="+encodeURIComponent("Khoảnh khắc của Mochi")+"&tags=heart",{method:"POST",body})}catch(e){}}
+async function momPing(body){if(await pushNotify("Khoảnh khắc của Mochi",body))return;try{const tp=await momTopic();if(!tp||!Store.fs)return;await fetch(NTFY+tp+"?title="+encodeURIComponent("Khoảnh khắc của Mochi")+"&tags=heart",{method:"POST",body})}catch(e){}}
 function confirmDel(d,b){if(b.dataset.sure)return true;b.dataset.sure="1";b.textContent="Chạm lần nữa để xóa hẳn";return false}
 function openMomSend(data){sheetState={kind:"mom",data,who:momWho()};
   openSheet(`<h4>Gửi khoảnh khắc</h4><img class="mompv" src="${data}" alt="Ảnh sắp gửi">
@@ -1630,13 +1630,17 @@ function openMomSend(data){sheetState={kind:"mom",data,who:momWho()};
    <div class="field"><label>Người gửi</label><div class="chips">${["Bố","Mẹ","Ông bà"].map(w=>`<button class="chip" data-sh="momwho" data-v="${w}" aria-pressed="${sheetState.who===w}">${w}</button>`).join("")}</div></div>
    <div class="row2"><button class="btn soft" data-sh="close">Hủy</button><button class="btn pink" data-sh="momsave">Gửi</button></div>`)}
 async function openMomNoti(){const tp=await momTopic();
-  openSheet(`<h4>Thông báo và nhắc việc</h4>${tp?`<ol class="small" style="padding-left:18px;margin:6px 0">
+  const pOn=famPushOn(),mine=!!myEp()&&typeof Notification!=="undefined"&&Notification.permission==="granted";
+  const pushBox=pushReady()?`<div class="hint" style="margin:6px 0 10px">${mine?`<b>Máy này đã bật thông báo của app.</b> Chạm vào thông báo sẽ mở thẳng app Mochi.`:`<b>Khuyên dùng:</b> bật thông báo của chính app. Chạm vào thông báo sẽ mở thẳng app Mochi, không cần ntfy. Cần mở app từ màn hình chính (iOS 16.4 trở lên).`}</div>
+   <button class="btn pink block" data-sh="pushon">${mine?"Gửi thông báo thử":"Bật thông báo trên máy này"}</button>
+   ${pOn?`<p class="small muted" style="margin:8px 0 12px">Nhà mình đã dùng thông báo của app nên ntfy không gửi nữa, có thể gỡ ntfy. Vợ chồng mỗi người bật 1 lần trên máy mình.</p>`:""}`:"";
+  openSheet(`<h4>Thông báo và nhắc việc</h4>${pushBox}${tp&&!pOn?`<ol class="small" style="padding-left:18px;margin:6px 0">
    <li>Cài app <b>ntfy</b> miễn phí từ App Store (biểu tượng chuông trắng nền xanh).</li>
    <li>Mở ntfy, cho phép thông báo, bấm <b>+</b>. Dán mã bên dưới vào ô đầu tiên (<b>Topic name</b>), <b>không bật</b> "Use another server", rồi bấm <b>Subscribe</b>.</li>
    <li>Vợ chồng mỗi người làm một lần trên máy mình. Từ giờ ai gửi ảnh, điện thoại người kia sẽ hiện thông báo.</li></ol>
    <div class="field"><label>Mã chủ đề của nhà mình</label><input id="ntfyTp" readonly value="${tp}"></div>
-   <button class="btn pink block" data-sh="ntfycopy">Sao chép mã</button>
-   ${rmSettingsHtml()}
+   <button class="btn pink block" data-sh="ntfycopy">Sao chép mã</button>`:""}
+   ${tp?`${rmSettingsHtml()}
    <p class="small muted" style="margin:8px 0 0">Thông báo chỉ gồm tên người gửi và lời nhắn, không kèm ảnh. Ảnh vẫn nằm trong nhật ký chung của gia đình. Mã được tạo từ mã gia đình nên người ngoài không đoán được; đừng chia sẻ mã này.</p>`:
    `<p>Cần bật nhật ký chung của gia đình (Cài đặt → Firebase) trước, để ảnh và thông báo đến được máy người kia.</p>`}
    <button class="btn soft" data-sh="close">Đóng</button>`);sheetState={kind:"momnoti"}}
@@ -1663,6 +1667,7 @@ function rmList(){
 }
 async function rmSchedule(){
   if(!Store.fs||!Store.fam||navigator.onLine===false)return;const tp=await momTopic();if(!tp)return;
+  if(famPushOn()){for(const r of rmList())await pushApi("/schedule",{id:r.id,at:r.at,title:r.title,body:r.body,url:r.url||"./"});return}
   for(const r of rmList()){
     const ref=Store.fs.doc(`families/${Store.fam}/remind/${r.id}`);let mine=false;
     try{mine=await Store.fs.runTransaction(async tx=>{const s=await tx.get(ref);if(s.exists)return false;tx.set(ref,{at:r.at,ts:Date.now()});return true})}catch(e){continue}
@@ -1674,7 +1679,7 @@ async function rmSchedule(){
 setTimeout(()=>{rmSchedule();setInterval(rmSchedule,3600e3)},8000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")setTimeout(rmSchedule,3000)});
 function rmSettingsHtml(){const c=rmCfg();const sw=(k,l)=>`<label class="rmrow"><input type="checkbox" data-rm="${k}" ${c[k]?"checked":""}> ${l}</label>`;
-  return `<div class="field"><label>Nhắc việc tự động</label>${sw("on","Bật nhắc việc qua ntfy")}
+  return `<div class="field"><label>Nhắc việc tự động</label>${sw("on","Bật nhắc việc tự động")}
    <div class="rmrow">Nhắc chuẩn bị tối <input type="time" data-rmt="prep" value="${c.prep||""}"></div>
    <div class="rmrow">Nhắc uống bổ sung <input type="time" data-rmt="supp" value="${c.supp||""}"></div>
    ${sw("newf","Sáng ngày có món mới (7:30)")}${sw("shop","Sáng ngày đi chợ (8:30)")}${sw("aller","Món dễ dị ứng ăn chưa đủ (18:00)")}
@@ -1730,6 +1735,32 @@ async function recapShow(mk){toast("Đang làm ảnh tổng kết…");let url;t
   const d=document.createElement("div");d.className="lightbox";d.innerHTML=`<div class="momview"><img src="${url}" alt="Tổng kết tháng của Mochi"><div class="momrow"><button data-r="share">Chia sẻ / Lưu ảnh</button><button data-r="close">Đóng</button></div><div class="meta" style="margin-top:8px">Hoặc nhấn giữ ảnh để lưu</div></div>`;
   d.addEventListener("click",async e=>{const r=e.target.dataset.r;if(r==="share"){try{const blob=await (await fetch(url)).blob();const f=new File([blob],`mochi-thang-${mk}.jpg`,{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"Mochi tháng "+mk.slice(5)});else toast("Nhấn giữ ảnh để lưu")}catch(err){}return}if(r==="close"||e.target===d)d.remove()});
   document.body.appendChild(d)}
+
+
+/* ---------- Thông báo của chính app (Web Push qua máy chủ mochi-push) ---------- */
+const PUSH_URL="__PUSH_URL__";
+const VAPID_PUB="BKuJM87xBTyNvGzgN4F2z3rJ_DrwjYI5vgGvUj7vLnE3LnyNmb5xEN979tJXgX7O6YNkr4Gz4tNs_hE-AiEKEyY";
+function pushReady(){return !!PUSH_URL&&!PUSH_URL.startsWith("__")&&"serviceWorker" in navigator&&"PushManager" in window}
+function isStandalone(){return window.navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)}
+function famPushOn(){return !!(((Store.data.cfg||{}).push||{}).on)&&pushReady()}
+function myEp(){try{return localStorage.getItem("mochi-push-ep")||""}catch(e){return ""}}
+async function pushApi(path,data){const fam=await momTopic();if(!fam||!pushReady())return null;
+  try{const r=await fetch(PUSH_URL+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fam,...data})});return await r.json()}catch(e){return null}}
+function u8(b64){b64=b64.replace(/-/g,"+").replace(/_/g,"/");while(b64.length%4)b64+="=";const s=atob(b64),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+async function pushEnable(){
+  if(!pushReady()){toast("Máy chủ thông báo chưa sẵn sàng");return}
+  if(!getFam()){toast("Cần bật nhật ký chung của gia đình trước");return}
+  if(/iPhone|iPad/.test(navigator.userAgent)&&!isStandalone()){toast("Mở app Mochi từ màn hình chính rồi bật lại nhé");return}
+  let perm=Notification.permission;if(perm!=="granted")perm=await Notification.requestPermission();
+  if(perm!=="granted"){toast("Chưa được cho phép. Vào Cài đặt iPhone → Thông báo → Mochi để bật");return}
+  try{const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID_PUB)});
+    const j=await pushApi("/subscribe",{sub:sub.toJSON(),who:momWho()});if(!j||!j.ok)throw 0;
+    try{localStorage.setItem("mochi-push-ep",sub.endpoint)}catch(e){}
+    if(!famPushOn())Store.set("cfg","push",{on:true,ts:Date.now()});
+    await pushApi("/test",{});toast("Đã bật thông báo trên máy này");if(sheetState&&sheetState.kind==="momnoti")openMomNoti()}
+  catch(e){toast("Chưa bật được thông báo, thử lại nhé")}}
+async function pushNotify(title,body,url){if(!famPushOn())return false;await pushApi("/notify",{title,body,url:url||"./?tab=kid",except:myEp()});return true}
 
 /* ---------- Kho ngăn đá ---------- */
 const FRZ=[["lon","Thịt lợn","phần"],["bo","Thịt bò","phần"],["ga","Thịt gà","phần"],["ca","Cá","miếng"]];
@@ -2242,6 +2273,7 @@ $("#sheet").addEventListener("click",async e=>{
     PHOTO_CACHE[pid]=s.data;Store.set("photos",pid,{data:s.data,ts}).catch(()=>{});Store.set("moments","m"+ts,{ts,pid,by:s.who,cap}).catch(()=>{});
     closeSheet();toast(!Store.fs?"Đã lưu trên máy này (chưa bật nhật ký chung)":navigator.onLine===false?"Đã lưu, sẽ tự gửi khi có mạng":"Đã gửi cho cả nhà");if(Store.fs)momNotify(s.who,cap);return}
   if(a==="recapgo"){closeSheet();recapShow(b.dataset.v);return}
+  if(a==="pushon"){if(myEp()&&Notification.permission==="granted"){const j=await pushApi("/test",{});toast(j&&j.sent?"Đã gửi thử, xem thông báo nhé":"Chưa gửi được, thử Bật lại");}else pushEnable();return}
   if(a==="ntfycopy"){const i=$("#ntfyTp");try{await navigator.clipboard.writeText(i.value);toast("Đã sao chép mã")}catch(e){i.select();toast("Nhấn giữ để sao chép")}return}
   if(a==="mksave"){const k=sheetState.k,ml=+$("#mkMl").value,tm=$("#mkT").value;const ts=tm?new Date(k+"T"+tm).getTime():null;if(ts&&ts>Date.now()+5*60e3){toast("Giờ bú đang ở tương lai");return}if(milkAdd(k,ml,ts)){closeSheet();toast(`Đã ghi cữ ${Math.round(ml)} ml`)}return}
   if(a==="frzcook"){closeSheet();const n=dayNum(new Date());if(n>=1&&n<=PLAN_DAYS)setTimeout(()=>openSwap(n,0),250);else toast("Hôm nay ngoài lộ trình");return}
