@@ -314,6 +314,7 @@ details.g .gb{padding:0 16px 16px;font-size:14.5px}
 .momgrid .by{position:absolute;left:5px;bottom:5px;font-size:10.5px;font-weight:700;color:#fff;background:rgba(0,0,0,.38);border-radius:999px;padding:1px 7px}
 .momsends{display:grid;grid-template-columns:2fr 1fr;gap:8px;align-items:stretch}
 .momsend.alt{background:var(--surface-2);color:var(--mochi-deep)}
+.momsends .momsend{height:100%;box-sizing:border-box}
 .momnew{margin:0 0 12px;box-shadow:var(--shadow);background:var(--surface);border:1px solid var(--line)}
 .momimg{position:relative;display:inline-block;max-width:100%}
 .momimg img{display:block}
@@ -1482,6 +1483,7 @@ async function ask(q){
   }finally{state.ask.busy=false;state.ask.ctl=null;render(false)}
 }
 function renderAsk(){
+  if(!IN_CLAUDE&&!CAPS.sample&&!Object.keys(Store.data.asks||{}).length)return ""; // bản GitHub: không có Claude để hỏi, ẩn cho gọn
   const s=state.ask, avail=!!CAPS.sample;
   const hist=Object.values(Store.data.asks).sort((a,b)=>b.ts-a.ts).slice(0,8);
   let h=`<div class="card ask"><div><div class="eyebrow">Hỏi nhanh</div><div class="meal-name" style="margin-top:2px">Hỏi về bữa ăn của Mochi</div><p class="small muted" style="margin:4px 0 0">Câu trả lời dựa trên tuổi, các món bé đã ăn, nhật ký và cân nặng trong app.</p></div>
@@ -1840,6 +1842,10 @@ async function pushEnable(){
     if(!famPushOn())Store.set("cfg","push",{on:true,ts:Date.now()});
     await pushApi("/test",{});toast("Đã bật thông báo trên máy này");if(sheetState&&sheetState.kind==="momnoti")openMomNoti()}
   catch(e){toast("Chưa bật được thông báo, thử lại nhé")}}
+// Giữ đăng ký thông báo luôn mới (iPhone có thể đổi địa chỉ nhận); mỗi ngày gửi lại 1 lần
+setTimeout(async()=>{try{if(!pushReady()||typeof Notification==="undefined"||Notification.permission!=="granted"||!getFam())return;const last=+localStorage.getItem("mochi-push-sync")||0;
+  const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(!sub)return;
+  if(sub.endpoint!==myEp()||Date.now()-last>86400e3){const j=await pushApi("/subscribe",{sub:sub.toJSON(),who:momWho()});if(j&&j.ok){localStorage.setItem("mochi-push-ep",sub.endpoint);localStorage.setItem("mochi-push-sync",String(Date.now()))}}}catch(e){}},6000);
 async function pushNotify(title,body,url){if(!famPushOn())return false;await pushApi("/notify",{title,body,url:url||"./?tab=kid",except:myEp()});return true}
 
 
@@ -2386,7 +2392,7 @@ function saveSwap(c,extra){const st=sheetState;const doc={t:c.t,r:c.r,f:c.f||nul
 
 /* ===================== Sheet ghi bữa / cân ===================== */
 let sheetState=null;
-function openSheet(html){$("#sheetIn").innerHTML='<div class="grab"></div>'+html;hydratePhotos($("#sheetIn"));$("#scrim").hidden=false;$("#sheet").hidden=false;requestAnimationFrame(()=>{$("#scrim").classList.add("show");$("#sheet").classList.add("show")})}
+function openSheet(html){if(!sheetState)sheetState={kind:"generic"};$("#sheetIn").innerHTML='<div class="grab"></div>'+html;hydratePhotos($("#sheetIn"));$("#scrim").hidden=false;$("#sheet").hidden=false;requestAnimationFrame(()=>{$("#scrim").classList.add("show");$("#sheet").classList.add("show")})}
 function closeSheet(){$("#scrim").classList.remove("show");$("#sheet").classList.remove("show");setTimeout(()=>{$("#scrim").hidden=true;$("#sheet").hidden=true},300);sheetState=null}
 function openLog(id,i){
   const n=+id.slice(1,4), info=mealsFor(dateOf(n)), m=info.meals[i], ex=Store.data.meals[id];
@@ -2432,6 +2438,8 @@ $("#sheet").addEventListener("change",async e=>{
 });
 $("#sheet").addEventListener("click",async e=>{
   const b=e.target.closest("[data-sh]"); if(!b) return; const a=b.dataset.sh, s=sheetState;
+  if(!$("#sheet").classList.contains("show"))return; // đang đóng: bỏ qua chạm nhầm
+  if(!s&&!["close","create","join","openshow","showok","pushon","ntfycopy","stkpaste","stkdel","recapgo","export"].includes(a))return;
   if(a==="close"){closeSheet();return}
   if(a==="create"){createFamily();return}
   if(a==="export"){exportBackup();return}
@@ -2574,6 +2582,17 @@ $("#syncBtn").addEventListener("click",openSync);
   if(IN_CLAUDE||!standalone||matchMedia("(prefers-reduced-motion: reduce)").matches){sp.remove();return}
   setTimeout(()=>{sp.classList.add("hide");setTimeout(()=>sp.remove(),500)},650)})();
 if(!IN_CLAUDE&&"serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+/* iOS (app ở màn hình chính): sau khi mở camera, chọn ảnh hoặc bàn phím, khung nhìn đôi khi không tự trở lại,
+   làm thanh tab nổi lên giữa màn hình. Bù lại bằng visualViewport và kéo trang về đúng chỗ. */
+(function(){const tabs=document.querySelector(".tabs");const vv=window.visualViewport;
+  const fix=()=>{if(!tabs||!vv)return;const typing=document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)||document.activeElement&&document.activeElement.isContentEditable;
+    const gap=Math.round(vv.height+vv.offsetTop-window.innerHeight);tabs.style.transform=!typing&&gap>1?`translateY(${gap}px)`:""};
+  const nudge=()=>setTimeout(()=>{window.scrollTo(window.scrollX,window.scrollY);fix()},120);
+  if(vv){vv.addEventListener("resize",fix);vv.addEventListener("scroll",fix)}
+  window.addEventListener("focusout",nudge);window.addEventListener("pageshow",nudge);window.addEventListener("orientationchange",nudge);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")nudge()});
+  document.addEventListener("change",e=>{if(e.target&&e.target.type==="file")nudge()},true);})();
+if(!IN_CLAUDE){const tg=document.getElementById("tab-guide");if(tg)[...tg.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim()==="Hỏi đáp")n.textContent="Cẩm nang"})}
 Store.load(); setSync(); render(true); Store.connect(); connectCaps();
 setTimeout(()=>{try{if(!localStorage.getItem("mochi-show")&&!document.querySelector(".sheet.show"))openShow(true)}catch(e){}},1500);
 </script>
