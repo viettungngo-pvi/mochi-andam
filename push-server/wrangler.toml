@@ -1,0 +1,12 @@
+name = "mochi-push"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+# kv_namespaces được điền khi tạo KV
+
+[[kv_namespaces]]
+binding = "KV"
+id = "ca64c2febcef4bc1851bf8ce84156da5"

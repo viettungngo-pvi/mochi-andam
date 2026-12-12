@@ -1738,7 +1738,7 @@ async function recapShow(mk){toast("Đang làm ảnh tổng kết…");let url;t
 
 
 /* ---------- Thông báo của chính app (Web Push qua máy chủ mochi-push) ---------- */
-const PUSH_URL="__PUSH_URL__";
+const PUSH_URL="https://mochi-push.viettung-ngo.workers.dev";
 const VAPID_PUB="BKuJM87xBTyNvGzgN4F2z3rJ_DrwjYI5vgGvUj7vLnE3LnyNmb5xEN979tJXgX7O6YNkr4Gz4tNs_hE-AiEKEyY";
 function pushReady(){return !!PUSH_URL&&!PUSH_URL.startsWith("__")&&"serviceWorker" in navigator&&"PushManager" in window}
 function isStandalone(){return window.navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)}
