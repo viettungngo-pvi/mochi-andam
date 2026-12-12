@@ -1598,7 +1598,7 @@ async function momTopic(){const fam=getFam();if(!fam)return null;if(momTopic._c&
   const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(fam+"|mochi-khoanh-khac"));const hex=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,20);
   momTopic._f=fam;return momTopic._c="mochi-"+hex}
 async function momNotify(by,cap){try{const tp=await momTopic();if(!tp)return;const app=location.origin+location.pathname;
-  await fetch(NTFY+tp+"?title="+encodeURIComponent("Khoảnh khắc mới của Mochi")+"&tags=camera&click="+encodeURIComponent(app+"?tab=kid"),{method:"POST",body:`${by||"Nhà mình"} vừa gửi ảnh Mochi${cap?": "+cap:""}`})}catch(e){}}
+  await fetch(NTFY+tp+"?title="+encodeURIComponent("Khoảnh khắc mới của Mochi")+"&tags=camera",{method:"POST",body:`${by||"Nhà mình"} vừa gửi ảnh Mochi${cap?": "+cap:""}`})}catch(e){}}
 function momCard(){
   const L=momList(), n=state.momN||9, prev=state.momPrevSeen||0, me=momWho();
   return `<div class="card"><div class="eyebrow">Khoảnh khắc của Mochi</div>
@@ -1622,7 +1622,7 @@ function momViewer(id){if(!(Store.data.moments||{})[id])return;const d=document.
   });
   d.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.mv==="txt"){e.preventDefault();d.querySelector("[data-mv=send]").click()}});
   document.body.appendChild(d);hydratePhotos(d)}
-async function momPing(body){try{const tp=await momTopic();if(!tp||!Store.fs)return;await fetch(NTFY+tp+"?title="+encodeURIComponent("Khoảnh khắc của Mochi")+"&tags=heart&click="+encodeURIComponent(location.origin+location.pathname+"?tab=kid"),{method:"POST",body})}catch(e){}}
+async function momPing(body){try{const tp=await momTopic();if(!tp||!Store.fs)return;await fetch(NTFY+tp+"?title="+encodeURIComponent("Khoảnh khắc của Mochi")+"&tags=heart",{method:"POST",body})}catch(e){}}
 function confirmDel(d,b){if(b.dataset.sure)return true;b.dataset.sure="1";b.textContent="Chạm lần nữa để xóa hẳn";return false}
 function openMomSend(data){sheetState={kind:"mom",data,who:momWho()};
   openSheet(`<h4>Gửi khoảnh khắc</h4><img class="mompv" src="${data}" alt="Ảnh sắp gửi">
