@@ -1698,7 +1698,7 @@ function confirmDel(d,b){if(b.dataset.sure)return true;b.dataset.sure="1";b.text
 function openMomSend(data){sheetState={kind:"mom",data,who:momWho()};
   openSheet(`<h4>Gửi khoảnh khắc</h4><img class="mompv" src="${data}" alt="Ảnh sắp gửi">
    <div class="field"><label for="momCap">Lời nhắn (không bắt buộc)</label><input id="momCap" maxlength="120" placeholder="Mochi vừa lật được rồi!"></div>
-   <div class="field"><label>Người gửi</label><div class="chips">${["Bố","Mẹ","Ông bà"].map(w=>`<button class="chip" data-sh="momwho" data-v="${w}" aria-pressed="${sheetState.who===w}">${w}</button>`).join("")}</div></div>
+   ${sheetState.who?"":`<div class="field"><label>Máy này của ai? (chỉ hỏi 1 lần)</label><div class="chips">${["Bố","Mẹ","Ông bà"].map(w=>`<button class="chip" data-sh="momwho" data-v="${w}" aria-pressed="false">${w}</button>`).join("")}</div></div>`}
    <div class="row2"><button class="btn soft" data-sh="close">Hủy</button><button class="btn pink" data-sh="momsave">Gửi</button></div>`)}
 async function openMomNoti(){const tp=await momTopic();
   const pOn=famPushOn(),mine=!!myEp()&&typeof Notification!=="undefined"&&Notification.permission==="granted";
@@ -1924,6 +1924,7 @@ function openShow(first){sheetState={kind:"show"};const c=showCfg();
   openSheet(`<h4>${first?"App gọn hơn cho mẹ":"Hiển thị trên máy này"}</h4>
    <p class="small" style="margin:0 0 8px">${first?"Không cần ghi chép gì cũng được. ":""}Thực đơn, đi chợ, rã đông và nhắc việc vẫn chạy bình thường. App tự tính theo lịch; chỉ khi Mochi bỏ bữa hay có gì khác thường thì mới cần bấm.</p>
    <div class="field"><label>Chọn những mục muốn thấy</label>${SHOW_ITEMS.map(([k,l])=>`<label class="rmrow"><span>${l}</span><input type="checkbox" data-show="${k}" ${c[k]?"checked":""}></label>`).join("")}</div>
+   <div class="field"><label>Máy này của</label><div class="chips">${["Bố","Mẹ","Ông bà"].map(w=>`<button class="chip" data-sh="whoset" data-v="${w}" aria-pressed="${momWho()===w}">${w}</button>`).join("")}</div></div>
    <p class="small muted" style="margin:0 0 10px">Chỉ áp dụng trên máy này: vợ chồng mỗi người chọn kiểu riêng. Dữ liệu đã ghi vẫn giữ nguyên, bật lại là thấy.</p>
    <button class="btn pink block" data-sh="showok">Xong</button>`)}
 
@@ -2439,7 +2440,7 @@ $("#sheet").addEventListener("change",async e=>{
 $("#sheet").addEventListener("click",async e=>{
   const b=e.target.closest("[data-sh]"); if(!b) return; const a=b.dataset.sh, s=sheetState;
   if(!$("#sheet").classList.contains("show"))return; // đang đóng: bỏ qua chạm nhầm
-  if(!s&&!["close","create","join","openshow","showok","pushon","ntfycopy","stkpaste","stkdel","recapgo","export"].includes(a))return;
+  if(!s&&!["close","create","join","openshow","showok","whoset","pushon","ntfycopy","stkpaste","stkdel","recapgo","export"].includes(a))return;
   if(a==="close"){closeSheet();return}
   if(a==="create"){createFamily();return}
   if(a==="export"){exportBackup();return}
@@ -2450,6 +2451,7 @@ $("#sheet").addEventListener("click",async e=>{
     closeSheet();toast(!Store.fs?"Đã lưu trên máy này (chưa bật nhật ký chung)":navigator.onLine===false?"Đã lưu, sẽ tự gửi khi có mạng":"Đã gửi cho cả nhà");if(Store.fs)momNotify(s.who,cap);return}
   if(a==="stkdel"){const v=b.dataset.v;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Xóa?";return}Store.set("cfg","stickers",{list:stkList().filter(s=>s.id!==v)});Store.del("photos","st_"+v);pcDel("st_"+v);openStickers();return}
   if(a==="stkpaste"){try{if(!navigator.clipboard||!navigator.clipboard.read)throw 0;const items=await navigator.clipboard.read();for(const it of items){const ty=it.types.find(x=>x.startsWith("image/"));if(ty){stkAdd(await it.getType(ty));return}}toast("Chưa có ảnh trong bộ nhớ tạm. Sao chép bé trong app Ảnh trước nhé")}catch(e){const el=$("#stkPaste");if(el){el.focus();toast("Nhấn giữ vào ô bên dưới rồi chọn Dán")}}return}
+  if(a==="whoset"){try{localStorage.setItem("mochi-who",b.dataset.v)}catch(_){}b.parentElement.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));return}
   if(a==="showok"){try{if(!localStorage.getItem("mochi-show"))localStorage.setItem("mochi-show",JSON.stringify(showCfg()))}catch(_){}closeSheet();render(false);return}
   if(a==="openshow"){openShow(false);return}
   if(a==="recapgo"){closeSheet();recapShow(b.dataset.v);return}
