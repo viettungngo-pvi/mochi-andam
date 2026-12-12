@@ -1667,7 +1667,7 @@ async function rmSchedule(){
     const ref=Store.fs.doc(`families/${Store.fam}/remind/${r.id}`);let mine=false;
     try{mine=await Store.fs.runTransaction(async tx=>{const s=await tx.get(ref);if(s.exists)return false;tx.set(ref,{at:r.at,ts:Date.now()});return true})}catch(e){continue}
     if(!mine)continue;
-    try{const res=await fetch(NTFY+tp+"?title="+encodeURIComponent(r.title)+"&tags=bell&at="+Math.floor(r.at/1000)+"&click="+encodeURIComponent(location.origin+location.pathname),{method:"POST",body:r.body});if(!res.ok)throw 0}
+    try{const res=await fetch(NTFY+tp+"?title="+encodeURIComponent(r.title)+"&tags=bell&at="+Math.floor(r.at/1000),{method:"POST",body:r.body});if(!res.ok)throw 0}
     catch(e){try{await ref.delete()}catch(_){}}
   }
 }
