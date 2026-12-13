@@ -83,7 +83,7 @@ SHOP = [
     (28, "Đi chợ tuần 5 (đồ cả tuần)", "Thịt bò ~50 g (chia 2 phần ~15 g, ngày 31); thịt gà 100 g (chia 5 phần ~20 g, ngày 33–35); rau ngót 1 bó nhỏ; bí đỏ 200 g; khoai lang 2 củ. Thịt cá trữ đông, dùng hết trong tuần"),
     (32, "Đi chợ lần 2 (tuần 5)", "Rau ngót 1 bó nhỏ"),
     (35, "Đi chợ tuần 6 (đồ cả tuần 07–13/12)", "Thịt bò 100 g (2 phần ~40 g); cá hồi 100 g (2 miếng ~40 g); thịt lợn 100 g (2 phần); trứng gà 2 quả; cải ngọt 1 bó; cà rốt 2 củ nhỏ; bí đỏ 100 g. Dùng hết trong tuần"),
-    (42, "Đi chợ tuần 7 (đồ cả tuần 14–20/12)", "Thịt bò 100 g (2 phần); cá hồi 50 g (1 miếng); thịt lợn 50 g (1 phần); đậu phụ non 1 bìa; bí đỏ 100 g; cải ngọt 1 bó (lá non); khoai lang 1 củ; cà rốt 1 củ"),
+    (42, "Đi chợ tuần 7 (đồ cả tuần 14–20/12)", "Thịt bò 100 g (2 phần); cá hồi 50 g (1 miếng); thịt lợn 50 g (1 phần); đậu phụ non 1 bìa; bí đỏ 100 g; khoai lang 1 củ; cà rốt 1 củ"),
     (44, "Đi chợ giữa tuần 7", "Đậu phụ non 1 bìa; mồng tơi 1 bó nhỏ"),
     (49, "Đi chợ tuần 8 (đồ cả tuần 21–27/12)", "Thịt bò 50 g (1 phần); cá hồi 100 g (2 miếng); thịt lợn 50 g (1 phần); trứng gà 4 quả; bí đỏ 100 g; cà rốt 1 củ; cải ngọt 1 bó; súp lơ xanh 1 bông nhỏ; khoai lang 1 củ"),
     (56, "Đi chợ tuần 9 (đồ cả tuần 28/12–03/01)", "Thịt bò 100 g (2 phần); cá hồi 100 g (2 miếng); thịt gà 50 g (1 phần); thịt lợn 50 g (1 phần); trứng gà 2 quả; bơ đậu phộng 1 hũ nhỏ; yến mạch cán dẹt không đường 1 gói nhỏ; bí đỏ 100 g; cà rốt 2 củ; khoai lang 1 củ; cải ngọt 1 bó"),
