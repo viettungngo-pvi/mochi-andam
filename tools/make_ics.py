@@ -33,6 +33,8 @@ def meals(n):
         thaw = (f"{k} miếng cá hồi (~15 g/miếng)" if meat == "cá" else f"{k} phần thịt {meat} (~15 g/phần)") + (", nấu chung 1 lần cho cả ngày" if k == 2 else "")
         return {"chao": True, "thaw": [thaw], "egg": False}
     # Ngày 32–63: 2 bữa cùng món, nấu 1 lần cho cả ngày
+    if n not in PLAN2:  # ngày nghỉ (17/12 bận, cả tuần lùi 1 ngày)
+        return {"chao": False, "thaw": [], "egg": False}
     p = PLAN2[n]
     if p in ("dauphu", "trung", "longdo"):
         return {"chao": True, "thaw": [], "egg": p in ("trung", "longdo")}
@@ -47,12 +49,12 @@ def meals(n):
     return {"chao": True, "thaw": [f"1 {unit} {name} (~40 g), nấu 1 lần cho cả ngày"], "egg": False}
 
 
-PLAN2 = {32: 'ca', 33: 'ga', 34: 'ga', 35: 'ga', 36: 'bo', 37: 'ca', 38: 'longdo', 39: 'bo', 40: 'lon', 41: 'ca', 42: 'lon', 43: 'dauphu', 44: 'dauphu', 45: 'dauphu', 46: 'bo', 47: 'ca', 48: 'lon', 49: 'bo', 50: 'trung', 51: 'trung', 52: 'trung', 53: 'bo', 54: 'ca', 55: 'lon', 56: 'ca', 57: 'bo', 58: 'ga', 59: 'ca', 60: 'bo', 61: 'ca', 62: 'trung', 63: 'lon'}
+PLAN2 = {32: 'ca', 33: 'ga', 34: 'ga', 35: 'ga', 36: 'bo', 37: 'ca', 38: 'longdo', 39: 'bo', 40: 'lon', 41: 'ca', 42: 'lon', 43: 'dauphu', 44: 'dauphu', 45: 'dauphu', 47: 'bo', 48: 'ca', 49: 'lon', 50: 'trung', 51: 'trung', 52: 'trung', 53: 'bo', 54: 'ca', 55: 'lon', 56: 'ca', 57: 'bo', 58: 'ga', 59: 'ca', 60: 'bo', 61: 'ca', 62: 'trung', 63: 'lon'}
 
 
 NEW_FOOD = {
     43: "Mai bắt đầu món mới: đậu phụ non, ngày đầu cả ngày chỉ 30 g. Mua đậu phụ tươi.",
-    46: "Mai bắt đầu món mới: mồng tơi, ngày đầu cả ngày chỉ 20 g lá.",
+    47: "Mai bắt đầu món mới: mồng tơi, ngày đầu cả ngày chỉ 20 g lá.",
     50: "Mai bắt đầu món mới: trứng cả quả (có lòng trắng), ngày đầu cả ngày ½ quả, luộc chín kỹ 10 phút.",
     53: "Mai bắt đầu món mới: súp lơ xanh, ngày đầu cả ngày chỉ 20 g hoa.",
     57: "Mai bắt đầu món mới: bơ đậu phộng (dễ dị ứng): chỉ ¼ tcf khuấy vào bát buổi sáng, theo dõi kỹ 2 giờ sau ăn.",

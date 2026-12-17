@@ -697,7 +697,7 @@ const FOODS = {
   longdo:{n:"Lòng đỏ trứng",g:"dam",day:10}, raungot:{n:"Rau ngót",g:"rau",day:13}, lon:{n:"Thịt lợn",g:"dam",day:16},
   bo:{n:"Thịt bò",g:"dam",day:19}, ca:{n:"Cá hồi",g:"dam",day:25},
   ga:{n:"Thịt gà",g:"dam",day:33}, caingot:{n:"Cải ngọt",g:"rau",day:36},
-  carot:{n:"Cà rốt",g:"cu",day:39}, dauphu:{n:"Đậu phụ",g:"dam",day:43}, trung:{n:"Trứng cả quả",g:"dam",day:50}, mongtoi:{n:"Mồng tơi",g:"rau",day:46},
+  carot:{n:"Cà rốt",g:"cu",day:39}, dauphu:{n:"Đậu phụ",g:"dam",day:43}, trung:{n:"Trứng cả quả",g:"dam",day:50}, mongtoi:{n:"Mồng tơi",g:"rau",day:47},
   suplo:{n:"Súp lơ xanh",g:"cu",day:53}, yenmach:{n:"Yến mạch",g:"nen",day:60}, hatke:{n:"Hạt kê",g:"nen"}, bdp:{n:"Bơ đậu phộng",g:"beo",day:57}
 };
 const QUEUE = ["ga","caingot","dauphu","trung","carot","mongtoi","suplo","bdp","yenmach","hatke"];
@@ -780,18 +780,16 @@ const PLAN = [
   {from:45,to:45,meals:[
     {t:"Cháo đậu phụ khoai lang",r:"~80 ml cháo nền đặc + 30 g đậu phụ non nghiền + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["đậu phụ non",30],["khoai lang đã gọt vỏ",20]]},
     {t:"Cháo đậu phụ khoai lang",r:"~80 ml cháo nền đặc + 30 g đậu phụ non nghiền + 20 g khoai lang + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["đậu phụ non",30],["khoai lang đã gọt vỏ",20]]}]},
-  {from:46,to:46,nf:"mongtoi",meals:[
+  {from:46,to:46,skip:"Bận nên nghỉ cháo hôm nay. Món bò mồng tơi (món mới) chuyển sang mai 18/12, cá hồi mồng tơi 19/12, lợn mồng tơi 20/12; bỏ ngày bò cà rốt để từ 21/12 vẫn đúng lịch. Nếu hôm qua đã rã đông thịt bò thì để ngăn mát nấu luôn sáng mai, không rã thêm phần mới. Mồng tơi mua từ thứ Ba nếu đã héo, úa thì mua bó mới.",meals:[]},
+  {from:47,to:47,nf:"mongtoi",meals:[
     {t:"Cháo bò mồng tơi",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn mồng tơi: cả ngày chỉ 20 g lá",w:[["thịt bò thăn",20],["lá mồng tơi",15]]},
     {t:"Cháo bò mồng tơi",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:120,e:"60–120",n:"Ngày đầu ăn mồng tơi: cả ngày chỉ 20 g lá",w:[["thịt bò thăn",20],["lá mồng tơi",15]]}]},
-  {from:47,to:47,meals:[
+  {from:48,to:48,meals:[
     {t:"Cháo cá hồi mồng tơi",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 15 g lá mồng tơi (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["lá mồng tơi",15]]},
     {t:"Cháo cá hồi mồng tơi",r:"~80 ml cháo nền đặc + 20 g cá hồi áp chảo với ½ tcf bơ ghee, gỡ kỹ xương + 15 g lá mồng tơi (không thêm dầu)",y:120,e:"60–120",w:[["cá hồi phi lê bỏ da",20],["lá mồng tơi",15]]}]},
-  {from:48,to:48,meals:[
+  {from:49,to:49,meals:[
     {t:"Cháo lợn mồng tơi",r:"~80 ml cháo nền đặc + 20 g thịt lợn nạc + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["thịt lợn nạc",20],["lá mồng tơi",15]]},
     {t:"Cháo lợn mồng tơi",r:"~80 ml cháo nền đặc + 20 g thịt lợn nạc + 15 g lá mồng tơi + 1 tcf dầu ô liu",y:120,e:"60–120",w:[["thịt lợn nạc",20],["lá mồng tơi",15]]}]},
-  {from:49,to:49,meals:[
-    {t:"Cháo bò cà rốt",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g cà rốt + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["thịt bò thăn",20],["cà rốt đã gọt vỏ",20]]},
-    {t:"Cháo bò cà rốt",r:"~80 ml cháo nền đặc + 20 g thịt bò thăn + 20 g cà rốt + 1 tcf dầu mắc ca",y:120,e:"60–120",w:[["thịt bò thăn",20],["cà rốt đã gọt vỏ",20]]}]},
   {from:50,to:50,nf:"trung",meals:[
     {t:"Cháo bí đỏ trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn cả lòng trắng: cả ngày chỉ ½ quả trứng",w:[["bí đỏ đã gọt vỏ",20]]},
     {t:"Cháo bí đỏ trứng",r:"~80 ml cháo nền đặc + ½ quả trứng luộc chín kỹ, dầm nát + 20 g bí đỏ + 1 tcf dầu mắc ca",y:120,e:"60–120",n:"Ngày đầu ăn cả lòng trắng: cả ngày chỉ ½ quả trứng",w:[["bí đỏ đã gọt vỏ",20]]}]},
@@ -843,7 +841,7 @@ const SHOP = [
   {w:4,trips:[{d:20,label:"Lần 1",items:["Cá hồi phi lê · 100 g → cắt 6 miếng ~15 g, trữ đông (3 miếng dư, dùng trong 2 tuần)","Rau ngót · 1 bó nhỏ (ngày 22 cần ~10 g lá)","Bí đỏ · 100 g (ngày 23, 25)","Khoai lang · 1 củ ~150 g (ngày 24, 26)"]},{d:23,label:"Lần 2",items:["Rau ngót · 1 bó nhỏ (ngày 27 cần ~10 g lá)","Bí đỏ · 100 g (ngày 28)"]}]},
   {w:5,trips:[{d:27,label:"Lần 1 · đồ cả tuần",items:["Thịt bò thăn · ~50 g → chia 2 phần ~15 g, trữ đông (ngày 31)","Thịt gà bỏ da (lườn hoặc đùi) · 100 g → chia 3 phần: 1 phần ~20 g (ngày 33), 2 phần ~40 g (ngày 34, 35), trữ đông","Rau ngót · 1 bó nhỏ (ngày 29)","Bí đỏ · 200 g (ngày 30, 33)","Khoai lang · 2 củ ~150 g (ngày 31, 32, 35)"]},{d:31,label:"Lần 2 · rau lá",items:["Rau ngót · 1 bó nhỏ (ngày 34)"]}]},
   {w:6,trips:[{d:34,label:"Chủ nhật · đồ cả tuần (07–13/12)",items:["Thịt bò thăn · 100 g → chia 2 phần ~40 g, trữ đông (ngày 36, 39)","Cá hồi phi lê · 100 g → cắt 2 miếng ~40 g, trữ đông (ngày 37, 41)","Thịt lợn nạc · 100 g → chia 2 phần ~40 g, trữ đông (ngày 40, 42)","Trứng gà · 2 quả (ngày 38)","Cải ngọt · 1 bó nhỏ (ngày 36–38)","Cà rốt · 2 củ nhỏ (ngày 39–41)","Bí đỏ · 100 g (ngày 42)"]}]},
-  {w:7,trips:[{d:41,label:"Chủ nhật · đồ cả tuần (14–20/12)",items:["Thịt bò thăn · 100 g → chia 2 phần ~40 g, trữ đông (ngày 46, 49)","Cá hồi phi lê · 50 g → cắt 1 miếng ~40 g, trữ đông (ngày 47)","Thịt lợn nạc · 50 g → chia 1 phần ~40 g, trữ đông (ngày 48)","Đậu phụ non · 1 bìa nhỏ (ngày 43–44, ngăn mát tối đa 2 ngày)","Bí đỏ · 100 g (ngày 43)","Khoai lang · 1 củ nhỏ (ngày 45)","Cà rốt · 1 củ nhỏ (ngày 44, 49)"]},{d:43,label:"Giữa tuần · đồ tươi",items:["Đậu phụ non · 1 bìa nhỏ (ngày 45)","Mồng tơi · 1 bó nhỏ (ngày 46–48)"]}]},
+  {w:7,trips:[{d:41,label:"Chủ nhật · đồ cả tuần (14–20/12)",items:["Thịt bò thăn · 100 g → chia 2 phần ~40 g, trữ đông (ngày 47; phần còn lại giữ trong ngăn đá)","Cá hồi phi lê · 50 g → cắt 1 miếng ~40 g, trữ đông (ngày 48)","Thịt lợn nạc · 50 g → chia 1 phần ~40 g, trữ đông (ngày 49)","Đậu phụ non · 1 bìa nhỏ (ngày 43–44, ngăn mát tối đa 2 ngày)","Bí đỏ · 100 g (ngày 43)","Khoai lang · 1 củ nhỏ (ngày 45)","Cà rốt · 1 củ nhỏ (ngày 44)"]},{d:43,label:"Giữa tuần · đồ tươi",items:["Đậu phụ non · 1 bìa nhỏ (ngày 45)","Mồng tơi · 1 bó nhỏ (ngày 47–49)"]}]},
   {w:8,trips:[{d:48,label:"Chủ nhật · đồ cả tuần (21–27/12)",items:["Thịt bò thăn · 50 g → chia 1 phần ~40 g, trữ đông (ngày 53)","Cá hồi phi lê · 100 g → cắt 2 miếng ~40 g, trữ đông (ngày 54, 56)","Thịt lợn nạc · 50 g → chia 1 phần ~40 g, trữ đông (ngày 55)","Trứng gà · 4 quả (ngày 50–52)","Bí đỏ · 100 g (ngày 50)","Cà rốt · 1 củ nhỏ (ngày 51)","Cải ngọt · 1 bó nhỏ (ngày 52)","Súp lơ xanh · 1 bông nhỏ (ngày 53–55)","Khoai lang · 1 củ nhỏ (ngày 56)"]}]},
   {w:9,trips:[{d:55,label:"Chủ nhật · đồ cả tuần (28/12–03/01)",items:["Thịt bò thăn · 100 g → chia 2 phần ~40 g, trữ đông (ngày 57, 60)","Cá hồi phi lê · 100 g → cắt 2 miếng ~40 g, trữ đông (ngày 59, 61)","Thịt gà bỏ da · 50 g → chia 1 phần ~40 g, trữ đông (ngày 58)","Thịt lợn nạc · 50 g → chia 1 phần ~40 g, trữ đông (ngày 63)","Trứng gà · 2 quả (ngày 62)","Bơ đậu phộng nguyên chất, không đường muối · 1 hũ nhỏ (ngày 57–59, 63)","Yến mạch cán dẹt nguyên chất, không đường · 1 gói nhỏ (ngày 60–62)","Bí đỏ · 100 g (ngày 57)","Cà rốt · 2 củ nhỏ (ngày 58, 61)","Khoai lang · 1 củ nhỏ (ngày 59)","Cải ngọt · 1 bó nhỏ (ngày 60)"]},{d:58,label:"Giữa tuần · rau lá",items:["Cải ngọt · 1 bó nhỏ (ngày 62)","Mồng tơi · 1 bó nhỏ (ngày 63)"]}]}
 ];
@@ -1088,7 +1086,7 @@ function applySwaps(n,info){if(!info.meals.length)return info;const sw=Store.dat
 function mealsFor(d){return applySwaps(dayNum(d),mealsRaw(d))}
 function mealsRaw(d){
   const n=dayNum(d);
-  if(n>=1&&n<=PLAN_DAYS){const b=blockFor(n);return {n,week:weekOf(n),nf:b.nf&&n===b.from?b.nf:null,nfAny:b.nf,meals:b.meals,src:"plan"}}
+  if(n>=1&&n<=PLAN_DAYS){const b=blockFor(n);return {n,week:weekOf(n),nf:b.nf&&n===b.from?b.nf:null,nfAny:b.nf,meals:b.meals,src:"plan",skip:b.skip||null}}
   // ngoài lộ trình: tìm tuần gợi ý đã lưu
   const k=Object.values(Store.data.weeks).find(w=>{const s=fromIso(w.start);return d>=s&&d<addD(s,7)});
   if(k){const i=Math.round((atMid(d)-fromIso(k.start))/DAY);const dd=k.days[i];return {n,week:weekOf(n),nf:dd.nf&&(i===0||i===3)?dd.nf:null,nfAny:dd.nf,meals:dd.meals,src:"week"}}
@@ -1129,6 +1127,9 @@ function renderToday(){
     <svg class="ring" viewBox="0 0 62 62" aria-label="Tiến độ lộ trình"><circle cx="31" cy="31" r="26" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="31" cy="31" r="26" fill="none" stroke="${weekColor(Math.min(w,5))}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(163.4*pct).toFixed(1)} 200" transform="rotate(-90 31 31)"/><text x="31" y="36" text-anchor="middle" font-size="14">${n<=PLAN_DAYS?n+"/"+PLAN_DAYS:"✓"}</text></svg></div>
     <div class="pillrow">${info.nf?`<img class="nfimg" src="img/ing/${info.nf}.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="pill new">Món mới: ${esc(FOODS[info.nf].n)}</span>`:info.nfAny?`<span class="pill">Đang thử: ${esc(FOODS[info.nfAny].n)}</span>`:""}</div>
     ${wk&&info.src==="plan"?`<p class="small muted" style="margin:10px 0 0">${esc(wk.base)}</p>`:""}</div>`;
+  if(info.skip){
+    h+=`<div class="card"><div class="eyebrow">Hôm nay nghỉ cháo</div><div class="meal-name" style="margin-top:2px">Mochi chỉ bú sữa hôm nay</div><p class="muted" style="margin:6px 0 0">${esc(info.skip)}</p></div>`;
+  }
   if(info.src==="none"){
     h+=`<div class="card"><div class="meal-name">Chưa có thực đơn cho ngày này</div><p class="muted">Lộ trình 63 ngày đã xong. Tạo thực đơn tuần mới từ các món Mochi đã ăn ổn.</p><button class="btn pink" data-act="tosug">Tạo gợi ý tuần</button></div>`;
   }
@@ -1171,7 +1172,7 @@ function renderCal(){
       if(n>PLAN_DAYS){h+=`<div class="cell blank"></div>`;continue}
       const b=blockFor(n), isNew=b.nf&&n===b.from, done=b.meals.some((m,j)=>Store.data.meals[`d${String(n).padStart(3,"0")}-${j+1}`]);
       const short=b.nf?FOODS[b.nf].n:"";
-      h+=`<button class="cell ${isNew?"newf":""} ${done?"done":""} ${iso(x)===todayIso?"isToday":""}" style="--wc:${weekColor(w)}" data-act="open" data-v="${iso(x)}" aria-label="Ngày ${n}, ${dm(x)}: ${esc(b.meals[0].t)}"><span class="n num">${x.getDate()}</span><span class="d">N${n}</span><span class="band"></span></button>`;
+      h+=`<button class="cell ${isNew?"newf":""} ${done?"done":""} ${iso(x)===todayIso?"isToday":""}" style="--wc:${weekColor(w)}" data-act="open" data-v="${iso(x)}" aria-label="Ngày ${n}, ${dm(x)}: ${esc(b.skip?"Nghỉ cháo":(b.meals[0]||{}).t||"")}"><span class="n num">${x.getDate()}</span><span class="d">N${n}</span><span class="band"></span></button>`;
     }
   }
   h+=`</div></div>`;
